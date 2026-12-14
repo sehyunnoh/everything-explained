@@ -20,6 +20,7 @@ header p{margin:6px 0 0;color:var(--muted);font-size:15px}
 .tabs button,.seg button{border:0;background:transparent;padding:7px 14px;border-radius:9px;font-size:14px;font-weight:600;color:var(--muted)}
 .tabs button[aria-selected="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(31,42,55,.15)}
 .seg button[aria-pressed="true"]{color:#fff}
+.seg button[aria-pressed="true"]{background:#1d6fd6}
 .seg button[data-mode="heat"][aria-pressed="true"]{background:var(--hot)}
 .seg button[data-mode="cool"][aria-pressed="true"]{background:var(--cold)}
 .seg button:not([aria-pressed="true"]):hover,.tabs button[aria-selected="false"]:hover{background:rgba(255,255,255,.7)}

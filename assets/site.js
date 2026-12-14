@@ -32,6 +32,19 @@ const SITE = {
           tags:  { ko: ['냉동 사이클', '압축기', '증발기', '냉매', '제상', '열펌프'], en: ['Refrigeration cycle', 'Compressor', 'Evaporator', 'Refrigerant', 'Defrost', 'Heat pump'] } },
       ],
     },
+    {
+      id: 'car', icon: '🚗',
+      title: { ko: '자동차', en: 'Cars' },
+      desc:  { ko: '매일 타지만 보닛 속은 낯선 자동차. 엔진부터 브레이크까지 움직이는 부품을 따라가 봐요.',
+               en: 'Cars we ride every day but rarely look inside. Follow the moving parts from the engine to the brakes.' },
+      topics: [
+        { id: 'engine', icon: '🔧', status: 'ready',
+          title: { ko: '가솔린 엔진 (4행정)', en: 'Gasoline engine (4-stroke)' },
+          desc:  { ko: '흡입 · 압축 · 폭발 · 배기. 피스톤이 오르내리며 어떻게 바퀴를 돌리는 힘을 만들까? 1기통 단면과 4기통 점화 순서로 봐요.',
+                   en: 'Intake, compression, power, exhaust. How do pistons moving up and down make the force that turns the wheels? See a one-cylinder cutaway and the four-cylinder firing order.' },
+          tags:  { ko: ['엔진', '피스톤', '크랭크축', '밸브', '점화', '4행정', '오토 사이클'], en: ['Engine', 'Piston', 'Crankshaft', 'Valves', 'Ignition', '4-stroke', 'Otto cycle'] } },
+      ],
+    },
   ],
 };
 

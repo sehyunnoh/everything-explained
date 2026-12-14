@@ -7,7 +7,7 @@
 index.html              홈 (분야별 주제 목록 + 검색)
 assets/site.js          주제 목록(SITE) + 홈/분야 페이지 렌더러 + 주제 페이지 경로 바
 assets/site.css         홈/분야 페이지 스타일
-assets/explainer.js      장면(탭) × 모드(예: 난방/냉방) 단면도 공용 엔진 (furnace 등 복합 주제용)
+assets/explainer.js      장면(탭) × 모드(예: 난방/냉방) 단면도 공용 엔진 (furnace · fridge · engine 등 복합 주제용)
 assets/explainer.css     위 엔진의 공용 스타일
 assets/favicon.*         파비콘 (모든 페이지 <head>에 링크)
 house/index.html        분야 페이지 (집)
