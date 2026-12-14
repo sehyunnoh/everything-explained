@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>브레이크는 어떻게 동작할까? — 인터랙티브 단면도</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#1d6fd6">
+<link rel="stylesheet" href="../../assets/explainer.css">
+</head>
+<body>
+<header>
+  <h1 data-i="h1">🛑 브레이크는 어떻게 동작할까?</h1>
+  <p data-ih="sub">발로 밟은 힘이 오일을 타고 바퀴로 가서, 패드가 회전하는 원판(로터)을 조여 운동에너지를 열로 바꿔요. 부품을 눌러 가며 알아보세요.</p>
+</header>
+<div class="lead"><div class="card" data-ih="lead"></div></div>
+
+<main class="layout">
+  <section class="card stage">
+    <div class="stage-head">
+      <div class="tabs" id="sceneTabs" role="tablist"></div>
+      <label><input type="checkbox" id="chkLabels" checked> <span data-i="showNames">이름 표시</span></label>
+    </div>
+    <div class="toolbar"><div class="seg" id="modeSeg"></div></div>
+
+    <!-- ===================== 장면 1: 유압 계통 ===================== -->
+    <div class="scene" data-scene="hyd">
+    <svg viewBox="0 0 900 560" role="img" aria-label="Hydraulic brake system">
+      <rect width="900" height="560" fill="#f4f2ec"/>
+      <g id="hDyn"></g>
+
+      <g class="part" id="p-tire" tabindex="0" role="button">
+        <circle class="hit" cx="700" cy="115" r="54"/><circle class="hit" cx="820" cy="115" r="54"/><circle class="hit" cx="700" cy="445" r="54"/><circle class="hit" cx="820" cy="445" r="54"/>
+        <circle class="hl" cx="700" cy="115" r="54"/><circle class="hl" cx="820" cy="115" r="54"/><circle class="hl" cx="700" cy="445" r="54"/><circle class="hl" cx="820" cy="445" r="54"/>
+      </g>
+      <g class="part" id="p-pedal" tabindex="0" role="button"><rect class="hit" x="30" y="100" width="95" height="262"/><rect class="hl" x="30" y="100" width="95" height="262" rx="8"/></g>
+      <g class="part" id="p-booster" tabindex="0" role="button"><rect class="hit" x="140" y="150" width="130" height="120"/><rect class="hl" x="140" y="150" width="130" height="120" rx="16"/></g>
+      <g class="part" id="p-master" tabindex="0" role="button"><rect class="hit" x="270" y="188" width="132" height="44"/><rect class="hl" x="270" y="188" width="132" height="44" rx="6"/></g>
+      <g class="part" id="p-reservoir" tabindex="0" role="button"><rect class="hit" x="296" y="130" width="70" height="60"/><rect class="hl" x="296" y="130" width="70" height="60" rx="6"/></g>
+      <g class="part" id="p-hcu" tabindex="0" role="button"><rect class="hit" x="450" y="150" width="90" height="122"/><rect class="hl" x="450" y="150" width="90" height="122" rx="8"/></g>
+      <g class="part" id="p-lines" tabindex="0" role="button">
+        <path class="hit" fill="none" stroke-width="16" d="M540 180H600V115H650M540 165H572V36H820V68M540 240H600V445H656M540 255H572V524H820V492M322 228V262H450M385 228V242H450"/>
+        <path class="hl" fill="none" stroke-width="14" style="stroke:rgba(255,138,0,.45);stroke-dasharray:none" d="M540 180H600V115H650M540 165H572V36H820V68M540 240H600V445H656M540 255H572V524H820V492M322 228V262H450M385 228V242H450"/>
+      </g>
+      <g class="part" id="p-caliper" tabindex="0" role="button">
+        <rect class="hit" x="646" y="90" width="28" height="50"/><rect class="hit" x="800" y="55" width="40" height="28"/><rect class="hit" x="646" y="420" width="28" height="50"/><rect class="hit" x="800" y="475" width="40" height="28"/>
+        <rect class="hl" x="648" y="92" width="24" height="46" rx="4"/><rect class="hl" x="802" y="57" width="36" height="24" rx="4"/><rect class="hl" x="648" y="422" width="24" height="46" rx="4"/><rect class="hl" x="802" y="477" width="36" height="24" rx="4"/>
+      </g>
+      <g class="part" id="p-sensor" tabindex="0" role="button">
+        <circle class="hit" cx="730" cy="123" r="14"/><circle class="hit" cx="850" cy="123" r="14"/><circle class="hit" cx="730" cy="453" r="14"/><circle class="hit" cx="850" cy="453" r="14"/>
+        <circle class="hl" cx="730" cy="123" r="14"/><circle class="hl" cx="850" cy="123" r="14"/><circle class="hl" cx="730" cy="453" r="14"/><circle class="hl" cx="850" cy="453" r="14"/>
+      </g>
+    </svg>
+    </div>
+
+    <!-- ===================== 장면 2: 디스크 브레이크 단면 ===================== -->
+    <div class="scene" data-scene="disc" hidden>
+    <svg viewBox="0 50 900 500" role="img" aria-label="Disc brake cutaway">
+      <rect y="40" width="900" height="520" fill="#f4f2ec"/>
+
+      <!-- 고정부: 캐리어 · 가이드 핀 -->
+      <rect x="225" y="332" width="215" height="14" fill="#59636e"/><rect x="225" y="295" width="30" height="51" fill="#59636e"/>
+      <rect x="232" y="307" width="113" height="11" rx="2" fill="#8c97a3" stroke="#59636e"/>
+
+      <!-- 허브 · 휠 -->
+      <rect x="560" y="432" width="20" height="24" fill="#8c97a3" stroke="#59636e"/><rect x="580" y="430" width="62" height="28" fill="#3b4048"/>
+      <rect x="400" y="430" width="180" height="28" fill="#8c97a3" stroke="#59636e" stroke-width="1.6"/>
+      <rect x="470" y="392" width="44" height="38" fill="#aab4be" stroke="#59636e" stroke-width="1.4"/>
+      <rect x="440" y="458" width="100" height="82" rx="6" fill="#aab4be" stroke="#59636e" stroke-width="1.6"/>
+      <circle cx="490" cy="499" r="26" fill="#d4dae0" stroke="#59636e"/><circle cx="490" cy="499" r="9" fill="#59636e"/>
+
+      <!-- 로터 -->
+      <rect id="rotH" x="450" y="360" width="80" height="32" fill="#aab4be" stroke="#59636e" stroke-width="1.4"/>
+      <rect id="rotA" x="450" y="150" width="25" height="214" fill="#aab4be" stroke="#59636e" stroke-width="1.4"/>
+      <rect id="rotB" x="505" y="150" width="25" height="214" fill="#aab4be" stroke="#59636e" stroke-width="1.4"/>
+      <g id="rotV" fill="#aab4be" stroke="#59636e" stroke-width="1"><rect x="475" y="170" width="30" height="14"/><rect x="475" y="205" width="30" height="14"/><rect x="475" y="240" width="30" height="14"/><rect x="475" y="275" width="30" height="14"/><rect x="475" y="310" width="30" height="14"/></g>
+      <path id="ventFlow" class="flow" d="M490 378V146" stroke="#5aa9e6" stroke-width="3.4"/>
+
+      <!-- 호스 -->
+      <rect x="110" y="213" width="150" height="14" rx="4" fill="#2f3b46"/><rect x="255" y="206" width="22" height="28" rx="3" fill="#8c97a3" stroke="#59636e"/>
+      <path id="hoseFlow" class="flow" d="M118 220H262" stroke="#8ec1ff" stroke-width="3"/>
+
+      <!-- 캘리퍼 (플로팅) -->
+      <g id="cal">
+        <path d="M270 100H604V300H563V135H421V300H270Z" fill="#c8453c" stroke="#7a241f" stroke-width="2"/>
+        <rect x="270" y="298" width="70" height="28" rx="3" fill="#c8453c" stroke="#7a241f" stroke-width="2"/><rect x="262" y="305" width="82" height="15" rx="2" fill="#8c97a3" stroke="#59636e"/>
+        <rect x="300" y="165" width="121" height="110" fill="#e9eef2" stroke="#7a241f" stroke-width="1.5"/>
+        <rect x="322" y="100" width="6" height="66" fill="#e9eef2"/><rect x="270" y="214" width="32" height="12" fill="#e9eef2"/>
+        <rect id="fl1" x="302" y="168" width="38" height="104" fill="#a8d1ff"/>
+        <g id="pg">
+          <rect id="fl2" x="340" y="178" width="74" height="84" fill="#a8d1ff"/>
+          <path d="M340 172H421V268H340V262H414V178H340Z" fill="#c9d2da" stroke="#59636e" stroke-width="1.8" stroke-linejoin="round"/>
+        </g>
+        <rect x="396" y="160" width="10" height="7" rx="1.5" fill="#1f2a37"/><rect x="396" y="273" width="10" height="7" rx="1.5" fill="#1f2a37"/>
+        <rect x="318" y="82" width="14" height="20" fill="#8c97a3" stroke="#59636e"/><rect x="314" y="72" width="22" height="11" rx="2" fill="#59636e"/>
+      </g>
+
+      <!-- 패드 -->
+      <g id="padI"><rect x="421" y="168" width="8" height="114" fill="#59636e"/><rect id="fricI" x="429" y="168" width="14" height="114" fill="#6b5b4b" stroke="#3a2f26"/></g>
+      <g id="padO"><rect id="fricO" x="537" y="168" width="14" height="114" fill="#6b5b4b" stroke="#3a2f26"/><rect x="551" y="168" width="8" height="114" fill="#59636e"/></g>
+
+      <!-- 측정 패널 -->
+      <rect x="668" y="82" width="212" height="214" rx="10" fill="#fff" stroke="#d8dee4"/>
+      <text x="774" y="104" text-anchor="middle" font-size="13" font-weight="800" fill="#1f2a37" data-i="capGauge">측정값</text>
+      <g id="gaug"></g>
+
+      <!-- 바퀴 쪽에서 본 모습 -->
+      <text x="760" y="326" text-anchor="middle" font-size="12" font-weight="800" fill="#1f2a37" data-i="capFace">바퀴 쪽에서 본 모습</text>
+      <g transform="translate(760 440)">
+        <g id="faceRot"><circle id="faceRotor" r="88" fill="#aab4be" stroke="#59636e" stroke-width="2"/><g id="faceSlots"></g><circle r="34" fill="#8c97a3" stroke="#59636e" stroke-width="1.6"/><circle r="10" fill="#3b4a58"/><circle cx="0" cy="-22" r="3.4" fill="#e5484d"/></g>
+        <path d="M-56 -82A100 100 0 0 1 56 -82L50 -52A64 64 0 0 0 -50 -52Z" fill="#c8453c" stroke="#7a241f" stroke-width="2"/>
+      </g>
+
+      <!-- 클릭 영역 -->
+      <g class="part" id="p-dcal" tabindex="0" role="button"><rect class="hit" x="262" y="72" width="344" height="256"/><rect class="hl" x="262" y="72" width="344" height="256" rx="6"/></g>
+      <g class="part" id="p-guide" tabindex="0" role="button"><rect class="hit" x="222" y="294" width="125" height="56"/><rect class="hl" x="222" y="294" width="125" height="56" rx="4"/></g>
+      <g class="part" id="p-hose" tabindex="0" role="button"><rect class="hit" x="106" y="203" width="176" height="34"/><rect class="hl" x="106" y="203" width="176" height="34" rx="6"/></g>
+      <g class="part" id="p-bleed" tabindex="0" role="button"><rect class="hit" x="308" y="68" width="34" height="100"/><rect class="hl" x="308" y="68" width="34" height="34" rx="4"/></g>
+      <g class="part" id="p-hub" tabindex="0" role="button"><rect class="hit" x="400" y="392" width="244" height="150"/><rect class="hl" x="400" y="426" width="244" height="116" rx="6"/></g>
+      <g class="part" id="p-rotor" tabindex="0" role="button"><rect class="hit" x="448" y="148" width="86" height="248"/><rect class="hl" x="448" y="148" width="86" height="248" rx="4"/></g>
+      <g class="part" id="p-piston" tabindex="0" role="button"><rect class="hit" x="338" y="170" width="86" height="100"/><rect class="hl" x="338" y="170" width="86" height="100" rx="4"/></g>
+      <g class="part" id="p-pad" tabindex="0" role="button"><rect class="hit" x="419" y="166" width="28" height="118"/><rect class="hit" x="535" y="166" width="26" height="118"/><rect class="hl" x="419" y="166" width="28" height="118" rx="3"/><rect class="hl" x="535" y="166" width="26" height="118" rx="3"/></g>
+      <g class="part" id="p-seal" tabindex="0" role="button"><rect class="hit" x="392" y="154" width="18" height="18"/><rect class="hit" x="392" y="268" width="18" height="18"/><rect class="hl" x="392" y="154" width="18" height="18" rx="3"/><rect class="hl" x="392" y="268" width="18" height="18" rx="3"/></g>
+    </svg>
+    </div>
+
+    <div class="controls">
+      <button class="btn primary" id="btnPlay">▶</button>
+      <button class="btn" id="btnPrev" data-i="prev" data-t="prevTip">◀ 이전</button>
+      <button class="btn" id="btnNext" data-i="next" data-t="nextTip">다음 ▶</button>
+      <button class="btn" id="btnReset" data-i="reset" data-t="resetTip">↺ 처음으로</button>
+      <div class="speed" id="speedBox"><span data-i="speed">속도</span>
+        <button data-s="0.5">0.5×</button><button data-s="1" class="on">1×</button><button data-s="2">2×</button>
+      </div>
+    </div>
+    <div class="scrub"><input type="range" id="scrub" min="0" max="16" step="0.01" value="0" aria-label="timeline"><span id="tlabel">0.0</span></div>
+    <div class="stepbar" id="stepbar"></div>
+  </section>
+
+  <aside class="side">
+    <section class="card panel" id="stepCard"></section>
+    <section class="card panel" id="partCard"></section>
+  </aside>
+</main>
+
+<div class="parts-wrap">
+  <section class="card parts">
+    <h2 data-i="partsTitle">부품 목록</h2>
+    <div class="chips" id="partChips"></div>
+  </section>
+</div>
+<footer data-i="foot"></footer>
+
+<script src="../../assets/site.js" data-root="../../" data-page="topic" data-category="car" data-topic="brake"></script>
+<script src="../../assets/explainer.js"></script>
+<script src="brake-data.js"></script>
+<script src="brake-scenes.js"></script>
+</body>
+</html>

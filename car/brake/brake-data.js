@@ -1,0 +1,255 @@
+/* 브레이크 주제 데이터 — 모든 문구는 [한국어, English] 순서 배열입니다. */
+window.BRAKE = (function () {
+  const f0 = v => Math.round(v);
+  const f1 = v => v.toFixed(1);
+
+  const ui = {
+    ko: {
+      title: '브레이크는 어떻게 동작할까? — 인터랙티브 단면도',
+      h1: '🛑 브레이크는 어떻게 동작할까?',
+      sub: '발로 밟은 힘이 오일을 타고 바퀴로 가서, 패드가 회전하는 원판(로터)을 조여 운동에너지를 열로 바꿔요. 부품을 눌러 가며 알아보세요.',
+      lead: '🛑 이 페이지는 일반 승용차의 <b>유압식 디스크 브레이크</b>를 기준으로 했어요. <b>유압 계통</b> 탭에서는 페달 → 부스터 → 마스터 실린더 → ABS 유닛 → 4바퀴로 힘이 전해지는 길을, <b>디스크 브레이크 단면</b> 탭에서는 캘리퍼 안의 피스톤·패드·로터를 확대해서 봐요. <b>🛑 일반 제동</b>과 <b>⚡ ABS 작동(미끄러운 노면 급제동)</b>을 비교해 보세요. 전기차의 회생제동 등 세부 구조는 차마다 달라요.',
+      foot: '도면은 이해를 돕기 위해 단순화한 모식도예요(수치는 설명용 근사값, 패드 간극은 크게 과장했어요). 브레이크는 안전과 직결돼요. 점검·교환은 정비 전문가에게 맡기세요. · 키보드: 스페이스(재생/정지), ←/→(단계 이동), Esc(선택 해제)',
+      capSpeed: '차 속도', capPress: '마스터 실린더 압력', capSlip: '바퀴 슬립(미끄러짐)', capKmh: 'km/h', capBar: 'bar',
+      statNormal: '정상 제동 — 압력이 그대로 4바퀴로 전달돼요', statAbs: 'ABS 개입 — 밸브가 압력을 줄였다 올려요', statIdle: '대기 — 브레이크를 밟지 않았어요',
+      capGauge: '측정값', capPressD: '캘리퍼 유압', capClamp: '클램핑력', capTorque: '제동 토크(바퀴 1개)', capTemp: '로터 온도',
+      capFace: '바퀴 쪽에서 본 모습', capAir: '냉각 공기', capGap: '패드 간극(과장)',
+    },
+    en: {
+      title: 'How Do Brakes Work? — Interactive Cutaway',
+      h1: '🛑 How do brakes work?',
+      sub: 'Your foot force travels through fluid to the wheels, where pads squeeze a spinning disc (the rotor) and turn motion into heat. Click the parts to explore.',
+      lead: '🛑 This page is based on a typical passenger-car <b>hydraulic disc brake</b>. The <b>Hydraulic system</b> tab follows the force from pedal → booster → master cylinder → ABS unit → four wheels; the <b>Disc brake cutaway</b> tab zooms into the piston, pads and rotor inside the caliper. Compare <b>🛑 Normal braking</b> with <b>⚡ ABS active (hard stop on a slippery road)</b>. Details such as regenerative braking in EVs differ between cars.',
+      foot: 'This is a simplified schematic (numbers are approximate; pad clearance is greatly exaggerated). Brakes are safety-critical: leave inspection and repairs to a qualified mechanic. · Keyboard: Space (play/pause), ←/→ (steps), Esc (deselect)',
+      capSpeed: 'Vehicle speed', capPress: 'Master cylinder pressure', capSlip: 'Wheel slip', capKmh: 'km/h', capBar: 'bar',
+      statNormal: 'Normal braking — pressure goes straight to all four wheels', statAbs: 'ABS active — valves release and re-apply pressure', statIdle: 'Idle — the brake is not pressed',
+      capGauge: 'Readouts', capPressD: 'Caliper pressure', capClamp: 'Clamping force', capTorque: 'Brake torque (1 wheel)', capTemp: 'Rotor temperature',
+      capFace: 'Seen from the wheel side', capAir: 'Cooling air', capGap: 'Pad clearance (exaggerated)',
+    },
+  };
+  const modes = [
+    { id: 'normal', label: ['🛑 일반 제동', '🛑 Normal braking'] },
+    { id: 'abs', label: ['⚡ ABS 작동 (미끄러운 노면)', '⚡ ABS active (slippery road)'] },
+  ];
+  const names = { hyd: ['유압 계통', 'Hydraulic system'], disc: ['디스크 브레이크 단면', 'Disc brake cutaway'] };
+
+  /* ---------- 장면 1: 유압 계통 ---------- */
+  const hyd = [
+    { id: 'pedal', n: 1, m: [44, 160], lead: [[52, 160], [61, 160]], l: { x: 14, y: 372, a: 'start' }, lbl: ['브레이크 페달', 'Brake pedal'],
+      name: ['브레이크 페달', 'Brake pedal'], short: ['페달', 'Pedal'], zone: ['운전석 발밑', 'Driver\'s footwell'],
+      role: ['운전자의 발힘을 받아 브레이크 계통에 입력하는 지렛대예요.', 'A lever that takes the driver\'s foot force and feeds it into the brake system.'],
+      how: ['페달은 위쪽 축을 중심으로 돌면서 아래 발판을 밟은 힘을 약 3~4배로 키워 푸시로드(막대)를 밀어요(지렛대 원리). 이 힘이 다시 부스터와 마스터 실린더에서 더 커져요. 밟는 깊이는 감속의 크기를 정해요: 살짝 밟으면 부드럽게, 깊이 밟으면 세게 서요.',
+            'The pedal pivots about its top and multiplies the force of your foot by about 3–4 at the pushrod (lever principle). The booster and master cylinder then amplify it further. How far you press sets how hard the car slows: a light press is gentle, a deep press is hard.'],
+      trouble: ['페달이 평소보다 푹 들어가거나 스펀지처럼 물렁하면 브레이크 오일에 공기가 섞였거나 오일이 샌다는 신호예요. 페달이 돌처럼 딱딱하면 부스터(부압) 문제일 수 있어요. 바로 점검받으세요.', 'A pedal that sinks deeper than usual or feels spongy suggests air in the brake fluid or a leak. A rock-hard pedal can mean a booster (vacuum) problem. Get it checked right away.'],
+      safety: ['ABS가 작동하면 페달이 떨리고 "드르륵" 소리가 나는 게 정상이에요. 이때 발을 떼거나 펌핑하지 말고 계속 꾹 밟으세요.', 'When ABS works the pedal pulses and you hear a buzz: that is normal. Do not lift or pump the pedal; keep pressing firmly.'],
+      principle: [['지렛대', '힘의 증폭'], ['Lever', 'Force multiplication']], related: ['booster', 'master'],
+      live: s => [`페달 <b>${f0(s.pedal * 100)}%</b> · 발힘 약 <b>${f0(s.pedal * 250)}N</b>`, `Pedal <b>${f0(s.pedal * 100)}%</b> · foot force about <b>${f0(s.pedal * 250)} N</b>`] },
+
+    { id: 'booster', n: 2, m: [178, 152], l: { x: 205, y: 298, a: 'middle' }, lbl: ['브레이크 부스터', 'Brake booster'],
+      name: ['브레이크 부스터 (진공 배력 장치)', 'Brake booster (vacuum servo)'], short: ['부스터', 'Booster'], zone: ['페달과 마스터 실린더 사이', 'Between pedal and master cylinder'],
+      role: ['엔진이 만든 진공(부압)의 힘을 빌려 페달 힘을 3~5배로 키워 주는 장치예요.', 'Borrows engine vacuum to multiply the pedal force about 3–5 times.'],
+      how: ['동그란 통 안에 막(다이어프램)이 있어요. 한쪽은 엔진 흡기에서 빨아낸 진공, 반대쪽은 평소엔 진공이지만 페달을 밟으면 밸브가 열려 대기(공기)가 들어와요. 두 쪽의 압력 차이 × 막의 넓은 면적이 큰 힘이 돼 푸시로드를 거들어요. 그래서 엔진이 켜져 있으면 페달이 가볍게 들어가요.',
+            'Inside the drum is a diaphragm. One side is held at vacuum drawn from the engine intake; the other side is also vacuum at rest, but pressing the pedal opens a valve and lets atmospheric air in. The pressure difference times the diaphragm\'s large area makes a big force that helps push the rod. That is why the pedal is light while the engine runs.'],
+      trouble: ['엔진이 꺼진 채 몇 번 밟으면 진공이 빠져 페달이 딱딱해져요(정상). 시동 후에도 딱딱하면 진공 호스·체크밸브·부스터를 점검해야 해요. 전기차·하이브리드는 전동 진공펌프나 전동 부스터를 써요.', 'With the engine off, a few presses use up the vacuum and the pedal gets hard (normal). If it stays hard after starting, check the vacuum hose, check valve and booster. EVs and hybrids use an electric vacuum pump or an electric booster.'],
+      principle: [['압력차 × 면적', '진공'], ['Pressure difference × area', 'Vacuum']], related: ['pedal', 'master'],
+      live: s => [`부스터가 발힘 <b>${f0(s.pedal * 250)}N</b> → 약 <b>${f0(s.pedal * 250 * 4)}N</b>으로 키워요`, `Booster turns <b>${f0(s.pedal * 250)} N</b> into about <b>${f0(s.pedal * 250 * 4)} N</b>`] },
+
+    { id: 'master', n: 3, m: [335, 210], l: { x: 335, y: 302, a: 'middle' }, lbl: ['마스터 실린더', 'Master cylinder'],
+      name: ['마스터 실린더 (탠덤)', 'Master cylinder (tandem)'], short: ['마스터 실린더', 'Master cylinder'], zone: ['부스터 앞쪽', 'In front of the booster'],
+      role: ['기계적인 힘을 유압(오일의 압력)으로 바꾸는 펌프예요.', 'A pump that turns mechanical force into hydraulic pressure.'],
+      how: ['부스터가 미는 피스톤이 실린더 안의 브레이크 오일을 눌러 압력을 만들어요. 피스톤이 두 개(탠덤)라 회로가 둘로 나뉘어요. 보통 대각선(왼앞+오른뒤, 오른앞+왼뒤)으로 묶어서, 한 회로가 새도 나머지 두 바퀴로는 서요. 파스칼의 원리 덕에 오일은 압력을 모든 방향으로 똑같이 전달해요.',
+            'The pistons pushed by the booster squeeze brake fluid in the bore to create pressure. With two pistons (tandem) there are two separate circuits, usually split diagonally (front-left + rear-right, front-right + rear-left), so if one leaks the other still stops two wheels. By Pascal\'s principle the fluid passes pressure equally in all directions.'],
+      trouble: ['안쪽 씰이 닳으면 페달이 서서히 바닥까지 내려가요(누유). 브레이크 경고등이 켜지면 한 회로 이상일 수 있어요. 오일이 마스터 실린더 뒤쪽 부스터로 새는지도 확인해야 해요.', 'Worn internal seals let the pedal slowly sink to the floor (internal leak). A brake warning light can mean one circuit has failed. Also check for fluid leaking into the booster behind it.'],
+      principle: [['파스칼의 원리', '이중 회로'], ['Pascal\'s principle', 'Dual circuit']], related: ['reservoir', 'booster', 'lines'],
+      live: s => [`마스터 압력 <b>${f0(s.pm * 100)} bar</b>`, `Master pressure <b>${f0(s.pm * 100)} bar</b>`] },
+
+    { id: 'reservoir', n: 4, m: [331, 150], l: { x: 331, y: 124, a: 'middle' }, lbl: ['오일 리저버', 'Fluid reservoir'],
+      name: ['브레이크 오일 리저버', 'Brake fluid reservoir'], short: ['오일 통', 'Fluid reservoir'], zone: ['마스터 실린더 위', 'On top of the master cylinder'],
+      role: ['브레이크 오일을 저장해 두었다가 마스터 실린더에 채워 주는 통이에요.', 'Stores brake fluid and keeps the master cylinder topped up.'],
+      how: ['패드가 닳으면 캘리퍼 피스톤이 더 앞으로 나와 있어야 해서 라인 속 오일이 조금씩 줄어요. 그만큼 통의 오일 수위가 천천히 내려가는 게 정상이에요. 통 안의 칸막이는 한 회로가 새도 다른 쪽 오일이 남게 해요. 브레이크 오일(DOT 3·4·5.1)은 공기 중 수분을 빨아들여서 끓는점이 내려가요.',
+            'As pads wear, caliper pistons sit further out, so some fluid leaves the reservoir and the level falls slowly (normal). Internal baffles keep fluid in one circuit if the other leaks. Brake fluid (DOT 3, 4, 5.1) absorbs moisture from the air, which lowers its boiling point.'],
+      trouble: ['수위가 MIN 아래로 급하게 내려가면 누유를 의심하세요. 오일이 수분을 먹으면 연속 제동 때 끓어서 기포가 생기고 페달이 빠져요(베이퍼 록). 보통 2년마다 교체를 권해요.', 'A fast drop below MIN suggests a leak. Water-laden fluid can boil during repeated braking, forming vapor bubbles that make the pedal sink (vapor lock). Replacement about every 2 years is typical.'],
+      safety: ['브레이크 오일은 도장을 상하게 하고 독성이 있어요. 피부·눈에 닿지 않게 하세요.', 'Brake fluid damages paint and is toxic. Keep it off skin and eyes.'],
+      principle: [['저장과 보충', '흡습성'], ['Storage & refill', 'Hygroscopic fluid']], related: ['master'],
+      live: s => ['<b>수위 정상</b> — 패드가 닳을수록 천천히 내려가요', '<b>Level OK</b> — it falls slowly as pads wear'] },
+
+    { id: 'hcu', n: 5, m: [458, 158], l: { x: 495, y: 140, a: 'middle' }, lbl: ['ABS 유압 유닛', 'ABS hydraulic unit'],
+      name: ['ABS 유압 유닛과 ECU', 'ABS hydraulic unit & ECU'], short: ['ABS 유닛', 'ABS unit'], zone: ['엔진룸, 마스터 실린더 근처', 'Engine bay near the master cylinder'],
+      role: ['바퀴가 잠기려 하면 그 바퀴의 압력만 빠르게 줄였다 올리는 밸브·펌프 묶음이에요.', 'A bundle of valves and a pump that rapidly lowers and re-applies pressure at a wheel that is about to lock.'],
+      how: ['바퀴마다 "입구 밸브"(압력 통과)와 "출구 밸브"(압력 빼기)가 있어요. 평소엔 입구가 열려 마스터 압력이 그대로 통과해요. ECU가 한 바퀴의 속도가 갑자기 떨어지는 걸 알아채면 ① 입구를 닫아 압력 유지 → ② 출구를 열어 압력 감소 → ③ 바퀴가 다시 돌면 펌프로 압력 회복을 초당 수~십수 번 반복해요. 빠진 오일은 펌프가 마스터 쪽으로 되돌려 보내서 페달이 떨려요.',
+            'Each wheel has an inlet valve (lets pressure through) and an outlet valve (releases it). Normally the inlet is open and master pressure passes straight through. When the ECU sees one wheel\'s speed suddenly dropping it (1) closes the inlet to hold, (2) opens the outlet to reduce, and (3) once the wheel spins up again restores pressure, repeating several to a dozen-plus times a second. The pump returns released fluid toward the master cylinder, which is why the pedal pulses.'],
+      trouble: ['ABS 경고등이 켜지면 ABS가 꺼진 상태예요. 일반 브레이크는 작동하지만 급제동 때 바퀴가 잠길 수 있어요. 센서 오염·배선·유닛 이상이 원인일 수 있어요. 점검을 받으세요.', 'If the ABS warning light is on, ABS is disabled. The normal brakes still work, but wheels can lock in a hard stop. Causes include a dirty sensor, wiring or the unit. Get it checked.'],
+      principle: [['피드백 제어', '밸브 제어', '슬립률'], ['Feedback control', 'Valve control', 'Slip ratio']], related: ['sensor', 'lines', 'tire'],
+      goto: { scene: 'disc', part: 'hose', label: ['캘리퍼까지 오일이 가는 곳 보기 →', 'See where the fluid reaches the caliper →'] },
+      live: s => s.absOn ? [`<b>ABS 개입</b> — 바퀴 ${f0(s.slip[0] * 100)}% 미끄러짐 → ${s.dump ? '압력 감소' : '압력 회복'}`, `<b>ABS active</b> — wheel slip ${f0(s.slip[0] * 100)}% → ${s.dump ? 'releasing' : 're-applying'}`] : ['<b>대기</b> — 압력을 그대로 통과시켜요', '<b>Standby</b> — passing pressure straight through'] },
+
+    { id: 'lines', n: 6, m: [600, 150],
+      name: ['브레이크 라인 (강관·호스)', 'Brake lines (pipes & hoses)'], short: ['브레이크 라인', 'Brake lines'], zone: ['차체 아래', 'Under the body'],
+      role: ['유압을 마스터 실린더에서 바퀴로 전해 주는 관이에요.', 'Pipes that carry hydraulic pressure from the master cylinder to the wheels.'],
+      how: ['차체에는 단단한 강관을, 흔들리는 바퀴 쪽에는 고무·보강 호스를 써요. 오일은 거의 압축되지 않아서 마스터 실린더에서 민 만큼이 거의 그대로 캘리퍼 피스톤을 밀어요(그래서 반응이 빨라요). 단면이 작은 라인 속을 오일이 아주 조금 움직이는 것뿐이에요.',
+            'Rigid steel pipes run along the body and reinforced rubber hoses reach the moving wheels. Fluid is nearly incompressible, so almost exactly what the master cylinder pushes moves the caliper pistons (hence the quick response). The fluid only moves a tiny distance in these narrow lines.'],
+      trouble: ['호스가 오래되어 갈라지거나 부풀면 페달이 물렁해져요. 강관이 녹슬면 누유가 생겨요. 겨울철 염화칼슘 지역에서는 특히 자주 점검하세요.', 'Aged hoses can crack or bulge, making the pedal spongy; rusted steel pipes leak. Inspect often where road salt is used.'],
+      safety: ['라인에서 오일이 새면 브레이크를 잃을 수 있어요. 오일 자국이나 바닥의 젖은 얼룩을 발견하면 운행하지 마세요.', 'A leaking line can cost you the brakes. If you see fluid stains, do not drive.'],
+      principle: [['비압축성 유체', '압력 전달'], ['Incompressible fluid', 'Pressure transmission']], related: ['master', 'hcu', 'caliper'],
+      goto: { scene: 'disc', part: 'hose', label: ['캘리퍼 쪽 호스 보기 →', 'See the hose at the caliper →'] },
+      live: s => [`라인 압력 <b>${f0(s.pw[0] * 100)} bar</b> (왼쪽 앞바퀴)`, `Line pressure <b>${f0(s.pw[0] * 100)} bar</b> (front-left)`] },
+
+    { id: 'caliper', n: 7, m: [636, 94], lead: [[644, 99], [654, 108]],
+      name: ['캘리퍼와 디스크 (바퀴 4개)', 'Calipers & discs (four wheels)'], short: ['캘리퍼', 'Calipers'], zone: ['각 바퀴 안쪽', 'Inside each wheel'],
+      role: ['회전하는 원판(로터)을 양쪽에서 패드로 조여 속도를 줄이는 장치예요.', 'Clamps the spinning disc (rotor) from both sides with pads to slow it down.'],
+      how: ['유압이 캘리퍼 안의 피스톤을 밀면 패드가 로터를 조여서 마찰이 생겨요. 이때 차의 운동에너지(½mv²)가 마찰열로 바뀌어요. 승용차는 제동할 때 무게가 앞으로 쏠려서 앞바퀴가 제동력의 약 60~70%를 맡아요. 그래서 앞 브레이크가 더 크고 두꺼워요. (뒤는 디스크 또는 드럼을 써요.)',
+            'Hydraulic pressure pushes the pistons so the pads squeeze the rotor, creating friction. The car\'s kinetic energy (½mv²) turns into frictional heat. Weight shifts forward under braking, so the front wheels do about 60–70% of the work, which is why front brakes are bigger and thicker. (The rear uses discs or drums.)'],
+      trouble: ['한쪽으로 쏠리며 서면 한쪽 캘리퍼가 고착됐을 수 있어요. 바퀴 쪽에서 타는 냄새가 나면 패드가 끌리는 거예요. 아래 장면에서 자세히 볼 수 있어요.', 'Pulling to one side when stopping may mean a stuck caliper. A burning smell from a wheel means a dragging pad. See the next tab for the detail.'],
+      principle: [['마찰', '에너지 변환', '무게 이동'], ['Friction', 'Energy conversion', 'Weight transfer']], related: ['lines', 'tire', 'sensor'],
+      goto: { scene: 'disc', part: 'dcal', label: ['캘리퍼 단면 보기 →', 'See the caliper cutaway →'] },
+      live: s => [`캘리퍼 압력 <b>${f0(s.pw[0] * 100)} bar</b> · 바퀴 속도 <b>${f0(s.v * s.r[0])} km/h</b>`, `Caliper pressure <b>${f0(s.pw[0] * 100)} bar</b> · wheel speed <b>${f0(s.v * s.r[0])} km/h</b>`] },
+
+    { id: 'sensor', n: 8, m: [740, 144], lead: [[735, 137], [731, 128]],
+      name: ['휠 속도 센서', 'Wheel speed sensor'], short: ['휠 속도 센서', 'Wheel speed sensor'], zone: ['각 바퀴 허브 옆', 'Beside each wheel hub'],
+      role: ['바퀴가 얼마나 빨리 도는지 ABS 컴퓨터에 알려 주는 센서예요.', 'Tells the ABS computer how fast each wheel is turning.'],
+      how: ['허브에 붙은 톱니 링(톤 링)이 돌면서 센서 앞을 지날 때마다 자기장이 변해 전기 펄스가 나와요. 펄스가 많을수록 빨리 도는 거예요. ECU는 네 바퀴의 속도를 비교해서, 한 바퀴만 갑자기 느려지면 "곧 잠기겠구나"라고 판단해요. 이 신호는 차체 자세 제어(ESC)와 속도계에도 쓰여요.',
+            'A toothed ring (tone ring) on the hub passes in front of the sensor, and each tooth changes the magnetic field to make an electrical pulse. More pulses means faster rotation. The ECU compares all four wheels and, if one suddenly slows, concludes it is about to lock. The signal also feeds stability control (ESC) and the speedometer.'],
+      trouble: ['센서나 톤 링에 쇳가루·진흙이 끼면 ABS 경고등이 켜질 수 있어요. 바퀴 베어링 유격이 커져도 신호가 흔들려요.', 'Metal dust or mud on the sensor or tone ring can trigger the ABS light, and so can a loose wheel bearing.'],
+      principle: [['자기 유도', '펄스 계수'], ['Magnetic induction', 'Pulse counting']], related: ['hcu', 'tire'],
+      live: s => [`FL <b>${f0(s.v * s.r[0])}</b> · FR <b>${f0(s.v * s.r[1])}</b> · RL <b>${f0(s.v * s.r[2])}</b> · RR <b>${f0(s.v * s.r[3])}</b> km/h`, `FL <b>${f0(s.v * s.r[0])}</b> · FR <b>${f0(s.v * s.r[1])}</b> · RL <b>${f0(s.v * s.r[2])}</b> · RR <b>${f0(s.v * s.r[3])}</b> km/h`] },
+
+    { id: 'tire', n: 9, m: [700, 172],
+      name: ['타이어와 노면 마찰', 'Tires & road friction'], short: ['타이어', 'Tires'], zone: ['바퀴 바깥', 'Outside each wheel'],
+      role: ['브레이크가 만든 제동 토크를 노면에 전해 실제로 차를 세우는 부품이에요.', 'Passes the braking torque to the road, which is what actually stops the car.'],
+      how: ['브레이크는 바퀴를 늦추는 것이고, 차를 세우는 힘은 타이어와 노면 사이 마찰에서 나와요. 마른 아스팔트의 마찰계수는 약 0.8~1.0, 젖은 길 약 0.5, 눈길 약 0.2, 빙판 약 0.1이에요. 바퀴가 완전히 잠겨 미끄러질 때보다 살짝 구르며 미끄러질 때(슬립 약 10~20%) 마찰이 가장 커요. ABS는 이 구간을 유지하려고 해요.',
+            'The brake only slows the wheel; the force that stops the car comes from friction between tire and road. The friction coefficient is about 0.8–1.0 on dry asphalt, about 0.5 on wet, about 0.2 on snow and about 0.1 on ice. Friction is greatest when the wheel is rolling with a little slip (about 10–20%) rather than fully locked and skidding. ABS tries to stay in that window.'],
+      trouble: ['타이어 홈이 닳으면(1.6mm 이하) 젖은 길에서 제동거리가 크게 늘어요. 공기압이 낮아도 제동 성능이 떨어져요. 제동거리는 속도의 제곱에 비례해서 속도가 2배면 약 4배가 돼요.', 'Worn tread (below 1.6 mm) greatly lengthens stopping on wet roads, as does low pressure. Braking distance grows with the square of speed: twice the speed is about four times the distance.'],
+      principle: [['마찰계수', '슬립률', '제동거리 ∝ v²'], ['Friction coefficient', 'Slip ratio', 'Stopping distance ∝ v²']], related: ['caliper', 'sensor', 'hcu'],
+      live: s => [`차 속도 <b>${f0(s.v)} km/h</b> · 바퀴 슬립 <b>${f0(s.slip[0] * 100)}%</b>${s.absOn ? ' (잠기려는 중)' : ''}`, `Speed <b>${f0(s.v)} km/h</b> · wheel slip <b>${f0(s.slip[0] * 100)}%</b>${s.absOn ? ' (about to lock)' : ''}`] },
+  ];
+
+  /* ---------- 장면 2: 디스크 브레이크 단면 ---------- */
+  const disc = [
+    { id: 'hose', n: 1, m: [200, 220], l: { x: 160, y: 196, a: 'middle' }, lbl: ['브레이크 호스', 'Brake hose'],
+      name: ['브레이크 호스 (유압 입구)', 'Brake hose (hydraulic inlet)'], short: ['브레이크 호스', 'Brake hose'], zone: ['차체 → 캘리퍼', 'Body → caliper'],
+      role: ['마스터 실린더에서 온 오일을 캘리퍼 안으로 넣어 주는 유연한 관이에요.', 'A flexible hose that brings fluid from the master cylinder into the caliper.'],
+      how: ['바퀴는 서스펜션과 조향으로 위아래·좌우로 움직여서 이 구간은 구부러지는 고무·강선 호스를 써요. 끝은 속이 빈 볼트(밴조 볼트)로 캘리퍼에 연결돼요. 호스가 부풀면 압력이 새 나가듯 줄어서 페달이 물렁해져요. 그래서 보강 호스(강선 메시)를 쓰기도 해요.',
+            'Wheels move up, down and side to side with suspension and steering, so this section uses a flexible rubber or braided-steel hose. Its end bolts to the caliper through a hollow banjo bolt. A bulging hose soaks up pressure and makes the pedal spongy, so some cars use braided (steel mesh) hoses.'],
+      trouble: ['균열·부풀음·오일 번짐이 보이면 교체하세요. 호스가 꼬이거나 다른 부품에 닿아도 마모돼요.', 'Replace if you see cracks, bulges or weeping fluid. A twisted hose or one rubbing on parts also wears out.'],
+      safety: ['호스를 분리하면 브레이크 오일이 새고 공기가 들어가요. 교체 후 반드시 공기 빼기(블리딩)를 해야 해요.', 'Disconnecting the hose spills fluid and lets in air. Bleed the brakes after any replacement.'],
+      principle: [['유연 배관', '압력 전달'], ['Flexible plumbing', 'Pressure transmission']], related: ['piston', 'bleed'],
+      goto: { scene: 'hyd', part: 'lines', label: ['유압 계통 전체 보기 →', 'See the whole hydraulic system →'] },
+      live: s => [`호스 압력 <b>${f0(s.bar)} bar</b>`, `Hose pressure <b>${f0(s.bar)} bar</b>`] },
+
+    { id: 'bleed', n: 2, m: [372, 72], l: { x: 392, y: 76, a: 'start' }, lbl: ['블리더 스크류', 'Bleed screw'], lead: [[363, 74], [334, 82]],
+      name: ['블리더 스크류 (공기 빼기 나사)', 'Bleed screw'], short: ['블리더', 'Bleed screw'], zone: ['캘리퍼 맨 위', 'Top of the caliper'],
+      role: ['라인에 들어간 공기를 빼내는 작은 나사 구멍이에요.', 'A small screw port for letting trapped air out of the system.'],
+      how: ['공기는 오일과 달리 압축돼서 피스톤을 충분히 밀지 못해요. 그래서 오일이 처음 차거나 교체할 때 공기를 빼야 해요. 공기는 위로 올라가니 블리더가 캘리퍼 맨 위에 있어요. 페달을 밟은 채 나사를 풀어 오일과 함께 공기를 내보내고 다시 잠가요.',
+            'Unlike fluid, air compresses and cannot push the pistons properly, so it must be removed when the system is filled or serviced. Air rises, which is why the bleeder sits at the very top. With the pedal held down, the screw is opened to let air out with some fluid, then closed.'],
+      trouble: ['공기가 남으면 페달이 푹 꺼져요(스펀지 느낌). 나사가 녹슬어 부러지는 경우가 있어서 무리해서 돌리지 마세요.', 'Leftover air makes the pedal spongy. Rusty bleed screws can snap, so do not force them.'],
+      principle: [['부력(공기가 위로)', '압축성 비교'], ['Buoyancy (air rises)', 'Compressibility']], related: ['hose', 'piston'],
+      live: s => ['<b>잠겨 있음</b> — 정비 때만 열어요', '<b>Closed</b> — opened only during service'] },
+
+    { id: 'dcal', n: 3, m: [570, 112], l: { x: 612, y: 108, a: 'start' }, lbl: ['캘리퍼', 'Caliper'],
+      name: ['캘리퍼 (플로팅 타입)', 'Caliper (floating type)'], short: ['캘리퍼', 'Caliper'], zone: ['로터 가장자리를 감싸는 곳', 'Straddling the rotor edge'],
+      role: ['로터를 가장자리에서 C자 모양으로 감싸 양쪽 패드를 지지하는 몸체예요.', 'The C-shaped body that straddles the rotor edge and holds both pads.'],
+      how: ['피스톤은 안쪽(차체 쪽)에만 있어요. 피스톤이 안쪽 패드를 로터로 밀면 반작용으로 캘리퍼 몸체가 안쪽으로 당겨지면서 바깥쪽 패드를 반대 방향에서 로터로 끌어당겨요. 몸체가 가이드 핀 위에서 미끄러지며 움직여서 "플로팅(떠 있는) 캘리퍼"라 불러요. 한쪽 피스톤만으로 양쪽을 같은 힘으로 조일 수 있어서 구조가 단순하고 싸요. 고성능차는 양쪽에 피스톤이 있는 고정식(대향 피스톤)을 써요.',
+            'The piston is on the inboard side only. When it pushes the inner pad into the rotor, the reaction pulls the caliper body inward, which draws the outer pad into the rotor from the opposite side. The body slides on guide pins, hence "floating" caliper. One piston can clamp both sides with equal force, keeping it simple and cheap. Performance cars use fixed calipers with pistons on both sides.'],
+      trouble: ['가이드 핀이 녹슬거나 윤활이 없으면 캘리퍼가 미끄러지지 못해서 한쪽 패드만 닳아요. 제동 후 바퀴가 뜨거워지고 연비가 나빠져요.', 'If guide pins rust or run dry the caliper cannot slide, so only one pad wears and the wheel gets hot and drags, costing fuel economy.'],
+      principle: [['반작용', '플로팅 구조'], ['Action–reaction', 'Floating design']], related: ['piston', 'guide', 'pad'],
+      goto: { scene: 'hyd', part: 'caliper', label: ['차 전체에서 위치 보기 →', 'See where it sits on the car →'] },
+      live: s => [`클램핑력 <b>${f1(s.clamp)} kN</b> · 캘리퍼 이동(과장) ${f1(s.c * 7)}`, `Clamping force <b>${f1(s.clamp)} kN</b> · caliper travel (exaggerated) ${f1(s.c * 7)}`] },
+
+    { id: 'piston', n: 4, m: [380, 192],
+      name: ['캘리퍼 피스톤', 'Caliper piston'], short: ['피스톤', 'Piston'], zone: ['캘리퍼 안 실린더', 'In the caliper bore'],
+      role: ['유압을 받아 패드를 로터로 미는 컵 모양 피스톤이에요.', 'A cup-shaped piston that takes hydraulic pressure and pushes the pad onto the rotor.'],
+      how: ['힘 = 압력 × 면적이에요. 지름 약 54mm(면적 약 23cm²)인 피스톤에 60bar가 걸리면 약 13.7kN(톤 중 약 1.4톤)의 힘이 패드를 눌러요. 피스톤이 클수록 같은 압력에서 더 센 힘이 나와요. 피스톤 입구의 고무 부츠는 먼지·물이 들어가는 걸 막아요.',
+            'Force = pressure × area. With a piston about 54 mm across (about 23 cm²) at 60 bar, roughly 13.7 kN (about 1.4 tonnes-force) presses on the pad. A larger piston gives more force at the same pressure. The rubber boot at its mouth keeps out dirt and water.'],
+      trouble: ['부츠가 찢어져 물이 들어가면 피스톤이 녹슬어 고착돼요. 한쪽 바퀴만 심하게 뜨거워지고 끌리는 소리가 나요.', 'If a torn boot lets water in, the piston rusts and seizes: one wheel gets very hot and drags with a grinding noise.'],
+      principle: [['F = P × A', '파스칼의 원리'], ['F = P × A', 'Pascal\'s principle']], related: ['seal', 'pad', 'hose'],
+      live: s => [`압력 <b>${f0(s.bar)} bar</b> × 면적 23cm² = <b>${f1(s.clamp)} kN</b>`, `<b>${f0(s.bar)} bar</b> × 23 cm² = <b>${f1(s.clamp)} kN</b>`] },
+
+    { id: 'seal', n: 5, m: [402, 148], lead: [[402, 157], [402, 163]],
+      name: ['피스톤 씰 (롤백 씰)', 'Piston seal (rollback seal)'], short: ['피스톤 씰', 'Piston seal'], zone: ['실린더 입구 홈', 'Groove at the bore mouth'],
+      role: ['오일이 새지 않게 막고, 밟았다 놓으면 피스톤을 살짝 되돌려 패드를 떼 주는 고무 링이에요.', 'A rubber ring that seals the fluid and, when you release the pedal, pulls the piston back slightly so the pads let go.'],
+      how: ['사각 단면의 씰이 홈에 끼어 있어요. 피스톤이 앞으로 나오면 씰은 피스톤에 끌려 아주 조금(0.1mm 안팎) 비틀려요. 압력이 빠지면 씰이 원래 모양으로 돌아가면서 피스톤을 그만큼 되감아요. 그래서 패드와 로터 사이에 작은 간극이 생겨 끌림(드래그)을 막아요. 패드가 닳으면 피스톤이 씰을 미끄러져 더 앞으로 나와서 간극을 스스로 맞춰요.',
+            'A square-section seal sits in a groove. When the piston advances, the seal is dragged and twisted by about 0.1 mm; when pressure drops it springs back and pulls the piston with it. That leaves a small clearance between pad and rotor, preventing drag. As pads wear the piston simply slides further through the seal, which self-adjusts the clearance.'],
+      trouble: ['씰이 굳거나 상하면 피스톤이 안 돌아와서 패드가 로터에 계속 닿아요(끌림). 오일 누유와 과열의 원인이 돼요.', 'A hardened or damaged seal stops the piston from retracting, so the pads keep touching the rotor (drag), causing leaks and overheating.'],
+      principle: [['탄성 복원', '자동 간극 조절'], ['Elastic recovery', 'Self-adjusting clearance']], related: ['piston', 'pad'],
+      live: s => s.c < .1 ? ['<b>복귀 상태</b> — 씰이 피스톤을 되감은 상태', '<b>Retracted</b> — the seal has pulled the piston back'] : ['<b>변형 중</b> — 피스톤이 씰을 비틀며 전진', '<b>Deformed</b> — the piston advances, twisting the seal'] },
+
+    { id: 'pad', n: 6, m: [436, 212],
+      name: ['브레이크 패드 (안쪽·바깥쪽)', 'Brake pads (inner & outer)'], short: ['브레이크 패드', 'Brake pads'], zone: ['로터 양쪽', 'Either side of the rotor'],
+      role: ['로터에 직접 닿아 마찰을 일으키는 소모품이에요.', 'The consumable that rubs directly on the rotor to create friction.'],
+      how: ['쇠 받침판에 마찰재(수지·금속 섬유·세라믹 혼합)를 붙인 구조예요. 마찰재는 로터보다 무르게 만들어서 패드가 먼저 닳도록 해요. 제동하면 마찰 면의 온도가 수백 °C까지 올라요. 너무 뜨거우면 마찰이 급격히 줄어 제동력이 빠져요(페이드). 마찰재는 두께가 약 3mm 이하가 되면 교체해요. 많은 패드에 얇은 금속 마모 표시판이 붙어 있어서 닿으면 "끼익" 소리가 나요.',
+            'A steel backing plate carries a friction lining (a blend of resin, metal fibers and ceramics). The lining is made softer than the rotor so the pad wears first. Surface temperatures reach several hundred °C in braking. If too hot, friction drops sharply and braking fades (brake fade). Replace when the lining is about 3 mm or less. Many pads carry a thin metal wear tab that squeals when it touches.'],
+      trouble: ['"끼익" 소리는 마모 신호일 수 있어요. "드르륵·그그그" 쇠 갈리는 소리는 패드가 다 닳아 받침판이 로터를 긁는 거라 로터까지 망가져요. 새 패드는 길들이기 위해 처음 수백 km는 급제동을 피하세요.', 'A squeal can be the wear tab. A harsh metal grinding means the lining is gone and the backing plate is cutting the rotor. Avoid hard stops for the first few hundred km (about 200 miles) of new pads while they bed in.'],
+      principle: [['마찰', '소모품'], ['Friction', 'Wear item']], related: ['piston', 'rotor', 'dcal'],
+      live: s => [`패드 전진 <b>${f0(s.c * 100)}%</b> · 간극(과장) <b>${s.c > .95 ? '없음(밀착)' : f1((1 - s.c) * 7)}</b>`, `Pad advance <b>${f0(s.c * 100)}%</b> · clearance (exaggerated) <b>${s.c > .95 ? 'none (clamped)' : f1((1 - s.c) * 7)}</b>`] },
+
+    { id: 'rotor', n: 7, m: [490, 360], l: { x: 540, y: 372, a: 'start' }, lbl: ['브레이크 로터(디스크)', 'Brake rotor (disc)'],
+      name: ['브레이크 로터 (벤틸레이티드 디스크)', 'Brake rotor (ventilated disc)'], short: ['브레이크 로터', 'Brake rotor'], zone: ['바퀴와 함께 도는 원판', 'The disc that turns with the wheel'],
+      role: ['바퀴와 같이 돌면서 패드와 마찰하고 열을 받아 내보내는 주철 원판이에요.', 'A cast-iron disc that turns with the wheel, rubs against the pads and sheds the heat.'],
+      how: ['마찰면 두 장 사이에 작은 날개(베인)가 있는 "벤틸레이티드" 구조예요. 로터가 돌면 날개가 팬처럼 공기를 안쪽에서 바깥으로 밀어내서 열을 식혀요. 제동 때 로터는 수백 °C까지 올라요(승용차 보통 200~500°C). 열을 흡수했다가 공기로 내보내는 게 핵심이라 두께와 무게가 제동 성능을 좌우해요. 허브에 가까운 부분(햇 모양)은 바퀴에 볼트로 묶여요.',
+            'It is "ventilated": two friction faces with small vanes between them. As the rotor spins the vanes act like a fan, pumping air outward through the gap to cool it. Under braking the rotor reaches several hundred °C (typically 200–500°C for road cars). Absorbing the heat and shedding it to the air is the whole job, so thickness and mass matter. The hat-shaped center bolts to the hub.'],
+      trouble: ['브레이크를 밟을 때 핸들이나 페달이 "부르르" 떨리면 로터가 휘었거나 두께가 불균일한 거예요(주로 과열·부식). 바닥 면의 깊은 홈이나 최소 두께(로터에 새겨짐) 이하면 교체하세요. 비 온 뒤 표면 녹은 몇 번 밟으면 벗겨져요(정상).', 'Shaking in the steering wheel or pedal while braking means a warped rotor or uneven thickness (usually from heat or corrosion). Replace deep grooves or a rotor below its minimum thickness (stamped on it). Light surface rust after rain wipes off in a few stops (normal).'],
+      safety: ['제동 직후의 로터와 휠은 매우 뜨거워요. 바로 만지지 마세요.', 'Rotors and wheels are very hot right after braking. Do not touch them.'],
+      principle: [['열용량', '강제 대류', '마찰열'], ['Heat capacity', 'Forced convection', 'Frictional heat']], related: ['pad', 'hub'],
+      live: s => [`로터 온도 약 <b>${f0(s.temp)}°C</b> · 제동 토크 <b>${f0(s.torque)} N·m</b>`, `Rotor temperature about <b>${f0(s.temp)}°C</b> · braking torque <b>${f0(s.torque)} N·m</b>`] },
+
+    { id: 'guide', n: 8, m: [292, 340], l: { x: 296, y: 362, a: 'middle' }, lbl: ['가이드 핀', 'Guide pin'],
+      name: ['가이드 핀과 캐리어', 'Guide pins & carrier'], short: ['가이드 핀', 'Guide pins'], zone: ['캘리퍼 아래 고정부', 'Fixed mount below the caliper'],
+      role: ['캘리퍼가 미끄러질 수 있게 받쳐 주는 봉이에요. 캐리어(브래킷)는 차체에 고정돼요.', 'Rods the caliper slides on. The carrier (bracket) is bolted to the car.'],
+      how: ['캐리어는 조향 너클에 고정된 틀이고, 패드가 이 안에서 위치를 잡아요. 가이드 핀에는 그리스(윤활유)를 바르고 고무 부츠로 감싸요. 제동 때 캘리퍼 몸체가 핀을 따라 안쪽으로 미끄러져서 양쪽 패드를 균형 있게 조여요. 제동력이 만든 반력은 캐리어를 통해 차체로 전달돼요.',
+            'The carrier is a frame bolted to the steering knuckle, and the pads sit within it. The guide pins are greased and wrapped in rubber boots. Under braking the caliper body slides inward along them, clamping both pads evenly. Braking reaction forces pass through the carrier into the car.'],
+      trouble: ['핀이 굳으면 한쪽 패드만 닳는 편마모가 생겨요. 패드 교체 때 핀 청소와 그리스 보충을 같이 하는 게 좋아요.', 'Stuck pins cause uneven pad wear. Clean and regrease the pins whenever pads are replaced.'],
+      principle: [['슬라이딩', '윤활'], ['Sliding', 'Lubrication']], related: ['dcal', 'pad'],
+      live: s => [`캘리퍼 이동(과장) <b>${f1(s.c * 7)}</b>`, `Caliper travel (exaggerated) <b>${f1(s.c * 7)}</b>`] },
+
+    { id: 'hub', n: 9, m: [490, 500], l: { x: 540, y: 520, a: 'start' }, lbl: ['허브와 휠', 'Hub & wheel'],
+      name: ['허브 · 휠 베어링 · 휠', 'Hub, wheel bearing & wheel'], short: ['허브', 'Hub'], zone: ['로터 안쪽 중심', 'Center behind the rotor'],
+      role: ['바퀴와 로터를 축에 매달아 부드럽게 돌게 해 주는 부분이에요.', 'Mounts the wheel and rotor on the axle and lets them turn smoothly.'],
+      how: ['허브 플랜지에 로터와 휠이 볼트로 함께 조여져서 같은 속도로 돌아요. 그래서 로터를 조이면 바퀴도 느려져요. 허브 안쪽의 휠 베어링이 무게를 받쳐 주면서 마찰 없이 돌게 해요. 톤 링(ABS 센서가 읽는 톱니)도 보통 여기에 붙어 있어요.',
+            'The rotor and wheel are bolted to the hub flange, so they turn at the same speed. Clamping the rotor therefore slows the wheel. The wheel bearing inside carries the load while letting it spin with little friction. The ABS tone ring is usually mounted here too.'],
+      trouble: ['달릴 때 속도에 따라 "웅~" 하는 소리가 나고 커브에서 달라지면 휠 베어링 마모일 수 있어요. 베어링이 헐거우면 제동 때 패드와 로터가 어긋나요.', 'A speed-dependent hum that changes in curves can mean a worn wheel bearing. A loose bearing lets the rotor wobble against the pads during braking.'],
+      principle: [['회전 지지', '베어링'], ['Rotational support', 'Bearings']], related: ['rotor'],
+      goto: { scene: 'hyd', part: 'sensor', label: ['휠 속도 센서 보기 →', 'See the wheel speed sensor →'] },
+      live: s => [`회전 속도 <b>${f0(s.v * s.r[0])} km/h</b>에 해당`, `Turning at the equivalent of <b>${f0(s.v * s.r[0])} km/h</b>`] },
+  ];
+
+  /* ---------- 단계 ---------- */
+  const step = (t, title, text, focus) => ({ t, title, text, focus });
+  const steps = {
+    hyd: {
+      normal: [
+        step(0, ['① 달리는 중 — 차는 운동에너지를 갖고 있다', '① Cruising — the car carries kinetic energy'], ['시속 60km로 달리는 차는 운동에너지(½mv²)를 갖고 있어요. 차를 세운다는 건 이 에너지를 어딘가로 보내 버리는 일이에요. 브레이크는 그걸 열로 바꿔요.', 'A car at 60 km/h carries kinetic energy (½mv²). Stopping means getting rid of that energy somewhere. Brakes turn it into heat.'], ['tire', 'caliper']),
+        step(2, ['② 페달을 밟는다 — 부스터가 힘을 키워 준다', '② Press the pedal — the booster multiplies the force'], ['발로 약 100~250N을 주면 페달 지렛대가 한 번 키우고, 진공 부스터가 3~5배 더 키워서 마스터 실린더의 피스톤을 밀어요. 엔진이 켜져 있으면 가볍게 밟아도 돼요.', 'Your foot supplies about 100–250 N; the pedal lever multiplies it, then the vacuum booster multiplies it 3–5 times more to push the master cylinder piston. With the engine running a light foot is enough.'], ['pedal', 'booster']),
+        step(3.6, ['③ 마스터 실린더가 유압을 만든다', '③ The master cylinder creates hydraulic pressure'], ['피스톤이 오일을 눌러 압력이 올라가요. 피스톤이 둘이라 회로가 둘로 나뉘어 있고, 오일은 리저버에서 채워져요. 압력은 막힌 오일 속에서 모든 방향으로 똑같이 전해져요.', 'The pistons squeeze the fluid and pressure rises. Two pistons make two separate circuits, fed from the reservoir. In confined fluid, pressure acts equally in all directions.'], ['master', 'reservoir']),
+        step(5, ['④ 오일이 압력을 네 바퀴로 전한다', '④ The fluid carries pressure to all four wheels'], ['압력은 ABS 유닛을 지나 브레이크 라인을 따라 네 바퀴 캘리퍼에 닿아요. 일반 제동에서는 ABS 유닛 안 입구 밸브가 열려 있어 압력이 그대로 통과해요. 라인의 색이 파랑에서 빨강으로 바뀌는 게 압력의 크기예요.', 'Pressure passes through the ABS unit and along the brake lines to all four calipers. In normal braking the unit\'s inlet valves are open, so pressure goes straight through. The line colour from blue to red shows the pressure.'], ['hcu', 'lines']),
+        step(7, ['⑤ 캘리퍼가 패드로 로터를 조인다 → 마찰열', '⑤ Calipers squeeze the rotors — friction makes heat'], ['캘리퍼 피스톤이 패드를 로터에 눌러서 마찰이 생기고 바퀴가 느려져요. 이때 운동에너지가 열로 바뀌어 로터가 뜨거워져요. 타이어와 노면 사이의 마찰이 이 토크를 받아서 실제로 차를 세워요.', 'The caliper pistons press the pads on the rotors, creating friction that slows the wheels. Kinetic energy turns into heat and the rotors warm up. Friction between tire and road takes up this torque and actually stops the car.'], ['caliper', 'tire']),
+        step(10.8, ['⑥ 페달을 놓는다 — 압력이 빠지고 패드가 물러난다', '⑥ Release the pedal — pressure drops and the pads back off'], ['오일이 마스터 실린더로 돌아가고 캘리퍼 씰이 피스톤을 살짝 되감아서 패드가 로터에서 떨어져요. 이제 바퀴는 다시 자유롭게 돌아요. 단면 탭에서 이 장면을 더 자세히 볼 수 있어요.', 'Fluid flows back to the master cylinder and the caliper seal pulls each piston back slightly, freeing the pads from the rotors. The wheels spin freely again. The cutaway tab shows this in detail.'], ['pedal', 'caliper']),
+      ],
+      abs: [
+        step(0, ['① 미끄러운 노면을 달린다', '① Driving on a slippery road'], ['젖은 길이나 빙판은 타이어와 노면의 마찰이 작아요(빙판 마찰계수 약 0.1). 같은 브레이크를 밟아도 바퀴가 쉽게 "잠겨서" 미끄러져요.', 'On wet or icy roads tire grip is low (friction coefficient about 0.1 on ice). The same brake force easily "locks" the wheels and they skid.'], ['tire']),
+        step(2.2, ['② 급제동 — 바퀴가 잠기려 한다', '② Panic stop — the wheels try to lock'], ['페달을 힘껏 밟으면 캘리퍼 압력이 너무 높아서 바퀴가 노면 마찰이 줄 수 있는 것보다 빨리 느려져요. 바퀴 회전수가 차 속도보다 훨씬 빠르게 떨어지는(슬립이 커지는) 걸 휠 속도 센서가 알아채요.', 'Pressing hard makes caliper pressure so high that the wheel slows faster than road friction can support. The wheel speed sensors notice the wheel speed falling much faster than the car\'s speed (slip growing).'], ['pedal', 'sensor']),
+        step(4, ['③ ECU가 판단해 ABS 유닛의 밸브를 연다', '③ The ECU decides and works the ABS valves'], ['ECU가 "곧 잠긴다"고 판단하면 해당 바퀴의 입구 밸브를 닫고 출구 밸브를 열어 압력을 순간적으로 낮춰요. 바퀴가 다시 돌기 시작해요(화면에서 슬립이 줄어요).', 'When the ECU concludes "about to lock" it closes that wheel\'s inlet valve and opens the outlet valve, dropping the pressure instantly. The wheel spins up again (slip falls on screen).'], ['sensor', 'hcu']),
+        step(6, ['④ 압력을 줄였다 올리기를 초당 여러 번 반복한다', '④ Release and re-apply, several times a second'], ['바퀴가 다시 돌면 펌프가 압력을 되돌려 올려요. 압력이 오르고 내리는 주기가 반복되면서 바퀴가 잠기지 않는 한계 근처(슬립 10~20%)를 유지해요. 그래서 제동 중에도 핸들로 방향을 돌릴 수 있어요. 페달이 떨리는 건 이 오일의 맥동 때문이에요.', 'Once the wheel spins up the pump raises the pressure again. Repeating this keeps the wheel hovering near the limit of grip (10–20% slip) without locking, so you can still steer while braking. The pedal pulse is the fluid pulsing.'], ['hcu', 'lines', 'caliper']),
+        step(11.5, ['⑤ 정지 후 페달을 놓는다', '⑤ Stopped — release the pedal'], ['차가 서면 ABS는 더 이상 개입하지 않아요. 페달을 놓으면 압력이 빠지고 평소 상태로 돌아가요.', 'Once the car stops ABS no longer intervenes. Releasing the pedal drops the pressure and everything returns to normal.'], ['pedal']),
+      ],
+    },
+    disc: {
+      normal: [
+        step(0, ['① 패드가 로터에서 살짝 떨어져 있다', '① The pads sit a hair away from the rotor'], ['달리는 동안 패드와 로터 사이에는 눈에 보이지 않을 만큼 작은 간극(약 0.1~0.3mm)이 있어요. 그림은 보이도록 크게 과장했어요. 로터는 바퀴와 함께 돌고 있어요.', 'While driving there is a tiny clearance (about 0.1–0.3 mm) between pad and rotor. The drawing exaggerates it so you can see it. The rotor is spinning with the wheel.'], ['pad', 'rotor', 'hub']),
+        step(2, ['② 유압이 호스를 타고 와 피스톤을 민다', '② Hydraulic pressure arrives and pushes the piston'], ['브레이크 호스로 들어온 오일이 캘리퍼 안쪽의 피스톤 뒤쪽 공간(유압실)을 채워요. 압력 × 피스톤 면적이 피스톤을 앞으로 미는 힘이에요.', 'Fluid from the brake hose fills the chamber behind the caliper piston. Pressure × piston area is the force pushing it forward.'], ['hose', 'piston']),
+        step(3.6, ['③ 안쪽 패드가 닿고, 반작용으로 캘리퍼가 바깥 패드를 당긴다', '③ The inner pad touches; the reaction pulls the outer pad in'], ['피스톤이 안쪽 패드를 로터에 대면 더 밀리지 않는 로터가 반작용으로 피스톤을 되밀어요. 이 반력이 캘리퍼 몸체를 가이드 핀 위에서 안쪽으로 끌어서 바깥쪽 패드도 반대편에서 로터를 조여요.', 'Once the piston presses the inner pad on the rotor, the rotor pushes back. That reaction drags the caliper body inward along the guide pins, so the outer pad closes on the rotor from the other side.'], ['piston', 'pad', 'dcal', 'guide']),
+        step(5.5, ['④ 양쪽에서 조여 마찰 → 열', '④ Clamped from both sides — friction makes heat'], ['패드가 양면을 같은 힘으로 조여서 마찰이 생겨요. 이 마찰이 바퀴의 회전을 늦추면서 운동에너지를 열로 바꿔요. 로터 색이 붉게 변하는 건 온도가 올라가는 걸 나타내요. 제동 토크 = 2 × 마찰계수 × 조임력 × 패드 평균 반지름이에요.', 'The pads squeeze both faces equally and friction slows the wheel while turning kinetic energy into heat. The rotor reddening shows rising temperature. Braking torque = 2 × friction coefficient × clamp force × mean pad radius.'], ['pad', 'rotor']),
+        step(9, ['⑤ 차가 서고, 로터는 공기로 열을 식힌다', '⑤ Stopped — the rotor sheds heat into the air'], ['속도가 0이 되면 마찰은 멈추지만 로터는 한참 뜨거워요. 달릴 때는 벤틸레이티드 로터의 날개가 공기를 안쪽에서 바깥으로 밀어 내며 식혀요. 연속으로 급제동하면 열이 식는 속도보다 쌓이는 속도가 빨라져 제동력이 약해져요(페이드).', 'Friction stops at zero speed but the rotor stays hot for a while. While moving, the vanes of a ventilated rotor pump air outward and cool it. Repeated hard stops add heat faster than it can leave, so braking fades.'], ['rotor']),
+        step(10.8, ['⑥ 페달을 놓는다 — 씰이 피스톤을 되감는다', '⑥ Release — the seal pulls the piston back'], ['압력이 빠지면 변형됐던 피스톤 씰이 원래 모양으로 돌아가며 피스톤을 살짝 되감아요. 캘리퍼도 가이드 핀 위에서 제자리로 돌아와 양쪽 패드가 로터에서 떨어져요. 그래서 달릴 때 끌림이 거의 없어요.', 'As pressure falls, the deformed piston seal springs back and pulls the piston slightly with it. The caliper slides back on its pins too, freeing both pads. That is why there is almost no drag when driving.'], ['seal', 'piston', 'pad']),
+      ],
+      abs: [
+        step(0, ['① 달리는 중 — 패드는 떨어져 있다', '① Driving — pads are clear of the rotor'], ['패드가 로터에서 아주 조금 떨어져 있고, 로터는 바퀴와 함께 빠르게 돌고 있어요.', 'The pads sit just clear of the rotor, which is spinning fast with the wheel.'], ['pad', 'rotor']),
+        step(2.2, ['② 급제동 — 매우 높은 압력', '② Panic stop — very high pressure'], ['페달을 힘껏 밟아 캘리퍼 압력이 100bar 가까이 올라요. 패드가 로터를 아주 세게 조여서 바퀴가 잠기려 해요.', 'With the pedal pressed hard, caliper pressure approaches 100 bar. The pads clamp the rotor very hard and the wheel tries to lock.'], ['hose', 'piston', 'pad']),
+        step(4, ['③ 압력이 짧게 내려가 바퀴가 다시 돈다', '③ Pressure briefly drops and the wheel spins up'], ['ABS 유닛이 이 바퀴의 압력만 낮추면 피스톤이 뒤로 물러서고 패드의 조임이 풀려서 바퀴가 다시 돌아요. 화면에서 유압실 색이 붉은색에서 연한 색으로 바뀌는 걸 보세요.', 'When the ABS unit lowers this wheel\'s pressure only, the piston eases back and the pad grip relaxes so the wheel spins up. Watch the chamber colour fade from red to pale.'], ['piston', 'pad', 'seal']),
+        step(6, ['④ 다시 조이고 풀기를 반복한다', '④ Clamp and release again and again'], ['압력이 다시 올라 패드가 조이고, 바퀴가 잠기려 하면 또 풀리는 걸 반복해요. 오른쪽 숫자 패널의 압력과 제동 토크가 오르내리는 게 이 반복이에요. 이렇게 잠기지 않는 한계에서 가장 큰 마찰을 써요.', 'Pressure builds again, the pads grip, and as the wheel nears locking they release once more. The rising and falling pressure and torque readings on the right show this cycle. That keeps braking right at the grip limit.'], ['pad', 'rotor']),
+        step(11.5, ['⑤ 정지 후 페달을 놓는다', '⑤ Stopped — release the pedal'], ['차가 서고 페달을 놓으면 압력이 빠지고 씰이 피스톤을 되감아 패드가 떨어져요.', 'Once stopped and the pedal is released, pressure drops and the seal pulls the piston back so the pads clear.'], ['seal', 'piston']),
+      ],
+    },
+  };
+
+  return { ui, modes, names, hyd, disc, steps };
+})();
