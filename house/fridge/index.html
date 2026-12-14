@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>냉장고는 어떻게 동작할까? — 인터랙티브 단면도</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#1d6fd6">
+<link rel="stylesheet" href="../../assets/explainer.css">
+</head>
+<body>
+<header>
+  <h1 data-i="h1">🧊 냉장고는 어떻게 동작할까?</h1>
+  <p data-ih="sub">차가운 걸 "만드는" 게 아니라 안의 열을 밖으로 "퍼내는" 기계예요. 부품을 눌러 가며 알아보세요.</p>
+</header>
+<div class="lead"><div class="card" data-ih="lead"></div></div>
+
+<main class="layout">
+  <section class="card stage">
+    <div class="stage-head">
+      <div class="tabs" id="sceneTabs" role="tablist"></div>
+      <label><input type="checkbox" id="chkLabels" checked> <span data-i="showNames">이름 표시</span></label>
+    </div>
+    <div class="toolbar"><div class="seg" id="modeSeg"></div></div>
+
+    <!-- ===================== 장면 1: 냉장고 내부 단면 ===================== -->
+    <div class="scene" data-scene="fridge">
+    <svg viewBox="100 0 540 650" style="max-height:88vh" role="img" aria-label="Refrigerator cutaway">
+      <defs>
+        <pattern id="foam" width="7" height="7" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="#f6efcf"/><circle cx="2" cy="2" r=".9" fill="#d8c88a"/><circle cx="5.5" cy="5.2" r=".9" fill="#d8c88a"/></pattern>
+      </defs>
+      <rect width="900" height="650" fill="#f4f2ec"/>
+      <rect x="0" y="620" width="900" height="30" fill="#e4dfd2"/>
+      <rect x="0" y="618" width="900" height="3" fill="#cdc6b6"/>
+
+      <!-- 캐비닛 -->
+      <rect x="200" y="30" width="340" height="510" rx="14" fill="url(#foam)" stroke="#5f6b78" stroke-width="2.5"/>
+      <rect x="222" y="52" width="298" height="466" rx="4" fill="#f7fbfd" stroke="#9db0c0" stroke-width="1.5"/>
+      <rect x="222" y="52" width="298" height="162" fill="#e6f1f9"/>
+      <rect x="222" y="214" width="298" height="16" fill="url(#foam)" stroke="#8a93a0" stroke-width="1.4"/>
+      <rect x="222" y="52" width="24" height="150" fill="url(#foam)"/>
+      
+      <!-- 리턴 채널 / 급기 덕트 -->
+      <rect x="224" y="196" width="14" height="316" fill="#dfeaf2" stroke="#9db0c0" stroke-width="1.2"/>
+      <rect x="238" y="190" width="9" height="12" fill="#dfeaf2" stroke="#9db0c0" stroke-width="1"/>
+      <rect x="302" y="60" width="12" height="242" fill="#dfeaf2" stroke="#9db0c0" stroke-width="1.2"/>
+      <rect x="298" y="238" width="20" height="28" fill="none"/>
+      <g stroke="#8fa3b5" stroke-width="1.6"><path d="M314 66H322M314 72H322M314 78H322"/><path d="M314 268H322M314 274H322M314 350H322M314 356H322"/><path d="M302 182H294M302 188H294M302 194H294"/><path d="M238 498H230M238 504H230"/></g>
+
+      <!-- 증발기실: 코일, 팬, 히터, 받이 -->
+      <rect x="246" y="56" width="56" height="148" fill="#dfeaf2" stroke="#8fa3b5" stroke-width="1.4"/>
+      <path d="M256 96V174M264 96V174M272 96V174M280 96V174M288 96V174" stroke="#bccbd6" stroke-width="1.3" fill="none"/>
+      <path id="evapTubes" d="M246 100H296V110H252V120H296V130H252V140H296V150H252V160H296V170H246" stroke="#9aa7b3" stroke-width="3.2" fill="none" stroke-linejoin="round"/>
+      <rect id="frost" x="250" y="94" width="48" height="84" rx="4" fill="#fff" stroke="#cfe0ec" stroke-width="1.4" opacity="0"/>
+      <rect id="heatGlow" x="246" y="176" width="56" height="18" rx="9" fill="#ff9a3a" opacity="0"/>
+      <path id="heaterWire" d="M250 185L258 191L266 185L274 191L282 185L290 191L298 185" stroke="#555" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+      <rect id="defThermo" x="246" y="146" width="7" height="9" rx="1.5" fill="#e0a84a" stroke="#9a6d1c" stroke-width="1"/>
+      <polygon points="244,196 304,196 298,205 250,205" fill="#cfd8df" stroke="#7b8794" stroke-width="1.2"/>
+      <rect id="troughW" x="252" y="204" width="44" height="0" fill="#5cb0f0"/>
+      <g id="drips" fill="#7cc4f5"><circle cx="262" cy="180" r="2.2" opacity="0"/><circle cx="276" cy="180" r="2.2" opacity="0"/><circle cx="290" cy="180" r="2.2" opacity="0"/></g>
+      <circle cx="274" cy="74" r="14" fill="#e9eef2" stroke="#6b7785" stroke-width="1.8"/>
+      <g id="evFan" transform="translate(274 74)"><g stroke="#5f6b78" stroke-width="2.6" stroke-linecap="round"><line x1="0" y1="-10" x2="0" y2="10"/><line x1="-10" y1="0" x2="10" y2="0"/><line x1="-7" y1="-7" x2="7" y2="7"/><line x1="-7" y1="7" x2="7" y2="-7"/></g><circle r="3" fill="#4b5a68"/></g>
+
+      <!-- 공기 입자 -->
+      <path id="airFpath" d="M274 198V74H308H440Q484 74 484 120V180Q484 204 440 204H306" fill="none" stroke="none"/>
+      <path id="airGpath" d="M274 198V74H308V300H380Q470 300 470 370V470Q470 500 440 500H238V212H256Q274 212 274 198" fill="none" stroke="none"/>
+      <path id="airCpath" d="M540 584H230" fill="none" stroke="none"/>
+      <g id="airDots"></g>
+
+      <!-- 음식, 선반, 채소칸 -->
+      <g>
+        <rect x="378" y="168" width="64" height="26" rx="4" fill="#cfe6f5" stroke="#9fc3dc"/><rect x="452" y="150" width="30" height="44" rx="5" fill="#f0c97a" stroke="#c49a42"/>
+        <rect x="326" y="340" width="176" height="4" fill="#b9c8d3"/><rect x="326" y="410" width="176" height="4" fill="#b9c8d3"/>
+        <rect x="346" y="298" width="24" height="42" rx="3" fill="#fff" stroke="#9db0c0"/><rect x="346" y="298" width="24" height="12" fill="#6aa7e0"/>
+        <circle cx="420" cy="326" r="14" fill="#e5484d"/><rect x="446" y="304" width="30" height="36" rx="5" fill="#f2e3b3" stroke="#c9b574"/>
+        <rect x="350" y="366" width="48" height="44" rx="5" fill="#e8f0e0" stroke="#a9bf94"/><rect x="420" y="372" width="60" height="38" rx="5" fill="#fbe6e0" stroke="#d6a699"/>
+        <rect x="326" y="438" width="176" height="70" rx="8" fill="#dfe9d9" stroke="#9db892" stroke-width="1.6"/>
+        <circle cx="360" cy="486" r="13" fill="#6fb35a"/><circle cx="392" cy="490" r="11" fill="#e8943a"/><circle cx="440" cy="488" r="13" fill="#8bc76a"/><circle cx="476" cy="490" r="10" fill="#c24a4a"/>
+      </g>
+      <text id="tFreezer" x="512" y="204" text-anchor="end" font-size="14" font-weight="800" fill="#1f4f7a" paint-order="stroke" stroke="#e6f1f9" stroke-width="4">-18°C</text>
+      <text id="tFridge" x="512" y="262" text-anchor="end" font-size="14" font-weight="800" fill="#1f4f7a" paint-order="stroke" stroke="#f7fbfd" stroke-width="4">3°C</text>
+      <text id="tCoil" x="322" y="140" font-size="12" font-weight="700" fill="#2d6fb5" paint-order="stroke" stroke="#e6f1f9" stroke-width="3.5">-25°C</text>
+
+      <!-- 문, 가스켓, 센서 -->
+      <rect x="522" y="30" width="42" height="510" rx="8" fill="#e8edf1" stroke="#5f6b78" stroke-width="2.2"/>
+      <rect x="530" y="38" width="26" height="494" fill="url(#foam)" stroke="#c9bd8a" stroke-width="1"/>
+      <rect x="522" y="36" width="7" height="498" fill="#cfd9e0"/>
+      <g fill="#dfe6ec" stroke="#8a93a0" stroke-width="1.2"><rect x="502" y="120" width="20" height="8" rx="2"/><rect x="502" y="300" width="20" height="8" rx="2"/><rect x="502" y="368" width="20" height="8" rx="2"/><rect x="502" y="436" width="20" height="8" rx="2"/></g>
+      <g fill="#3d444c"><rect x="513" y="44" width="11" height="16" rx="4"/><rect x="513" y="215" width="11" height="16" rx="4"/><rect x="513" y="506" width="11" height="16" rx="4"/></g>
+      <rect x="514" y="238" width="6" height="9" rx="1" fill="#7e8995"/>
+      <circle cx="446" cy="240" r="4.5" fill="#fff3b0" stroke="#c9a64a" stroke-width="1.2"/>
+      <circle id="sensorBead" cx="480" cy="238" r="4.5" fill="#2d6fb5" stroke="#1d4a7c" stroke-width="1.2"/>
+      <path d="M480 234V41H454" stroke="#a6b0ba" stroke-width="1.3" fill="none" stroke-dasharray="3 3"/>
+      <text class="cap" x="543" y="578" text-anchor="middle" data-i="capDoor" font-weight="700">문</text>
+
+      <!-- 제어 보드 -->
+      <rect x="400" y="33" width="54" height="16" rx="3" fill="#2f8f5b" stroke="#1d5c3a" stroke-width="1.3"/>
+      <rect x="406" y="37" width="12" height="8" fill="#16352a"/><rect x="422" y="37" width="8" height="8" fill="#16352a"/>
+      <circle id="boardLed" cx="446" cy="41" r="2.6" fill="#555"/>
+      <path d="M400 41H274V60" stroke="#a6b0ba" stroke-width="1.3" fill="none"/>
+      <path d="M404 49V52H236V186H248" stroke="#a6b0ba" stroke-width="1.3" fill="none"/>
+      <path d="M426 33V20H192V618H388V574" stroke="#a6b0ba" stroke-width="1.3" fill="none"/>
+      <path id="wSense" class="flow" d="M480 234V41H454" stroke="#ffc400" stroke-width="2.6" opacity="0"/>
+      <path id="wFan" class="flow" d="M400 41H274V60" stroke="#ffc400" stroke-width="2.6" opacity="0"/>
+      <path id="wHeat" class="flow" d="M404 49V52H236V186H248" stroke="#ffc400" stroke-width="2.6" opacity="0"/>
+      <path id="wComp" class="flow" d="M426 33V20H192V618H388V574" stroke="#ffc400" stroke-width="1.8" opacity="0"/>
+
+      <!-- 기계실 -->
+      <rect x="200" y="540" width="324" height="74" rx="8" fill="#dfe5ea" stroke="#5f6b78" stroke-width="2"/>
+      <text class="cap" x="532" y="606" data-i="capMachine">기계실</text>
+      <rect x="224" y="552" width="78" height="38" fill="#d2dbe2" stroke="#9aa7b3"/>
+      <path d="M234 554V588M242 554V588M250 554V588M258 554V588M266 554V588M274 554V588M282 554V588M290 554V588" stroke="#b6c2cc" stroke-width="1.2" fill="none"/>
+      <path id="condTubes" d="M296 558H228V566H296V574H228V582H296" stroke="#8c97a3" stroke-width="3.2" fill="none"/>
+      <g id="compGroup"><rect x="330" y="552" width="42" height="38" rx="16" fill="#3b4a58" stroke="#22303c" stroke-width="2"/><rect x="337" y="558" width="8" height="24" rx="4" fill="#5d7084" opacity=".7"/></g>
+      <rect x="380" y="556" width="16" height="16" rx="3" fill="#8c6bb1" stroke="#5a3f7a" stroke-width="1.2"/><circle id="relayDot" cx="388" cy="564" r="2.6" fill="#c9ced3"/>
+      <circle cx="450" cy="576" r="24" fill="#f3f6f9" stroke="#5f6b78" stroke-width="1.8"/>
+      <g id="condFan" transform="translate(450 576)"><g fill="#8c97a3" stroke="#5f6b78" stroke-width="1"><path d="M0 0C-5 -9 -2 -19 4 -21C6 -12 4 -5 0 0Z"/><path d="M0 0C5 9 2 19 -4 21C-6 12 -4 5 0 0Z"/><path d="M0 0C-9 5 -19 2 -21 -4C-12 -6 -5 -4 0 0Z"/><path d="M0 0C9 -5 19 -2 21 4C12 6 5 4 0 0Z"/></g><circle r="3.4" fill="#4b5a68"/></g>
+      <rect x="302" y="600" width="52" height="10" rx="2" fill="#cdd6dd" stroke="#7b8794" stroke-width="1.2"/>
+      <rect id="panW" x="304" y="609" width="48" height="0" fill="#5cb0f0"/>
+      <g id="steam" fill="none" stroke="#9fb3c4" stroke-width="2" stroke-linecap="round" opacity="0"><path d="M316 596q-4 -6 0 -12q4 -6 0 -12"/><path d="M330 596q-4 -6 0 -12q4 -6 0 -12"/><path d="M344 596q-4 -6 0 -12q4 -6 0 -12"/></g>
+
+      <!-- 배관: 액체관(모세관), 흡입관, 토출관, 배수관 -->
+      <path d="M254 205L236 207Q217 207 217 230V598H328V600" stroke="#9aa5b1" stroke-width="7" fill="none"/>
+      <path d="M254 205L236 207Q217 207 217 230V598H328V600" stroke="#eef3f7" stroke-width="4.4" fill="none"/>
+      <path id="drainFlow" class="flow" d="M254 205L236 207Q217 207 217 230V598H328V600" stroke="#5cb0f0" stroke-width="2.6" opacity="0"/>
+      <path d="M246 170H211V546H351V552" stroke="#3d444c" stroke-width="6" fill="none" stroke-linejoin="round"/>
+      <path d="M228 582H205V100H246" stroke="#c9803f" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+      <path d="M330 560L296 558" stroke="#c9803f" stroke-width="3" fill="none"/>
+      <rect x="201" y="552" width="8" height="22" rx="3" fill="#7e8995" stroke="#4b5a68" stroke-width="1"/>
+      <path id="hotFlow" class="flow" d="M330 560L296 558" stroke="#ff6a5a" stroke-width="2.6" opacity="0"/>
+      <path id="condFlow" class="flow" d="M296 558H228V566H296V574H228V582H296" stroke="#ff9a5a" stroke-width="2.6" opacity="0"/>
+      <path id="liqFlow" class="flow" d="M228 582H205V100H246" stroke="#ffb36b" stroke-width="2.4" opacity="0"/>
+      <path id="evapFlow" class="flow" d="M246 100H296V110H252V120H296V130H252V140H296V150H252V160H296V170H246" stroke="#7cc4ff" stroke-width="2.6" opacity="0"/>
+      <path id="sucFlow" class="flow" d="M246 170H211V546H351V552" stroke="#bfe6ff" stroke-width="2.4" opacity="0"/>
+
+
+      <!-- 클릭 영역 -->
+      <g class="part" id="p-sensor" tabindex="0" role="button"><rect class="hit" x="466" y="224" width="28" height="28"/><rect class="hl" x="466" y="224" width="28" height="28" rx="6"/></g>
+      <g class="part" id="p-board" tabindex="0" role="button"><rect class="hit" x="396" y="30" width="62" height="22"/><rect class="hl" x="396" y="30" width="62" height="22" rx="4"/></g>
+      <g class="part" id="p-compressor" tabindex="0" role="button"><rect class="hit" x="326" y="548" width="50" height="46"/><rect class="hl" x="326" y="548" width="50" height="46" rx="16"/></g>
+      <g class="part" id="p-condenser" tabindex="0" role="button"><rect class="hit" x="222" y="548" width="82" height="46"/><rect class="hl" x="222" y="548" width="82" height="46" rx="4"/></g>
+      <g class="part" id="p-cfan" tabindex="0" role="button"><circle class="hit" cx="450" cy="576" r="28"/><circle class="hl" cx="450" cy="576" r="27"/></g>
+      <g class="part" id="p-capillary" tabindex="0" role="button"><path class="hit" d="M205 582V100M211 170V546" fill="none" stroke-width="9"/><path class="hl" d="M205 582V100" fill="none" stroke-width="9" style="stroke:rgba(255,138,0,.45);stroke-dasharray:none"/></g>
+      <g class="part" id="p-evaporator" tabindex="0" role="button"><rect class="hit" x="244" y="92" width="58" height="90"/><rect class="hl" x="244" y="92" width="58" height="90" rx="4"/></g>
+      <g class="part" id="p-efan" tabindex="0" role="button"><circle class="hit" cx="274" cy="74" r="18"/><circle class="hl" cx="274" cy="74" r="17"/></g>
+      <g class="part" id="p-damper" tabindex="0" role="button"><rect class="hit" x="298" y="238" width="22" height="28"/><rect class="hl" x="298" y="238" width="22" height="28" rx="3"/></g>
+      <g class="part" id="p-heater" tabindex="0" role="button"><rect class="hit" x="244" y="176" width="60" height="20"/><rect class="hl" x="244" y="176" width="60" height="20" rx="6"/></g>
+      <g class="part" id="p-defthermo" tabindex="0" role="button"><rect class="hit" x="242" y="141" width="18" height="19"/><rect class="hl" x="242" y="141" width="18" height="19" rx="3"/></g>
+      <g class="part" id="p-drain" tabindex="0" role="button"><path class="hit" d="M254 205L236 207Q217 207 217 230V598H328" fill="none" stroke-width="9"/><path class="hl" d="M254 205L236 207Q217 207 217 230V598H328" fill="none" stroke-width="9" style="stroke:rgba(255,138,0,.45);stroke-dasharray:none"/><rect class="hit" x="244" y="196" width="60" height="12"/></g>
+      <g class="part" id="p-pan" tabindex="0" role="button"><rect class="hit" x="300" y="596" width="56" height="18"/><rect class="hl" x="300" y="596" width="56" height="18" rx="3"/></g>
+      <g class="part" id="p-gasket" tabindex="0" role="button"><rect class="hit" x="508" y="40" width="20" height="24"/><rect class="hit" x="508" y="211" width="20" height="24"/><rect class="hit" x="508" y="502" width="20" height="24"/><rect class="hl" x="510" y="42" width="16" height="20" rx="4"/><rect class="hl" x="510" y="213" width="16" height="20" rx="4"/><rect class="hl" x="510" y="504" width="16" height="20" rx="4"/></g>
+      <g class="part" id="p-doorsw" tabindex="0" role="button"><rect class="hit" x="436" y="230" width="90" height="22"/><rect class="hl" x="438" y="231" width="86" height="20" rx="4"/></g>
+      <g class="part" id="p-insul" tabindex="0" role="button"><rect class="hit" x="222" y="30" width="172" height="22"/><rect class="hl" x="222" y="30" width="172" height="22" rx="3"/></g>
+      <g class="part" id="p-crisper" tabindex="0" role="button"><rect class="hit" x="326" y="438" width="176" height="70"/><rect class="hl" x="326" y="438" width="176" height="70" rx="8"/></g>
+      <g class="part" id="p-relay" tabindex="0" role="button"><rect class="hit" x="376" y="552" width="24" height="24"/><rect class="hl" x="376" y="552" width="24" height="24" rx="4"/></g>
+    </svg>
+    </div>
+
+    <!-- ===================== 장면 2: 냉동 사이클 ===================== -->
+    <div class="scene" data-scene="cycle" hidden>
+    <svg viewBox="0 0 900 580" role="img" aria-label="Refrigeration cycle">
+      <rect width="900" height="580" fill="#f4f2ec"/>
+      <rect x="24" y="60" width="250" height="450" rx="18" fill="#e6f2fb" stroke="#b9d5ea" stroke-width="1.6"/>
+      <rect x="626" y="60" width="256" height="450" rx="18" fill="#fdeee4" stroke="#f2c9aa" stroke-width="1.6"/>
+      <text class="cap" x="149" y="82" text-anchor="middle" font-weight="700" data-i="capCold">냉장고 안 (차가운 쪽)</text>
+      <text class="cap" x="754" y="82" text-anchor="middle" font-weight="700" data-i="capWarm">주방 공기 (따뜻한 쪽)</text>
+      <text x="560" y="40" text-anchor="middle" font-size="13" font-weight="800" fill="#c0392b" data-i="capHiP">고압 쪽</text>
+      <text x="150" y="40" text-anchor="middle" font-size="13" font-weight="800" fill="#2d6fb5" data-i="capLoP">저압 쪽</text>
+
+      <path id="loopPipe" fill="none" stroke="#c4ccd3" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+      <path id="loopPipeIn" fill="none" stroke="#f4f2ec" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path id="evapOv" fill="none" stroke="#9aa7b3" stroke-width="8" stroke-linejoin="round"/>
+      <path id="condOv" fill="none" stroke="#9aa7b3" stroke-width="8" stroke-linejoin="round"/>
+      <path id="loopPath" fill="none" stroke="none"/>
+      <rect id="cFrost" x="74" y="118" width="134" height="330" rx="10" fill="#fff" opacity="0" pointer-events="none"/>
+      <rect id="cHeatGlow" x="70" y="452" width="140" height="22" rx="11" fill="#ff9a3a" opacity="0"/>
+      <path id="cHeater" d="M80 463L96 470L112 463L128 470L144 463L160 470L176 463L192 470L204 463" stroke="#555" stroke-width="3" fill="none" stroke-linejoin="round"/>
+
+      <rect x="398" y="96" width="106" height="30" rx="8" fill="#fff7e6" stroke="#e0a84a" stroke-width="1.6"/>
+      <path d="M406 111l8-8 8 16 8-16 8 16 8-16 8 16 8-16 8 16 8-8" fill="none" stroke="#c9803f" stroke-width="2"/>
+      <text class="cap" x="450" y="88" text-anchor="middle" data-i="capCap">모세관 (좁은 관)</text>
+
+      <g id="compG" transform="translate(450 490)">
+        <circle r="44" fill="#3b4a58" stroke="#22303c" stroke-width="3"/><circle r="30" fill="#4b5d6e"/>
+        <g id="compCrank"><line x1="-18" y1="0" x2="18" y2="0" stroke="#e9eef2" stroke-width="5" stroke-linecap="round"/><line x1="0" y1="-18" x2="0" y2="18" stroke="#e9eef2" stroke-width="5" stroke-linecap="round"/></g>
+        <circle r="5" fill="#ffd43b"/>
+      </g>
+      <text x="450" y="556" text-anchor="middle" font-size="13" font-weight="700" fill="#b8860b">⚡ <tspan data-i="capElec">전기</tspan></text>
+
+      <g id="qIn" fill="#3a8fd8" opacity="0"><polygon points="70,196 52,186 52,206"/><rect x="30" y="192" width="22" height="8"/><polygon points="70,286 52,276 52,296"/><rect x="30" y="282" width="22" height="8"/><polygon points="70,376 52,366 52,386"/><rect x="30" y="372" width="22" height="8"/></g>
+      <g id="qOut" fill="#e8743b" opacity="0"><polygon points="876,196 858,186 858,206"/><rect x="836" y="192" width="22" height="8"/><polygon points="876,286 858,276 858,296"/><rect x="836" y="282" width="22" height="8"/><polygon points="876,376 858,366 858,386"/><rect x="836" y="372" width="22" height="8"/></g>
+      <text class="cap" x="149" y="506" text-anchor="middle" data-i="capQin">▶ 안의 열을 흡수</text>
+      <text class="cap" x="754" y="506" text-anchor="middle" data-i="capQout">열을 바깥으로 방출 ▶</text>
+
+      <g font-size="12" font-weight="700">
+        <rect x="560" y="520" width="12" height="12" rx="6" fill="#e5484d"/><text x="578" y="530" fill="#7a2a2c" data-i="stA">① 고압 뜨거운 기체 (~60°C)</text>
+        <rect x="512" y="138" width="12" height="12" rx="6" fill="#ff9f43"/><text x="530" y="148" fill="#8a4a10" data-i="stB">② 고압 액체 (~35°C)</text>
+        <rect x="236" y="138" width="12" height="12" rx="6" fill="#4aa3ff"/><text x="254" y="148" fill="#1d4a7c" data-i="stC">③ 저압 차가운 액체+증기 (-25°C)</text>
+        <rect x="60" y="540" width="12" height="12" rx="6" fill="#9fd8ff"/><text x="78" y="550" fill="#1d4a7c" data-i="stD">④ 저압 차가운 증기 (-20°C)</text>
+      </g>
+      <g id="cDots"></g>
+
+      <g class="part" id="p-ccomp" tabindex="0" role="button"><circle class="hit" cx="450" cy="490" r="48"/><circle class="hl" cx="450" cy="490" r="47"/></g>
+      <g class="part" id="p-ccond" tabindex="0" role="button"><rect class="hit" x="690" y="130" width="140" height="330"/><rect class="hl" x="690" y="130" width="140" height="330" rx="8"/></g>
+      <g class="part" id="p-ccap" tabindex="0" role="button"><rect class="hit" x="394" y="92" width="114" height="38"/><rect class="hl" x="394" y="92" width="114" height="38" rx="8"/></g>
+      <g class="part" id="p-cevap" tabindex="0" role="button"><rect class="hit" x="72" y="118" width="138" height="330"/><rect class="hl" x="72" y="118" width="138" height="330" rx="8"/></g>
+      <g class="part" id="p-crefrig" tabindex="0" role="button"><path class="hit" d="M510 110H690M210 490H400M500 490H760" fill="none" stroke-width="26"/><path class="hl" d="M510 110H690M210 490H400M500 490H760" fill="none" stroke-width="22" style="stroke:rgba(255,138,0,.4);stroke-dasharray:none"/></g>
+      <g class="part" id="p-cheat" tabindex="0" role="button"><rect class="hit" x="26" y="170" width="48" height="230"/><rect class="hit" x="832" y="170" width="48" height="230"/><rect class="hl" x="26" y="170" width="48" height="230" rx="6"/><rect class="hl" x="832" y="170" width="48" height="230" rx="6"/></g>
+      <g class="part" id="p-cheater" tabindex="0" role="button"><rect class="hit" x="72" y="450" width="138" height="26"/><rect class="hl" x="72" y="450" width="138" height="26" rx="8"/></g>
+    </svg>
+    </div>
+
+    <div class="controls">
+      <button class="btn primary" id="btnPlay">▶</button>
+      <button class="btn" id="btnPrev" data-i="prev" data-t="prevTip">◀ 이전</button>
+      <button class="btn" id="btnNext" data-i="next" data-t="nextTip">다음 ▶</button>
+      <button class="btn" id="btnReset" data-i="reset" data-t="resetTip">↺ 처음으로</button>
+      <div class="speed" id="speedBox"><span data-i="speed">속도</span>
+        <button data-s="0.5">0.5×</button><button data-s="1" class="on">1×</button><button data-s="2">2×</button>
+      </div>
+    </div>
+    <div class="scrub"><input type="range" id="scrub" min="0" max="20" step="0.01" value="0" aria-label="timeline"><span id="tlabel">0.0</span></div>
+    <div class="stepbar" id="stepbar"></div>
+  </section>
+
+  <aside class="side">
+    <section class="card panel" id="stepCard"></section>
+    <section class="card panel" id="partCard"></section>
+  </aside>
+</main>
+
+<div class="parts-wrap">
+  <section class="card parts">
+    <h2 data-i="partsTitle">부품 목록</h2>
+    <div class="chips" id="partChips"></div>
+  </section>
+</div>
+<footer data-i="foot"></footer>
+
+<script src="../../assets/site.js" data-root="../../" data-page="topic" data-category="house" data-topic="fridge"></script>
+<script src="../../assets/explainer.js"></script>
+<script src="fridge-data.js"></script>
+<script src="fridge-scenes.js"></script>
+</body>
+</html>
