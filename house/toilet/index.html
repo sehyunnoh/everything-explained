@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>변기는 어떻게 동작할까? — 인터랙티브 단면도</title>
+<style>
+:root{
+  --bg:#f4f2ec; --card:#ffffff; --ink:#1f2a37; --muted:#667385; --line:#e3e0d6;
+  --water:#3f98de; --accent:#ff8a00; --accent-soft:rgba(255,138,0,.14); --primary:#1d6fd6;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Pretendard","Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+header{max-width:1340px;margin:0 auto;padding:28px 24px 8px}
+header h1{margin:0;font-size:28px;letter-spacing:-.02em}
+header p{margin:6px 0 0;color:var(--muted);font-size:15px}
+.layout{max-width:1340px;margin:0 auto;padding:16px 24px 8px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(320px,1fr);gap:20px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 1px 2px rgba(31,42,55,.04),0 8px 24px rgba(31,42,55,.05)}
+.stage{padding:14px 14px 16px}
+.stage-head{display:flex;justify-content:space-between;align-items:center;padding:2px 6px 8px}
+.stage-head h2{margin:0;font-size:16px}
+.stage-head label{font-size:13px;color:var(--muted);display:flex;gap:6px;align-items:center;cursor:pointer;user-select:none}
+#diagram{width:100%;height:auto;display:block;border-radius:12px;background:#f4f2ec}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 4px 4px}
+button{font:inherit;cursor:pointer}
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:8px 12px;font-size:14px}
+.btn:hover{background:#f6f8fb;border-color:#cfd6df}
+.btn.primary{background:var(--primary);border-color:var(--primary);color:#fff;font-weight:600;padding:8px 16px}
+.btn.primary:hover{background:#175cb4}
+.speed{margin-left:auto;display:flex;gap:4px;align-items:center;font-size:13px;color:var(--muted)}
+.speed button{padding:5px 9px;font-size:13px;border-radius:8px}
+.speed button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.scrub{display:flex;gap:10px;align-items:center;padding:6px 4px 0}
+.scrub input{flex:1;accent-color:var(--primary)}
+.scrub span{font-variant-numeric:tabular-nums;font-size:12px;color:var(--muted);min-width:78px;text-align:right}
+.stepbar{display:flex;flex-wrap:wrap;gap:6px;padding:10px 4px 0}
+.stepbar button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 11px;font-size:13px;color:var(--muted)}
+.stepbar button.on{background:var(--primary);border-color:var(--primary);color:#fff;font-weight:600}
+.stepbar button.done{color:var(--ink);background:#eef4fc}
+.side{display:flex;flex-direction:column;gap:16px;position:sticky;top:12px}
+.panel{padding:18px 20px}
+.panel h3{margin:0 0 4px;font-size:13px;letter-spacing:.04em;color:var(--primary);text-transform:none;font-weight:700}
+.panel h2{margin:0 0 8px;font-size:19px;letter-spacing:-.01em}
+.panel p{margin:0 0 10px;font-size:14.5px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:#fafaf7;border-radius:999px;padding:4px 10px 4px 5px;font-size:13px;display:inline-flex;align-items:center;gap:6px;color:var(--ink)}
+.chip:hover,.chip.hover{border-color:var(--accent);background:var(--accent-soft)}
+.chip.sel{border-color:var(--accent);background:var(--accent);color:#fff}
+.chip b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--ink);color:#fff;font-size:11px}
+.chip.sel b{background:#fff;color:var(--accent)}
+.tag{display:inline-block;font-size:12px;border-radius:6px;padding:1px 8px;background:#eef4fc;color:var(--primary);margin-right:6px}
+.tag.pr{background:#fff3e0;color:#b45f00}
+.sec{margin:12px 0 0}
+.sec h4{margin:0 0 3px;font-size:13px;color:var(--muted);font-weight:700}
+.sec p{margin:0;font-size:14.5px}
+.live{margin-top:12px;padding:10px 12px;border-radius:10px;background:#eef7ff;border:1px solid #cfe5fb;font-size:14px}
+.live b{color:var(--primary)}
+.empty{color:var(--muted);font-size:14.5px}
+.empty .big{font-size:34px;line-height:1}
+.progress{height:4px;background:#edf0f4;border-radius:2px;margin:0 0 12px;overflow:hidden}
+.progress i{display:block;height:100%;width:0;background:var(--primary)}
+.parts{max-width:1340px;margin:16px auto 40px;padding:16px 24px 20px}
+.parts-wrap{max-width:1340px;margin:0 auto;padding:0 24px}
+.parts h2{margin:0 0 10px;font-size:16px}
+footer{max-width:1340px;margin:0 auto;padding:0 24px 40px;color:var(--muted);font-size:12.5px}
+
+/* SVG interaction */
+.part{cursor:pointer;outline:none}
+.part .hit{fill:transparent;stroke:transparent}
+.part .hl{opacity:0;fill:rgba(255,138,0,.14);stroke:#ff8a00;stroke-width:2;stroke-dasharray:5 3;pointer-events:none;transition:opacity .15s}
+.part:hover .hl,.part.hover .hl,.part.active .hl,.part:focus-visible .hl{opacity:1}
+.part .hl[fill="none"]{fill:none}
+.part.active .hl{stroke-dasharray:none;stroke-width:2.5}
+@keyframes pulse{0%,100%{opacity:.0}50%{opacity:.9}}
+.part.focus:not(.active) .hl{animation:pulse 1.6s ease-in-out infinite}
+.mk circle{fill:#1f2a37;stroke:#fff;stroke-width:2}
+.mk text{fill:#fff;font-size:10.5px;font-weight:700;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.part:hover .mk circle,.part.hover .mk circle{fill:#ff8a00}
+.part.active .mk circle{fill:#ff8a00}
+.lbl{font-size:12px;font-weight:600;fill:#1f2a37;paint-order:stroke;stroke:#f4f2ec;stroke-width:3.5px;stroke-linejoin:round;pointer-events:none}
+.lbl.onwater{stroke:#cfe9fb}
+.hide-labels .lbl{display:none}
+.flow{fill:none;stroke-linecap:round;stroke-dasharray:5 7;pointer-events:none}
+.cap{font-size:12px;fill:#7b8794;pointer-events:none}
+@media (max-width:980px){
+  .layout{grid-template-columns:1fr}
+  .side{position:static}
+}
+@media (prefers-reduced-motion:reduce){ .part.focus:not(.active) .hl{animation:none;opacity:.7} }
+</style>
+</head>
+<body>
+<header>
+  <h1 data-i="h1">🚽 변기는 어떻게 동작할까?</h1>
+  <p data-ih="sub">레버를 누르는 순간부터 물이 다시 차오르기까지 — 도면의 <b>번호 원</b>이나 부품을 눌러 자세한 원리를 확인해 보세요.</p>
+</header>
+
+<main class="layout">
+  <section class="card stage">
+    <div class="stage-head">
+      <h2 data-i="stageTitle">변기 단면도 (옆에서 자른 모습)</h2>
+      <label><input type="checkbox" id="chkLabels" checked> <span data-i="showNames">이름 표시</span></label>
+    </div>
+
+    <!-- ============ [DOMAIN] SVG 도면 ============ -->
+    <svg id="diagram" viewBox="0 0 780 620" role="img" aria-label="수세식 변기 내부 단면도">
+      <defs>
+        <linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9bd7ff"/><stop offset="1" stop-color="#3f98de"/></linearGradient>
+        <linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffdf8"/><stop offset="1" stop-color="#ebe5d6"/></linearGradient>
+        <clipPath id="tankClip"><rect x="413" y="53" width="264" height="185"/></clipPath>
+        <mask id="mBowl" maskUnits="userSpaceOnUse" x="0" y="0" width="780" height="620">
+          <path d="M128 250 C128 350 170 405 250 405 L330 405 L330 250 Z" fill="#fff"/>
+          <path d="M300 392 C360 396 390 386 392 350 L392 336 C392 318 428 318 428 340" fill="none" stroke="#fff" stroke-width="26"/>
+        </mask>
+      </defs>
+
+      <!-- 환경: 벽, 바닥 -->
+      <rect width="780" height="620" fill="#f4f2ec"/>
+      <rect x="718" y="0" width="62" height="540" fill="#e6e1d5"/>
+      <rect x="0" y="540" width="780" height="18" fill="#cdc6b6"/>
+      <rect x="0" y="558" width="780" height="62" fill="#ebe7dc"/>
+      <text class="cap" x="12" y="553" data-i="capFloor">바닥</text>
+      <text class="cap" x="766" y="528" text-anchor="middle" data-i="capWall" paint-order="stroke" stroke="#e6e1d5" stroke-width="4">벽</text>
+      <text class="cap" x="545" y="20" text-anchor="middle" font-weight="700" data-i="capTank">물탱크</text>
+
+      <!-- 도자기 본체 -->
+      <path d="M100 250 L400 250 L400 40 L690 40 L690 270 Q690 285 675 285 L484 285 L484 540 L372 540 L372 450 C230 462 100 405 100 250 Z" fill="url(#pg)" stroke="#8f887a" stroke-width="2" stroke-linejoin="round"/>
+      <rect x="392" y="27" width="306" height="14" rx="4" fill="url(#pg)" stroke="#8f887a" stroke-width="2"/>
+      <rect x="358" y="528" width="140" height="12" rx="3" fill="#e4ddcc" stroke="#8f887a" stroke-width="1.5"/>
+
+      <!-- 공동(속이 빈 곳): 외곽선 먼저 -->
+      <rect x="411" y="51" width="268" height="188" rx="4" fill="#8f887a"/>
+      <g fill="none" stroke="#8f887a" stroke-linejoin="round" stroke-linecap="butt">
+        <path d="M128 250 C128 350 170 405 250 405 L330 405 L330 250" stroke-width="3"/>
+        <path d="M300 392 C360 396 390 386 392 350 L392 336 C392 318 428 318 428 340 L428 585 L780 585" stroke-width="29"/>
+        <path d="M745 585 L745 0" stroke-width="13"/>
+        <path d="M505 238 L505 268 L326 268 M542 238 L542 268 L505 268" stroke-width="13"/>
+      </g>
+      <path d="M483 237 L527 237 L517 270 L493 270 Z" fill="#8f887a" stroke="#8f887a" stroke-width="2"/>
+      <!-- 공동: 채우기 -->
+      <rect x="413" y="53" width="264" height="185" rx="3" fill="#e9f1f6"/>
+      <path d="M128 250 C128 350 170 405 250 405 L330 405 L330 250 Z" fill="#e9f1f6"/>
+      <g fill="none" stroke="#e9f1f6" stroke-linejoin="round">
+        <path d="M300 392 C360 396 390 386 392 350 L392 336 C392 318 428 318 428 340 L428 585 L780 585" stroke-width="26"/>
+        <path d="M745 585 L745 0" stroke-width="10"/>
+        <path d="M505 238 L505 268 L326 268 M542 238 L542 268 L505 268" stroke-width="10"/>
+      </g>
+      <path d="M484 237 L526 237 L516 269 L494 269 Z" fill="#e9f1f6"/>
+      <!-- 하수관 끝 표시 -->
+      <text class="cap" x="610" y="609" text-anchor="middle" data-i="capSewer">하수 본관으로 →</text>
+
+      <!-- ===== 물(탱크) ===== -->
+      <g clip-path="url(#tankClip)">
+        <path id="tankWater" fill="url(#wg)" opacity=".93"/>
+        <path id="tankSurf" fill="none" stroke="#d9efff" stroke-width="2"/>
+        <g id="drainCol" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="6 7" opacity="0">
+          <line x1="492" x2="492"/><line x1="500" x2="500"/><line x1="509" x2="509"/><line x1="518" x2="518"/>
+        </g>
+      </g>
+      <line x1="414" y1="96" x2="676" y2="96" stroke="#5a7da0" stroke-width="1" stroke-dasharray="3 5" opacity=".55"/>
+
+      <!-- ===== 물(변기) ===== -->
+      <g mask="url(#mBowl)">
+        <path id="bowlWater" fill="url(#wg)" opacity=".95"/>
+        <path id="bowlSurf" fill="none" stroke="#d9efff" stroke-width="2"/>
+      </g>
+      <!-- 사이펀 구간의 물 (배수관) -->
+      <path id="drainWater" d="M428 330 L428 585 L780 585" fill="none" stroke="#5aaeea" stroke-width="22" opacity="0"/>
+      <path id="drainFlow" class="flow" d="M428 330 L428 585 L780 585" stroke="#e6f5ff" stroke-width="3" stroke-dasharray="7 9" opacity="0"/>
+      <path id="trapWaterTop" d="M392 336 C392 318 428 318 428 340" fill="none" stroke="#5aaeea" stroke-width="22" opacity="0"/>
+
+      <!-- 림 → 보울 물줄기 -->
+      <path id="ringLine" d="M326 268 L130 268" fill="none" stroke="#6f9cc0" stroke-width="2" stroke-dasharray="2 5" opacity=".7"/>
+      <path id="rimFlow1" class="flow" d="M505 238 L505 268 L326 268" stroke="#5cb0f0" stroke-width="4" opacity="0"/>
+      <path id="rimFlow2" class="flow" d="M326 268 L130 268" stroke="#5cb0f0" stroke-width="3" opacity="0"/>
+      <path id="jetFront" class="flow" d="M131 270 C133 306 141 336 154 356" stroke="#4aa6ee" stroke-width="3.5" stroke-dasharray="4 5" opacity="0"/>
+      <path id="jetBack" class="flow" d="M329 272 C326 312 318 342 300 372" stroke="#4aa6ee" stroke-width="3.5" stroke-dasharray="4 5" opacity="0"/>
+      <circle cx="130" cy="268" r="3" fill="#2e86d4"/><circle cx="328" cy="268" r="3" fill="#2e86d4"/>
+      <!-- 리필 물길(오버플로 관 → 림) -->
+      <path id="refillFlow" class="flow" d="M542 86 L542 268 L505 268" stroke="#5cb0f0" stroke-width="3" opacity="0"/>
+
+      <!-- 오물(휴지 덩어리) -->
+      <g id="waste"><ellipse rx="10" ry="6.5" fill="#9a6b3f"/><ellipse cx="-3" cy="-2" rx="4" ry="2.4" fill="#b98756" opacity=".8"/></g>
+      <g id="bubbles" opacity="0">
+        <circle cx="262" cy="398" r="3" fill="#fff" opacity=".9"/><circle cx="280" cy="392" r="4" fill="#fff" opacity=".9"/>
+        <circle cx="302" cy="396" r="2.5" fill="#fff" opacity=".9"/><circle cx="322" cy="388" r="3.5" fill="#fff" opacity=".9"/>
+      </g>
+      <text id="gurgle" x="232" y="392" font-size="15" font-weight="800" fill="#1d4f86" opacity="0" paint-order="stroke" stroke="#fff" stroke-width="3" data-i="gurgle">꾸르륵…</text>
+
+      <!-- 급수 물길 -->
+      <path id="supplyPipe" d="M730 205 L640 205 L640 76" fill="none" stroke="#b3bec9" stroke-width="10" stroke-linejoin="round"/>
+      <path id="supplyFlow" class="flow" d="M730 205 L640 205 L640 76" stroke="#5cb0f0" stroke-width="4" opacity="0"/>
+
+      <!-- ========= 부품들 ========= -->
+      <!-- 10 수위선 -->
+      <g class="part" id="p-waterlevel" tabindex="0" role="button" aria-label="탱크 수위">
+        <rect class="hit" x="414" y="90" width="262" height="146"/>
+        <g id="wlMove"><rect class="hl" x="414" y="88" width="262" height="16" rx="3"/></g>
+      </g>
+
+      <!-- 4 플러시 밸브 -->
+      <g class="part" id="p-flushvalve" tabindex="0" role="button" aria-label="플러시 밸브">
+        <rect x="474" y="232" width="10" height="6" rx="2" fill="#7e8995"/><rect x="526" y="232" width="8" height="6" rx="2" fill="#7e8995"/>
+        <rect class="hit" x="470" y="226" width="68" height="46"/>
+        <rect class="hl" x="470" y="228" width="68" height="44" rx="6"/>
+      </g>
+
+      <!-- 5 오버플로 관 -->
+      <g class="part" id="p-overflow" tabindex="0" role="button" aria-label="오버플로 관">
+        <rect x="534" y="78" width="16" height="160" rx="3" fill="#fbfbf8" stroke="#8c97a3" stroke-width="1.6"/>
+        <rect x="537" y="80" width="10" height="158" fill="#eef4f8"/>
+        <rect class="hit" x="528" y="74" width="28" height="166"/>
+        <rect class="hl" x="528" y="74" width="28" height="166" rx="4"/>
+      </g>
+
+      <!-- 8 리필 튜브 -->
+      <g class="part" id="p-refill" tabindex="0" role="button" aria-label="리필 튜브">
+        <path d="M636 73 C624 52 562 54 545 82" fill="none" stroke="#4b5a68" stroke-width="3.4" stroke-linecap="round"/>
+        <path class="hit" d="M636 73 C624 52 562 54 545 82" fill="none" stroke-width="16"/>
+        <path class="hl" d="M636 73 C624 52 562 54 545 82" fill="none" stroke-width="12" stroke-dasharray="none" style="stroke:rgba(255,138,0,.55)"/>
+      </g>
+
+      <!-- 6 필 밸브 -->
+      <g class="part" id="p-fillvalve" tabindex="0" role="button" aria-label="필 밸브">
+        <rect x="632" y="74" width="16" height="132" rx="3" fill="#e1e9ef" stroke="#7d8a97" stroke-width="1.6"/>
+        <rect x="626" y="64" width="28" height="11" rx="4" fill="#4b5a68"/>
+        <rect x="628" y="198" width="24" height="14" rx="3" fill="#7d8a97"/>
+        <rect class="hit" x="622" y="60" width="38" height="156"/>
+        <rect class="hl" x="622" y="60" width="38" height="156" rx="6"/>
+      </g>
+      <g id="fillStream" opacity="0">
+        <path class="flow" d="M632 70 C620 72 613 80 612 98" stroke="#5cb0f0" stroke-width="3.5" stroke-dasharray="4 4"/>
+        <line id="fillDrop" class="flow" x1="612" x2="612" y1="98" y2="150" stroke="#5cb0f0" stroke-width="3.5" stroke-dasharray="4 4"/>
+      </g>
+
+      <!-- 7 플로트 (컵 모양, 수위를 따라 위아래) -->
+      <g class="part" id="p-float" tabindex="0" role="button" aria-label="플로트">
+        <g id="floatMove">
+          <rect x="620" y="72" width="40" height="34" rx="6" fill="#f4a93b" stroke="#b9731a" stroke-width="1.8"/>
+          <rect x="632" y="74" width="16" height="30" fill="#e1e9ef" opacity=".0"/>
+          <line x1="640" y1="72" x2="640" y2="106" stroke="#b9731a" stroke-width="1" opacity=".5"/>
+          <rect class="hit" x="614" y="68" width="52" height="42"/>
+          <rect class="hl" x="614" y="68" width="52" height="42" rx="8"/>
+        </g>
+      </g>
+
+      <!-- 9 급수관 + 앵글밸브 -->
+      <g class="part" id="p-supply" tabindex="0" role="button" aria-label="급수관과 앵글밸브">
+        <rect x="722" y="192" width="22" height="26" rx="4" fill="#c3ccd6" stroke="#7d8a97" stroke-width="1.6"/>
+        <rect x="744" y="200" width="10" height="10" rx="2" fill="#8c97a3"/>
+        <rect class="hit" x="640" y="188" width="116" height="34"/>
+        <rect class="hl" x="680" y="186" width="76" height="38" rx="6"/>
+      </g>
+
+      <!-- 1,2 레버와 체인 -->
+      <g class="part" id="p-chain" tabindex="0" role="button" aria-label="체인">
+        <path id="chainPath" d="M440 76 Q425 150 490 226" fill="none" stroke="#6c7886" stroke-width="2.6" stroke-dasharray="3.2 2.2" stroke-linecap="round"/>
+        <path class="hit" d="M430 70 L452 70 L506 232 L476 232 Z"/>
+        <path class="hl" d="M430 70 L452 70 L506 232 L476 232 Z" style="stroke-linejoin:round"/>
+      </g>
+      <g class="part" id="p-lever" tabindex="0" role="button" aria-label="레버">
+        <g id="leverMove">
+          <rect x="360" y="72" width="48" height="8" rx="4" fill="#cfd5dc" stroke="#8892a0" stroke-width="1.4"/>
+          <circle cx="360" cy="76" r="7.5" fill="#cfd5dc" stroke="#8892a0" stroke-width="1.4"/>
+          <rect x="406" y="74" width="36" height="4.5" rx="2" fill="#8c97a3"/>
+        </g>
+        <circle cx="406" cy="76" r="6" fill="#4b5a68" stroke="#fff" stroke-width="1.5"/>
+        <rect class="hit" x="348" y="62" width="100" height="32"/>
+        <rect class="hl" x="348" y="62" width="100" height="32" rx="8"/>
+      </g>
+
+      <!-- 3 플래퍼 -->
+      <g class="part" id="p-flapper" tabindex="0" role="button" aria-label="플래퍼">
+        <g id="flapMove">
+          <rect x="482" y="226" width="52" height="6.5" rx="3.2" fill="#d94f3d" stroke="#9b2f21" stroke-width="1.2"/>
+          <circle cx="534" cy="229" r="3.4" fill="#4b5a68"/>
+        </g>
+        <rect class="hit" x="478" y="184" width="62" height="52"/>
+        <rect class="hl" x="478" y="184" width="62" height="52" rx="8"/>
+      </g>
+
+      <!-- 11 림 -->
+      <g class="part" id="p-rim" tabindex="0" role="button" aria-label="림">
+        <rect class="hit" x="326" y="256" width="224" height="24"/>
+        <rect class="hit" x="100" y="250" width="30" height="36"/>
+        <rect class="hl" x="326" y="258" width="180" height="20" rx="4"/>
+        <rect class="hl" x="100" y="250" width="30" height="34" rx="5"/>
+        <path class="hl" d="M326 268 L130 268" style="fill:none;stroke-width:9;stroke:rgba(255,138,0,.4);stroke-dasharray:none"/>
+      </g>
+
+      <!-- 12 보울 -->
+      <g class="part" id="p-bowl" tabindex="0" role="button" aria-label="보울">
+        <path class="hit" d="M128 250 C128 350 170 405 250 405 L330 405 L330 250 Z"/>
+        <path class="hl" d="M128 250 C128 350 170 405 250 405 L330 405 L330 250 Z"/>
+      </g>
+      <!-- 13 수봉 -->
+      <g class="part" id="p-seal" tabindex="0" role="button" aria-label="수봉(고인 물)">
+        <path class="hit" d="M146 342 C150 380 200 405 250 405 L330 405 L330 342 Z"/>
+        <path class="hl" d="M146 342 C150 380 200 405 250 405 L330 405 L330 342 Z"/>
+      </g>
+      <!-- 14 트랩 -->
+      <g class="part" id="p-trap" tabindex="0" role="button" aria-label="트랩">
+        <path class="hit" d="M300 392 C360 396 390 386 392 350 L392 336 C392 318 428 318 428 340" fill="none" stroke-width="32"/>
+        <path class="hl" d="M300 392 C360 396 390 386 392 350 L392 336 C392 318 428 318 428 340" fill="none" stroke-width="34" style="stroke:rgba(255,138,0,.45);stroke-dasharray:none"/>
+      </g>
+      <!-- 15 배수관 -->
+      <g class="part" id="p-drain" tabindex="0" role="button" aria-label="배수관">
+        <path class="hit" d="M428 340 L428 585 L778 585" fill="none" stroke-width="32"/>
+        <path class="hl" d="M428 340 L428 585 L778 585" fill="none" stroke-width="34" style="stroke:rgba(255,138,0,.45);stroke-dasharray:none"/>
+      </g>
+      <!-- 16 통기관 -->
+      <g class="part" id="p-vent" tabindex="0" role="button" aria-label="통기관">
+        <path class="hit" d="M745 585 L745 0" fill="none" stroke-width="26"/>
+        <path class="hl" d="M745 585 L745 0" fill="none" stroke-width="26" style="stroke:rgba(255,138,0,.45);stroke-dasharray:none"/>
+      </g>
+      <g id="ventArrow" fill="#7b8794"><path d="M745 22 l-6 9 h12 z"/></g>
+      <text class="cap" x="749" y="50" text-anchor="middle" data-i="capRoof" paint-order="stroke" stroke="#e6e1d5" stroke-width="4">지붕 밖</text>
+    </svg>
+    <!-- ============ /[DOMAIN] SVG ============ -->
+
+    <div class="controls">
+      <button class="btn primary" id="btnPlay">💧 물 내리기</button>
+      <button class="btn" id="btnPrev" data-i="prev" data-t="prevTip">◀ 이전</button>
+      <button class="btn" id="btnNext" data-i="next" data-t="nextTip">다음 ▶</button>
+      <button class="btn" id="btnReset" data-i="reset" data-t="resetTip">↺ 처음으로</button>
+      <div class="speed" id="speedBox"><span data-i="speed">속도</span>
+        <button data-s="0.5">0.5×</button><button data-s="1" class="on">1×</button><button data-s="2">2×</button>
+      </div>
+    </div>
+    <div class="scrub"><input type="range" id="scrub" min="0" max="13.5" step="0.01" value="0" aria-label="타임라인"><span id="tlabel">0.0 / 13.5초</span></div>
+    <div class="stepbar" id="stepbar"></div>
+  </section>
+
+  <aside class="side">
+    <section class="card panel" id="stepCard"></section>
+    <section class="card panel" id="partCard"></section>
+  </aside>
+</main>
+
+<div class="parts-wrap">
+  <section class="card parts">
+    <h2 data-i="partsTitle">부품 목록 — 눌러서 도면에서 찾아보기</h2>
+    <div class="chips" id="partChips"></div>
+  </section>
+</div>
+<footer data-i="foot">도면은 이해를 돕기 위해 단순화한 모식도예요. 실제 제품마다 구조와 치수가 달라요. · 키보드: 스페이스(재생/정지), ←/→(단계 이동), Esc(선택 해제)</footer>
+
+<script src="../../assets/site.js" data-root="../../" data-page="topic" data-category="house" data-topic="toilet"></script>
+<script>
+/* ============================================================
+   [ENGINE] 공통 — 시간 축, 단계, 부품 패널 (다른 주제에도 재사용)
+   [DOMAIN] 표시된 부분만 주제에 맞게 바꾸면 됩니다.
+   ============================================================ */
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
+
+/* ---------- [DOMAIN] 타임라인 길이 · 키프레임 ---------- */
+const T_END = 13.5;
+const EASE = { lin:u=>u, io:u=>.5-.5*Math.cos(Math.PI*u), out:u=>1-(1-u)*(1-u), in:u=>u*u };
+function kf(a, t){
+  if (t <= a[0][0]) return a[0][1];
+  for (let i=1;i<a.length;i++){
+    if (t <= a[i][0]){
+      const [t0,v0] = a[i-1], [t1,v1,e] = a[i];
+      return v0 + (v1-v0) * EASE[e||'io']((t-t0)/(t1-t0));
+    }
+  }
+  return a[a.length-1][1];
+}
+const K = {
+  lever :[[0,0],[1.0,0],[1.5,1,'out'],[2.3,1],[3.0,0,'io'],[T_END,0]],
+  flap  :[[0,0],[1.3,0],[2.0,65,'io'],[5.0,65],[5.7,0,'in'],[T_END,0]],
+  tank  :[[0,96],[1.9,96],[5.2,232,'out'],[5.7,232],[11.5,96,'lin'],[T_END,96]],
+  bowl  :[[0,342],[1.9,342],[3.3,296,'out'],[3.5,296],[6.8,396,'io'],[7.4,396],[9.4,342,'out'],[T_END,342]],
+  siphon:[[0,0],[3.1,0],[3.5,1,'lin'],[6.7,1],[7.2,0,'lin'],[T_END,0]],
+  bubble:[[0,0],[6.2,0],[6.7,1,'lin'],[7.3,0,'lin'],[T_END,0]],
+};
+function sim(t){
+  const s = {};
+  for (const k in K) s[k] = kf(K[k], t);
+  s.valve  = s.tank > 97.5;                                   // 필 밸브 열림
+  s.rim    = clamp((s.flap/65 - .3)/.7,0,1) * clamp((231 - s.tank)/5,0,1);
+  s.pct    = clamp((232 - s.tank)/(232-96),0,1);              // 탱크 채움 비율
+  s.t = t;
+  return s;
+}
+
+/* ---------- [DOMAIN] 단계(스토리) ---------- */
+const STEPS = [
+ {t:0,    title:'① 평상시 — 대기 중', focus:['flapper','float','seal'],
+  text:'탱크에는 물이 가득 차 있고, 고무 마개(플래퍼)가 바닥 구멍을 막고 있어요. 보울 바닥에는 트랩 높이까지 물이 고여 있어서(수봉) 하수관에서 올라오는 냄새와 가스를 막아 줘요. 플로트가 가장 높은 곳에 떠 있어서 필 밸브는 잠겨 있어요.'},
+ {t:1.0,  title:'② 레버를 누른다', focus:['lever','chain'],
+  text:'핸들을 아래로 누르면 지렛대 원리로 탱크 안쪽 팔이 위로 올라가요. 팔에 달린 체인이 위로 당겨져요.'},
+ {t:2.0,  title:'③ 플래퍼가 열리고 탱크 물이 쏟아진다', focus:['flapper','flushvalve','rim'],
+  text:'체인에 당겨진 플래퍼가 열리면 탱크 물이 넓은 구멍으로 한꺼번에 쏟아져요. 물은 림을 돌며 보울 벽을 씻고, 보울 수위가 순식간에 올라가요. 탱크 수위가 내려가면 플로트도 따라 내려가서 필 밸브가 열려요.'},
+ {t:3.5,  title:'④ 사이펀 작용 — 물이 통째로 빨려 나간다', focus:['trap','drain','seal'],
+  text:'보울 물이 트랩의 가장 높은 곳(둑)을 넘으면 뒤쪽 관이 물로 꽉 차요. 이 긴 물 기둥이 아래로 떨어지면서 앞쪽 물을 끌어당겨, 보울 안의 물과 오물이 한 번에 빨려 내려가요. 이것이 사이펀 작용이에요.'},
+ {t:5.2,  title:'⑤ 플래퍼가 닫힌다', focus:['flapper','fillvalve'],
+  text:'탱크 물이 거의 다 빠지면 플래퍼도 함께 내려와 배수구를 다시 막아요. 필 밸브는 열려 있어서 새 물이 계속 들어와요.'},
+ {t:6.8,  title:'⑥ 공기가 들어와 사이펀이 끊긴다', focus:['trap','vent'],
+  text:'보울 물이 바닥까지 내려가면 관 속으로 공기가 들어와 물 기둥이 끊겨요. 이때 “꾸르륵” 소리가 나요. 통기관이 공기를 대 주기 때문에 다른 곳의 수봉까지 빨려 나가지 않아요.'},
+ {t:7.4,  title:'⑦ 보울 물이 다시 차오른다 (수봉 복원)', focus:['refill','overflow','seal'],
+  text:'필 밸브에서 나온 물 일부가 리필 튜브 → 오버플로 관 → 림을 거쳐 보울로 흘러가 트랩 높이까지 다시 채워요. 수봉이 복원되어 냄새 차단이 다시 시작돼요.'},
+ {t:11.5, title:'⑧ 탱크가 가득 차면 저절로 멈춘다', focus:['float','fillvalve','waterlevel'],
+  text:'수위가 올라가면 플로트가 떠올라 필 밸브를 눌러 닫아요. 전기 없이 부력만으로 돌아가는 피드백 제어예요. 다음 물 내림 준비 완료!'},
+];
+
+/* ---------- [DOMAIN] 부품 정보 ---------- */
+// m: 번호 원 위치, l: 라벨 {x,y,a(앵커)}, lead: 지시선, water: 물 위 라벨 여부
+const PARTS = [
+ {id:'lever', n:1, name:'레버 (플러시 핸들)', en:'Flush handle', zone:'탱크 바깥 ↔ 안쪽', m:[383,54], l:{x:371,y:58,a:'end',t:'레버'},
+  role:'사람의 손힘을 탱크 안으로 전달해서 물 내리기를 시작시키는 스위치예요.',
+  how:'핸들을 아래로 누르면, 탱크 벽을 관통하는 축(받침점)을 기준으로 안쪽 팔이 위로 올라가고 팔에 걸린 체인이 위로 당겨져요. 전형적인 지렛대예요. 손으로 누르는 동작이 탱크 안에서는 체인을 끌어올리는 동작으로 바뀌어요.',
+  trouble:'핸들이 헛돌면 안쪽 팔의 고정 너트가 풀린 거예요. 이 너트는 많은 변기에서 왼나사라서 반시계 방향으로 돌려야 조여져요.',
+  principle:['지렛대'], related:['chain','flapper'],
+  live:s=> s.lever>.5 ? '<b>누르는 중</b> — 바깥 핸들은 내려가고 안쪽 팔은 올라가요' : (s.lever>.05?'돌아오는 중':'<b>원위치</b>')},
+ {id:'chain', n:2, name:'체인', en:'Lift chain', zone:'탱크 안', m:[452,128], l:{x:464,y:132,a:'start',t:'체인'},
+  role:'레버 안쪽 팔과 플래퍼를 이어 주는 연결 부품이에요.',
+  how:'레버가 올라가면 체인이 팽팽해지면서 플래퍼를 위로 끌어올려요. 평소에는 고리 1~2개 정도 느슨해야 플래퍼가 구멍을 빈틈없이 덮을 수 있어요.',
+  trouble:'너무 짧으면 플래퍼가 살짝 떠서 물이 계속 새고(필 밸브가 주기적으로 작동), 너무 길면 플래퍼 밑에 끼어 물이 안 닫혀요.',
+  principle:['인장력 전달'], related:['lever','flapper'],
+  live:s=> s.flap<3 ? '<b>느슨함</b> — 플래퍼가 구멍 위에 얹혀 있어요' : '<b>당겨짐 → 늘어짐</b> — 플래퍼가 열려 떠 있어요'},
+ {id:'flapper', n:3, name:'플래퍼 (고무 마개)', en:'Flapper', zone:'탱크 바닥', m:[568,214], l:{x:580,y:218,a:'start',t:'플래퍼'}, lead:[[559,216],[538,228]],
+  role:'탱크 바닥 배수구를 여닫는 고무 마개 — 물 내림의 ‘밸브 본체’예요.',
+  how:'평소에는 구멍 위에 얹혀 물의 압력과 자기 무게로 꾹 눌려 있어요. 체인이 당기면 한쪽 경첩을 축으로 위로 열리고, 물이 빠지는 동안은 속이 비어 있어 위에 떠 있다가, 수위가 내려가면 가라앉으며 구멍을 닫아요.',
+  trouble:'고무가 오래돼 굳거나 이물질이 끼면 틈새로 물이 새요. 탱크에 식용 색소를 몇 방울 떨어뜨리고 15분 뒤 보울 물 색이 변했다면 플래퍼 누수예요.',
+  principle:['부력','수압'], related:['chain','flushvalve'],
+  live:s=> s.flap<2 ? '<b>닫힘</b> — 구멍을 막고 있어요' : (s.flap>60 ? '<b>활짝 열림</b> — 물이 쏟아지는 중' : '<b>'+(s.flap>20?'열리는/닫히는 중':'살짝 열림')+'</b> ('+Math.round(s.flap)+'°)')},
+ {id:'flushvalve', n:4, name:'플러시 밸브 (배수구)', en:'Flush valve & seat', zone:'탱크 바닥', m:[470,258], l:{x:458,y:262,a:'end',t:'플러시 밸브'},
+  role:'탱크에서 보울로 물이 쏟아져 나가는 큰 출구(밸브 시트)예요.',
+  how:'지름 5~10cm쯤 되는 넓은 구멍이라 열리는 순간 물이 짧은 시간에 한꺼번에 흘러요. 물이 빨리, 많이 들어와야 보울 수위가 확 올라가 사이펀이 시작돼요. 수위가 높을수록 물이 더 세게 나와요(토리첼리의 법칙).',
+  trouble:'시트 주변에 물때나 이물질이 쌓이면 플래퍼가 완전히 닿지 않아 물이 샐 수 있어요.',
+  principle:['중력 흐름','토리첼리 법칙'], related:['flapper','rim'],
+  live:s=> (s.flap>10 && s.tank<231) ? '<b>물이 쏟아져 나가는 중</b>' : '<b>막힘</b> — 플래퍼가 덮고 있어요'},
+ {id:'overflow', n:5, name:'오버플로 관', en:'Overflow tube', zone:'탱크 안', m:[542,60], l:{x:530,y:64,a:'end',t:'오버플로 관'},
+  role:'필 밸브가 고장 나도 물이 탱크 밖으로 넘치지 않게 하는 안전 배수관이자, 보울 물을 다시 채우는 물길이에요.',
+  how:'수위가 관 위쪽 입구보다 높아지면 넘친 물이 관으로 들어가 플러시 밸브 아래로 빠져 보울(그리고 하수)로 흘러요. 평소에는 리필 튜브가 이 관으로 물을 보내서 보울의 수봉을 다시 채워요.',
+  trouble:'변기 안으로 물이 졸졸 계속 흐르는 소리가 나면 수위가 관 끝보다 높게 설정된 걸 수 있어요. 플로트 높이를 낮춰 보세요.',
+  principle:['안전장치(fail-safe)','월류(둑 넘침)'], related:['refill','fillvalve'],
+  live:s=> s.valve ? '<b>리필 물이 흘러 내려가는 중</b>' : '<b>비어 있음</b> — 수위가 관 입구보다 낮아요'},
+ {id:'fillvalve', n:6, name:'필 밸브', en:'Fill valve (ballcock)', zone:'탱크 안', m:[640,150], l:{x:626,y:154,a:'end',t:'필 밸브'},
+  role:'탱크의 물 높이를 지켜보다가 부족하면 물을 채우고, 가득 차면 스스로 잠그는 자동 밸브예요.',
+  how:'플로트가 내려가면 밸브가 열려 수돗물이 들어오고, 물이 차올라 플로트가 올라가면 밸브가 다시 눌려 닫혀요. 전기 없이 물의 힘과 부력만으로 목표 수위를 지키는 피드백 제어예요.',
+  trouble:'물이 멈추지 않고 계속 들어오면 내부 고무 씰(다이어프램)이 낡았거나 플로트 높이가 너무 높은 거예요.',
+  principle:['피드백 제어','수압'], related:['float','supply','refill'],
+  live:s=> s.valve ? '<b>열림</b> — 수돗물이 들어오는 중' : '<b>닫힘</b> — 수위가 목표에 도달했어요'},
+ {id:'float', n:7, name:'플로트 (부력 장치)', en:'Float', zone:'탱크 안', m:[669,89], mkIn:'floatMove',
+  role:'물 높이를 ‘느끼는’ 센서예요. 물 위에 떠서 수위를 필 밸브에 알려 줘요.',
+  how:'부력 때문에 물 높이를 따라 오르내려요. 높이를 조절하면(나사나 클립) 탱크에 채워지는 물의 양을 바꿀 수 있어요. 수위는 보통 오버플로 관 끝보다 2.5cm쯤 아래가 적당해요.',
+  trouble:'탱크 벽이나 체인에 걸려 움직이지 못하면 물이 안 차거나 멈추지 않아요.',
+  principle:['부력(아르키메데스)'], related:['fillvalve','waterlevel'],
+  live:s=> '탱크 물 높이 <b>약 '+Math.round((1-s.pct)*100)+'%</b>'+(s.valve?' — 내려가 있어서 밸브가 열려요':' — 맨 위, 밸브를 눌러 닫았어요')},
+ {id:'refill', n:8, name:'리필 튜브', en:'Refill tube', zone:'탱크 안', m:[590,76], l:{x:590,y:99,a:'middle',t:'리필 튜브'},
+  role:'물이 채워지는 동안 일부를 오버플로 관으로 보내 보울의 물(수봉)을 다시 채우는 가는 호스예요.',
+  how:'필 밸브에서 갈라져 나온 물이 이 튜브를 타고 오버플로 관으로 들어가요. 거기서 플러시 밸브 아래 통로와 림을 거쳐 보울로 흘러 물이 고여요.',
+  trouble:'튜브 끝이 관 안으로 걸쳐져 있어야 해요. 빠져 있으면 보울 물이 덜 차요. 단, 탱크 물에 잠기면 오염수가 역류할 수 있어서 수면보다 위에 둬야 해요.',
+  principle:['유량 분배','역류 방지(에어 갭)'], related:['overflow','seal'],
+  live:s=> s.valve ? '<b>물이 흐르는 중</b>' : '<b>멈춤</b>'},
+ {id:'supply', n:9, name:'급수관 · 앵글밸브', en:'Supply line & angle stop', zone:'벽 ↔ 탱크', m:[704,186], l:{x:704,y:236,a:'middle',t:'급수관'},
+  role:'건물 수도관에서 탱크로 물을 공급하는 관과, 이 변기만 따로 끊을 수 있는 차단 밸브예요.',
+  how:'수도관의 압력(대략 2~4기압)이 물을 탱크로 밀어 넣어요. 벽 쪽 앵글밸브를 돌려 잠그면 집 전체 물을 끊지 않고 이 변기만 수리할 수 있어요.',
+  trouble:'수리 전에는 앵글밸브부터 잠그세요. 연결 너트 쪽에서 물이 맺히면 고무 패킹을 갈거나 너트를 살짝 더 조이면 돼요.',
+  principle:['수압','차단 밸브'], related:['fillvalve'],
+  live:s=> s.valve ? '<b>수돗물이 흐르는 중</b>' : '<b>대기</b> — 수압만 걸려 있어요'},
+ {id:'waterlevel', n:10, name:'탱크 수위 (물 높이)', en:'Water level', zone:'탱크 안', m:[426,96],
+  role:'탱크에 채워 두는 ‘정해진 물의 높이’예요. 이 높이에 담긴 위치에너지가 물 내림의 힘이 돼요.',
+  how:'플로트 높이로 정해져요. 높을수록 물이 많아 힘이 세지만 물 사용량도 늘어요. 요즘 절수형 변기는 한 번에 약 4.8~6L, 오래된 변기는 9~13L를 써요. 수압은 깊이에 비례해요(P = ρgh).',
+  trouble:'수위가 너무 낮으면 물 내림이 약해져 한 번에 안 내려가요.',
+  principle:['위치에너지','유체 정역학'], related:['float','overflow'],
+  live:s=> '현재 약 <b>'+Math.round((1-s.pct)*100)+'%</b> 채워짐 (~'+(Math.round((1-s.pct)*60)/10).toFixed(1)+'L 가정)'},
+ {id:'rim', n:11, name:'림 (Rim) & 림 홀', en:'Rim channel', zone:'보울 윗둘레', m:[230,238], l:{x:242,y:242,a:'start',t:'림'},
+  role:'보울 윗둘레를 한 바퀴 도는 속이 빈 물길과, 안쪽에 난 작은 분사 구멍이에요.',
+  how:'탱크에서 내려온 물이 림을 따라 변기 둘레를 돌며 구멍으로 나와 보울 벽을 씻어 내려요. 이 물이 보울 수위를 빠르게 올려 사이펀을 시작시키는 데도 쓰여요. (도면은 단면이라 반대쪽 림은 점선으로 표시했어요.)',
+  trouble:'구멍이 물때로 막히면 한쪽만 씻겨요. 작은 거울로 림 아래를 살피고 식초와 솔로 청소해 주세요.',
+  principle:['유량 분배','벽면 세척'], related:['flushvalve','bowl'],
+  live:s=> s.rim>.2 ? '<b>물이 림을 돌며 벽을 씻는 중</b>' : (s.valve && s.t>5.6 ? '<b>리필 물이 조금씩 흘러요</b>' : '<b>대기</b>')},
+ {id:'bowl', n:12, name:'보울 (변기 몸통)', en:'Bowl', zone:'변기 본체', m:[210,316], l:{x:222,y:320,a:'start',t:'보울'},
+  role:'사용자가 쓰는 도자기 그릇이자 물과 오물을 받는 용기예요.',
+  how:'유약을 입혀 구운 도자기라 표면이 매끈하고 물을 흡수하지 않아 위생적이에요. 안쪽 모양이 자연스럽게 트랩으로 이어지도록 설계돼서, 물이 모이면 한 방향으로 흘러가요.',
+  trouble:'누런 얼룩이나 줄무늬는 대부분 물때(칼슘·철분)예요. 산성 세정제가 효과적이에요.',
+  principle:['재료 선택(비흡수성)','유선형 설계'], related:['seal','rim'],
+  live:s=> s.bowl<315 ? '<b>수위 급상승</b> — 림과 탱크 물이 쏟아져 들어와요' : (s.bowl>380 ? '<b>거의 비었어요</b>' : '<b>수위 정상</b>')},
+ {id:'seal', n:13, name:'수봉 (고인 물)', en:'Water seal', zone:'보울 바닥', m:[216,372], l:{x:228,y:376,a:'start',t:'수봉(고인 물)'}, water:true,
+  role:'보울 바닥에 항상 고여 있는 물 — 하수 가스를 막는 ‘물 뚜껑’이에요.',
+  how:'트랩의 가장 높은 곳(둑)까지 물이 차 있어서 하수관의 냄새·가스·벌레가 실내로 올라오지 못해요. 깊이는 보통 5cm 안팎이에요. 물 내림이 끝나면 리필 튜브 덕분에 이 물이 자동으로 다시 채워져요.',
+  trouble:'오래 안 쓰면 물이 증발해 냄새가 올라와요. 한 번 물을 내려 주면 돼요.',
+  principle:['수봉(water seal)','압력 차단'], related:['trap','refill'],
+  live:s=> s.bowl>=338&&s.bowl<=346 ? '<b>정상</b> — 트랩 높이까지 차 있어요' : (s.siphon>.5 ? '<b>사이펀으로 빠지는 중</b>' : (s.bowl>346 ? '<b>복원 중</b> — 다시 채워지고 있어요' : '<b>수위 상승 중</b>'))},
+ {id:'trap', n:14, name:'트랩 (S자 사이펀 관)', en:'Trap / siphon', zone:'변기 본체 안', m:[352,424], l:{x:364,y:428,a:'start',t:'트랩'},
+  role:'구불구불 휜 도자기 관 — 사이펀의 핵심이자 수봉을 만드는 구조예요.',
+  how:'물이 위로 올라갔다가 가장 높은 곳(둑)을 넘어 아래로 내려가는 모양이에요. 둑을 넘은 물이 긴 내리막 관을 가득 채우며 떨어지면, 그 물 기둥이 뒤쪽 물을 ‘끌어당겨’ 보울 물이 통째로 빨려 나가요(사이펀). 보울이 거의 비어 공기가 들어오면 사이펀이 끊기고 “꾸르륵” 소리가 나요.',
+  trouble:'휴지나 이물질로 막히면 사이펀이 약해지고 물이 천천히 내려가요. 뚫어뻥(압력)이나 오거로 뚫어요.',
+  principle:['사이펀','대기압','중력'], related:['seal','drain','vent'],
+  live:s=> s.siphon>.5 ? '<b>사이펀 작동 중</b> — 관이 물로 꽉 차서 끌어당겨요' : (s.bubble>.2 ? '<b>공기가 들어와 사이펀이 끊기는 중</b>' : '<b>대기</b> — 수위가 둑 아래라서 물이 안 넘어가요')},
+ {id:'drain', n:15, name:'배수관 (오수관)', en:'Drain', zone:'바닥 아래', m:[456,470], l:{x:468,y:474,a:'start',t:'배수관'},
+  role:'변기를 빠져나간 물이 하수 본관으로 가는 길이에요.',
+  how:'변기 밑 플랜지에 왁스링(또는 고무링)으로 밀봉돼 연결돼요. 이 관이 물로 꽉 차는 순간 사이펀 힘이 생겨요. 그래서 관의 지름과 길이를 정교하게 설계해요.',
+  trouble:'변기 밑 바닥으로 물이 스며 나오면 왁스링이 손상됐다는 신호예요.',
+  principle:['만관 흐름','사이펀'], related:['trap','vent'],
+  live:s=> s.siphon>.5 ? '<b>물이 꽉 차서 흐르는 중</b>' : '<b>비어 있어요</b>'},
+ {id:'vent', n:16, name:'통기관', en:'Vent pipe', zone:'벽 속', m:[745,300], l:{x:745,y:322,a:'middle',t:'통기관'},
+  role:'배수관에 공기를 넣어 주고 하수 가스를 지붕 밖으로 내보내는 관이에요.',
+  how:'물이 빠질 때 배수관 안 압력이 너무 낮아지면 다른 트랩의 수봉까지 빨려 나갈 수 있어요. 통기관이 지붕 밖 대기와 연결돼서 압력을 맞춰 줘요. 하수 가스도 건물 밖 높은 곳으로 빼내요.',
+  trouble:'통기관이 막히면 물이 느리게 내려가고 “꾸르륵” 소리와 냄새가 나요.',
+  principle:['압력 평형','대기압'], related:['trap','drain'],
+  live:s=> s.siphon>.5 ? '<b>공기를 공급해 압력을 맞추는 중</b>' : '<b>대기와 연결</b>'},
+];
+const P = Object.fromEntries(PARTS.map(p=>[p.id,p]));
+
+/* ============================================================
+   [I18N] 한/영 — 위의 STEPS/PARTS 는 한국어 원본, 아래는 영어 번역.
+   새 문구를 추가하면 반드시 ko·en 둘 다 작성하세요.
+   ============================================================ */
+let LANG = (window.SK && SK.lang) || 'ko';
+const LBL = {};
+const UI = {
+ ko:{ title:'변기는 어떻게 동작할까? — 인터랙티브 단면도', h1:'🚽 변기는 어떻게 동작할까?',
+  sub:'레버를 누르는 순간부터 물이 다시 차오르기까지 — 도면의 <b>번호 원</b>이나 부품을 눌러 자세한 원리를 확인해 보세요.',
+  stageTitle:'변기 단면도 (옆에서 자른 모습)', showNames:'이름 표시', prev:'◀ 이전', next:'다음 ▶', reset:'↺ 처음으로',
+  prevTip:'이전 단계 (←)', nextTip:'다음 단계 (→)', resetTip:'처음으로', speed:'속도', partsTitle:'부품 목록 — 눌러서 도면에서 찾아보기',
+  foot:'도면은 이해를 돕기 위해 단순화한 모식도예요. 실제 제품마다 구조와 치수가 달라요. · 키보드: 스페이스(재생/정지), ←/→(단계 이동), Esc(선택 해제)',
+  capFloor:'바닥', capWall:'벽', capTank:'물탱크', capSewer:'하수 본관으로 →', gurgle:'꾸르륵…', capRoof:'지붕 밖',
+  play:'💧 물 내리기', pause:'⏸ 일시정지', resume:'▶ 계속', replay:'↺ 다시 내리기', unit:'초', svgAria:'수세식 변기 내부 단면도',
+  stepHead:(i,n)=>`지금 일어나는 일 · ${i}/${n}단계`, partHead:(n,en)=>`부품 ${n} · ${en}`,
+  secRole:'하는 일', secHow:'어떻게 작동할까?', secTrouble:'고장 나면? · 알아두면 좋은 점', secRelated:'같이 보면 좋은 부품', liveNow:'지금 상태 →',
+  empty:'<div class="big">👆</div><p style="margin-top:8px"><b>부품을 눌러 보세요.</b><br>도면의 번호 원이나 부품, 아래 목록을 누르면 하는 일 · 작동 원리 · 고장 났을 때 증상을 볼 수 있어요. 물을 내리는 동안 눌러 보면 <b>지금 이 부품이 어떤 상태인지</b>도 실시간으로 보여 줘요.</p>' },
+ en:{ title:'How Does a Toilet Work? — Interactive Cutaway', h1:'🚽 How does a toilet work?',
+  sub:'From the moment you press the handle until the tank refills — click the <b>numbered circles</b> or any part of the diagram to see how it works.',
+  stageTitle:'Toilet cutaway (side view)', showNames:'Show names', prev:'◀ Prev', next:'Next ▶', reset:'↺ Restart',
+  prevTip:'Previous step (←)', nextTip:'Next step (→)', resetTip:'Restart', speed:'Speed', partsTitle:'Parts list — click to find it in the diagram',
+  foot:'This is a simplified schematic. Real products differ in structure and dimensions. · Keyboard: Space (play/pause), ←/→ (steps), Esc (deselect)',
+  capFloor:'Floor', capWall:'Wall', capTank:'Tank', capSewer:'To the sewer main →', gurgle:'Gurgle…', capRoof:'Above roof',
+  play:'💧 Flush', pause:'⏸ Pause', resume:'▶ Resume', replay:'↺ Flush again', unit:'s', svgAria:'Cutaway diagram of a flush toilet',
+  stepHead:(i,n)=>`What's happening now · step ${i}/${n}`, partHead:(n,en)=>`Part ${n} · ${en}`,
+  secRole:'What it does', secHow:'How does it work?', secTrouble:'When it breaks · Good to know', secRelated:'Related parts', liveNow:'Right now →',
+  empty:'<div class="big">👆</div><p style="margin-top:8px"><b>Click a part.</b><br>Click a numbered circle, a part of the diagram, or the list below to see what it does, how it works, and what goes wrong when it fails. Click one while the toilet is flushing to see <b>its state in real time</b>.</p>' },
+};
+const tr = k => UI[LANG][k];
+
+const STEPS_EN = [
+ {title:'① Resting — standing by', text:'The tank is full and the rubber flapper covers the opening in the tank floor. Water sits in the bowl up to the height of the trap (the water seal), blocking sewer smells and gases. The float is at its highest point, so the fill valve is shut.'},
+ {title:'② Press the handle', text:'Pushing the handle down makes the inner arm swing up like a lever, pulling the chain upward.'},
+ {title:'③ The flapper opens and the tank water rushes out', text:'The chain lifts the flapper and the tank water pours through the wide opening all at once. It circles the rim, washing the bowl walls, and the bowl level shoots up. As the tank level drops, the float drops with it and the fill valve opens.'},
+ {title:'④ Siphon action — everything gets sucked down', text:'Once the bowl water spills over the highest point of the trap (the weir), the pipe behind it fills completely. That long column of falling water pulls on the water in front of it, so the bowl contents are drawn down in one go. This is the siphon effect.'},
+ {title:'⑤ The flapper closes', text:'When the tank is nearly empty the flapper drops back and seals the opening. The fill valve is open, so fresh water keeps flowing in.'},
+ {title:'⑥ Air gets in and the siphon breaks', text:'When the bowl is drained down to the bottom, air enters the pipe and the water column breaks. That is the "gurgle" you hear. The vent pipe supplies air so other traps in the house are not sucked dry.'},
+ {title:'⑦ The bowl refills (water seal restored)', text:'Part of the fill-valve water runs through the refill tube → overflow tube → rim into the bowl until it reaches the trap height again. The water seal is back and blocks odors once more.'},
+ {title:'⑧ The tank fills and stops by itself', text:'As the level rises the float lifts and pushes the fill valve shut. It is feedback control powered only by buoyancy, with no electricity. Ready for the next flush!'},
+];
+const PARTS_EN = {
+ lever:{name:'Flush handle (lever)', short:'Handle', zone:'Outside ↔ inside the tank', lbl:'Handle',
+  role:'The switch that carries your hand force into the tank and starts the flush.',
+  how:'Pushing the handle down pivots the inner arm up around an axle through the tank wall, and the chain attached to that arm is pulled upward. It is a classic lever: a short push outside becomes a pull on the chain inside.',
+  trouble:'If the handle spins loosely, the nut holding the inner arm has worked loose. On many toilets this nut has a left-hand thread, so you tighten it by turning it counterclockwise.',
+  principle:['Lever'],
+  live:s=> s.lever>.5 ? '<b>Pressed</b> — the outer handle goes down, the inner arm goes up' : (s.lever>.05?'Returning':'<b>At rest</b>')},
+ chain:{name:'Lift chain', short:'Chain', zone:'Inside the tank', lbl:'Chain',
+  role:'The link between the inner end of the handle arm and the flapper.',
+  how:'When the handle arm rises, the chain tightens and lifts the flapper. At rest it should have a little slack (about one or two links) so the flapper can seat fully over the opening.',
+  trouble:'Too short and the flapper floats slightly open, so water keeps leaking (and the fill valve cycles on its own). Too long and it can get caught under the flapper or give a weak flush.',
+  principle:['Tension'],
+  live:s=> s.flap<3 ? '<b>Slack</b> — the flapper rests on the opening' : '<b>Pulled → slack</b> — the flapper is open and floating'},
+ flapper:{name:'Flapper (rubber seal)', short:'Flapper', zone:'Tank floor', lbl:'Flapper',
+  role:'The rubber stopper that opens and closes the drain hole in the tank — the "valve body" of the flush.',
+  how:'At rest it sits on the opening, pressed down by water pressure and its own weight. When the chain pulls, it swings up on a hinge. It stays afloat while the water drains (it is hollow or light), then sinks back down as the level falls and seals the opening again.',
+  trouble:'If the rubber hardens with age or debris gets caught, water seeps past. Put a few drops of food coloring in the tank; if the bowl water changes color within about 15 minutes, the flapper is leaking.',
+  principle:['Buoyancy','Water pressure'],
+  live:s=> s.flap<2 ? '<b>Closed</b> — sealing the opening' : (s.flap>60 ? '<b>Wide open</b> — water rushing out' : '<b>'+(s.flap>20?'Opening / closing':'Slightly open')+'</b> ('+Math.round(s.flap)+'°)')},
+ flushvalve:{name:'Flush valve (drain opening)', short:'Flush valve', zone:'Tank floor', lbl:'Flush valve',
+  role:'The big outlet through which tank water rushes into the bowl (the valve seat).',
+  how:'The opening is wide, roughly 5–10 cm across, so water leaves in a short, powerful burst. A fast, large inflow is what makes the bowl level jump high enough to start the siphon. The higher the water level, the harder it flows out (Torricelli\'s law).',
+  trouble:'Mineral deposits or debris around the seat can keep the flapper from sealing, causing leaks.',
+  principle:['Gravity flow','Torricelli\'s law'],
+  live:s=> (s.flap>10 && s.tank<231) ? '<b>Water rushing out</b>' : '<b>Blocked</b> — the flapper covers it'},
+ overflow:{name:'Overflow tube', short:'Overflow tube', zone:'Inside the tank', lbl:'Overflow tube',
+  role:'A safety drain that keeps the tank from overflowing if the fill valve fails, and also the path that refills the bowl.',
+  how:'If the level rises above the top of the tube, the excess water enters it and runs down past the flush valve into the bowl (and on to the drain). In normal use, the refill tube sends water into this tube to restore the water seal in the bowl.',
+  trouble:'If you hear water trickling into the bowl all the time, the level may be set above the top of the tube. Lower the float.',
+  principle:['Fail-safe design','Weir overflow'],
+  live:s=> s.valve ? '<b>Refill water flowing down</b>' : '<b>Empty</b> — the water is below the tube\'s top'},
+ fillvalve:{name:'Fill valve', short:'Fill valve', zone:'Inside the tank', lbl:'Fill valve',
+  role:'An automatic valve that watches the water level, refills the tank when it is low and shuts itself off when it is full.',
+  how:'When the float drops, the valve opens and tap water flows in. As the water rises, the float lifts and pushes the valve closed. With no electricity — just water force and buoyancy — it holds the target level: feedback control.',
+  trouble:'If water never stops running, the internal rubber seal (diaphragm) is worn or the float is set too high.',
+  principle:['Feedback control','Water pressure'],
+  live:s=> s.valve ? '<b>Open</b> — tap water flowing in' : '<b>Closed</b> — target level reached'},
+ float:{name:'Float', short:'Float', zone:'Inside the tank', lbl:'Float',
+  role:'The sensor that "feels" the water level. It floats on the water and tells the fill valve how full the tank is.',
+  how:'Buoyancy makes it rise and fall with the water. Adjusting its position (with a screw or clip) changes how much water the tank holds. The level is usually set about 2.5 cm below the top of the overflow tube.',
+  trouble:'If it snags on the tank wall or chain, the tank may not fill, or may never stop filling.',
+  principle:['Buoyancy (Archimedes)'],
+  live:s=> 'Tank water level <b>about '+Math.round((1-s.pct)*100)+'%</b>'+(s.valve?' — it has dropped, so the valve is open':' — at the top, holding the valve shut')},
+ refill:{name:'Refill tube', short:'Refill tube', zone:'Inside the tank', lbl:'Refill tube',
+  role:'A thin hose that sends part of the incoming water into the overflow tube to refill the bowl\'s water seal.',
+  how:'Water branches off the fill valve and runs through this tube into the overflow tube. From there it passes the flush valve, the rim and into the bowl, where it collects.',
+  trouble:'Its end should rest inside the overflow tube. If it falls out, the bowl refills poorly. It must stay above the water surface, though, so dirty water cannot be siphoned back.',
+  principle:['Flow splitting','Backflow prevention (air gap)'],
+  live:s=> s.valve ? '<b>Water flowing</b>' : '<b>Stopped</b>'},
+ supply:{name:'Supply line & angle stop', short:'Supply line', zone:'Wall ↔ tank', lbl:'Supply line',
+  role:'The pipe that brings water from the building supply to the tank, and a shut-off valve (angle stop) for this toilet alone.',
+  how:'Line pressure (roughly 2–4 bar) pushes water into the tank. Closing the angle stop on the wall cuts the water to just this toilet so you can repair it without shutting off the whole house.',
+  trouble:'Close the angle stop before any repair. If moisture appears at a connection nut, replace the rubber washer or tighten the nut slightly.',
+  principle:['Water pressure','Shut-off valve'],
+  live:s=> s.valve ? '<b>Tap water flowing</b>' : '<b>Standby</b> — only line pressure'},
+ waterlevel:{name:'Tank water level', short:'Water level', zone:'Inside the tank', lbl:'',
+  role:'The preset height to which the tank is filled. The potential energy stored in this height is what powers the flush.',
+  how:'It is set by the float height. Higher means more water and more force, but also more water used. Modern water-saving toilets use about 4.8–6 L per flush, older ones 9–13 L. Pressure grows with depth (P = ρgh).',
+  trouble:'If the level is too low, the flush is weak and may not clear the bowl in one go.',
+  principle:['Potential energy','Hydrostatics'],
+  live:s=> 'About <b>'+Math.round((1-s.pct)*100)+'%</b> full (~'+(Math.round((1-s.pct)*60)/10).toFixed(1)+' L assumed)'},
+ rim:{name:'Rim & rim holes', short:'Rim', zone:'Top edge of the bowl', lbl:'Rim',
+  role:'A hollow channel running around the top edge of the bowl, with small jet holes on its inner side.',
+  how:'Water from the tank travels around the rim and exits through the holes, washing down the bowl walls. It also raises the bowl level quickly, which helps start the siphon. (The diagram is a cross-section, so the far side of the rim is drawn as a dotted line.)',
+  trouble:'If the holes clog with mineral scale, only part of the bowl gets washed. Check under the rim with a small mirror and clean with vinegar and a brush.',
+  principle:['Flow distribution','Wall washing'],
+  live:s=> s.rim>.2 ? '<b>Water circling the rim, washing the walls</b>' : (s.valve && s.t>5.6 ? '<b>A trickle of refill water</b>' : '<b>Standby</b>')},
+ bowl:{name:'Bowl', short:'Bowl', zone:'Toilet body', lbl:'Bowl',
+  role:'The ceramic basin you use. It receives the water and waste.',
+  how:'Glazed and fired ceramic is smooth and does not absorb water, so it stays hygienic. Its inner shape flows smoothly into the trap, so collected water naturally heads one way.',
+  trouble:'Yellowish stains and streaks are usually mineral scale (calcium, iron). Acidic cleaners work well.',
+  principle:['Material choice (non-porous)','Streamlined design'],
+  live:s=> s.bowl<315 ? '<b>Level surging</b> — rim and tank water pour in' : (s.bowl>380 ? '<b>Almost empty</b>' : '<b>Normal level</b>')},
+ seal:{name:'Water seal (standing water)', short:'Water seal', zone:'Bottom of the bowl', lbl:'Water seal',
+  role:'The water that always sits in the bowl — a "water lid" that blocks sewer gas.',
+  how:'Because the water stands up to the highest point of the trap (the weir), sewer odors, gases and insects cannot come up into the room. The depth is typically around 5 cm. After each flush the refill tube restores it automatically.',
+  trouble:'If the toilet goes unused for a long time the water evaporates and odors can rise. Flush once to restore it.',
+  principle:['Water seal','Pressure barrier'],
+  live:s=> s.bowl>=338&&s.bowl<=346 ? '<b>Normal</b> — full up to the trap height' : (s.siphon>.5 ? '<b>Being siphoned out</b>' : (s.bowl>346 ? '<b>Restoring</b> — refilling' : '<b>Rising</b>'))},
+ trap:{name:'Trap (S-shaped siphon pipe)', short:'Trap', zone:'Inside the toilet body', lbl:'Trap',
+  role:'A winding ceramic pipe — the heart of the siphon and the structure that creates the water seal.',
+  how:'The water climbs up, passes the highest point (the weir) and then runs down. Once water spills over the weir and fills the long downhill pipe, that falling column pulls the water behind it, and the bowl contents are sucked out (siphon). When the bowl is nearly empty, air enters, the siphon breaks and you hear a gurgle.',
+  trouble:'Paper or debris can clog it, weakening the siphon so water drains slowly. Clear it with a plunger (pressure) or an auger.',
+  principle:['Siphon','Atmospheric pressure','Gravity'],
+  live:s=> s.siphon>.5 ? '<b>Siphon active</b> — the pipe is full and pulling' : (s.bubble>.2 ? '<b>Air getting in; the siphon is breaking</b>' : '<b>Idle</b> — water is below the weir, so nothing spills over')},
+ drain:{name:'Drain pipe', short:'Drain', zone:'Below the floor', lbl:'Drain',
+  role:'The path that carries water leaving the toilet to the sewer main.',
+  how:'It connects to a flange under the toilet, sealed with a wax (or rubber) ring. The moment this pipe fills completely, siphon force appears, which is why its diameter and length are designed so carefully.',
+  trouble:'Water seeping out around the base of the toilet is a sign that the wax ring is damaged.',
+  principle:['Full-pipe flow','Siphon'],
+  live:s=> s.siphon>.5 ? '<b>Flowing full</b>' : '<b>Empty</b>'},
+ vent:{name:'Vent pipe', short:'Vent', zone:'Inside the wall', lbl:'Vent',
+  role:'A pipe that lets air into the drain system and carries sewer gas out above the roof.',
+  how:'When water drains, pressure inside the drain pipe can drop so low that it pulls the water seals out of other traps. The vent pipe connects to the outside air above the roof and equalizes the pressure. It also vents sewer gas high above the building.',
+  trouble:'A blocked vent makes drains slow, with gurgling sounds and odors.',
+  principle:['Pressure equalization','Atmospheric pressure'],
+  live:s=> s.siphon>.5 ? '<b>Supplying air to balance pressure</b>' : '<b>Open to the atmosphere</b>'},
+};
+// 현재 언어의 데이터 (ko 는 원본 그대로)
+const shortKo = p => p.name.split(' (')[0].split(' · ')[0];
+function D(id){ const p = P[id]; return LANG==='ko' ? Object.assign({}, p, {short:shortKo(p), lbl:p.l&&p.l.t}) : Object.assign({}, p, PARTS_EN[id]); }
+function S(i){ return LANG==='ko' ? STEPS[i] : Object.assign({}, STEPS[i], STEPS_EN[i]); }
+function applyStatic(){
+  document.documentElement.lang = LANG; document.title = tr('title');
+  $$('[data-i]').forEach(e=> e.textContent = tr(e.dataset.i));
+  $$('[data-ih]').forEach(e=> e.innerHTML = tr(e.dataset.ih));
+  $$('[data-t]').forEach(e=> e.title = tr(e.dataset.t));
+  E('diagram').setAttribute('aria-label', tr('svgAria'));
+}
+
+/* ---------- [DOMAIN] 렌더: 상태 s → SVG ---------- */
+const E = id => document.getElementById(id);
+function wavePath(x0,x1,y,amp,ph,bottom){
+  let d = `M${x0} ${bottom} L${x0} ${(y+Math.sin(x0*.09+ph)*amp).toFixed(2)}`;
+  for (let x=x0+6; x<=x1; x+=6) d += ` L${x} ${(y+Math.sin(x*.09+ph)*amp).toFixed(2)}`;
+  return d + ` L${x1} ${bottom} Z`;
+}
+function surfPath(x0,x1,y,amp,ph){
+  let d = `M${x0} ${(y+Math.sin(x0*.09+ph)*amp).toFixed(2)}`;
+  for (let x=x0+6; x<=x1; x+=6) d += ` L${x} ${(y+Math.sin(x*.09+ph)*amp).toFixed(2)}`;
+  return d;
+}
+const wastePath = E('trapWaterTop'); // 길이 계산용이 아니라 별도 경로 사용
+const WASTE_D = "M250 392 C300 398 372 394 390 360 L392 336 C392 318 428 318 428 340 L428 585 L640 585";
+const wp = document.createElementNS('http://www.w3.org/2000/svg','path'); wp.setAttribute('d', WASTE_D);
+const WL = wp.getTotalLength();
+const chainEl = E('chainPath');
+function setFlow(id, op, speed, t){ const el=E(id); el.style.opacity = op; el.style.strokeDashoffset = (-t*speed).toFixed(1); }
+
+function render(s){
+  const t = s.t;
+  // 탱크 물
+  E('tankWater').setAttribute('d', wavePath(412,678,s.tank,1.4,t*3,240));
+  E('tankSurf').setAttribute('d', surfPath(412,678,s.tank,1.4,t*3));
+  E('wlMove').setAttribute('transform', `translate(0 ${(s.tank-96).toFixed(1)})`);
+  // 배수 기둥(탱크 물이 빨려 내려가는 줄)
+  const col = E('drainCol'); col.style.opacity = s.rim*.85; col.style.strokeDashoffset = (-t*70).toFixed(1);
+  $$('line', col).forEach(l => { l.setAttribute('y1', (s.tank+6).toFixed(1)); l.setAttribute('y2', 236); });
+  // 레버 · 플래퍼 · 체인
+  const lv = -25*s.lever;
+  E('leverMove').setAttribute('transform', `rotate(${lv.toFixed(2)} 406 76)`);
+  E('flapMove').setAttribute('transform', `rotate(${s.flap.toFixed(2)} 534 229)`);
+  const la = lv*Math.PI/180, ex = 406+34*Math.cos(la), ey = 76+34*Math.sin(la);
+  const fa = s.flap*Math.PI/180, fx = 534 - 44*Math.cos(fa) + 3*Math.sin(fa), fy = 229 - 44*Math.sin(fa) - 3*Math.cos(fa);
+  const dx=fx-ex, dy=fy-ey, d=Math.hypot(dx,dy), L=166;
+  const sag = Math.min(34, Math.sqrt(Math.max(0, 3*d*(L-d)/8)));
+  const cx = (ex+fx)/2 + (-dy/d)*sag*2, cy = (ey+fy)/2 + (dx/d)*sag*2;
+  chainEl.setAttribute('d', `M${ex.toFixed(1)} ${ey.toFixed(1)} Q${cx.toFixed(1)} ${cy.toFixed(1)} ${fx.toFixed(1)} ${fy.toFixed(1)}`);
+  // 플로트 · 필 밸브 물줄기
+  const fyF = Math.min(s.tank-24, 200);
+  E('floatMove').setAttribute('transform', `translate(0 ${(fyF-72).toFixed(1)})`);
+  const fs = E('fillStream'); fs.style.opacity = s.valve ? 1 : 0;
+  $$('.flow', fs).forEach(el => el.style.strokeDashoffset = (-t*55).toFixed(1));
+  E('fillDrop').setAttribute('y2', Math.max(100, s.tank).toFixed(1));
+  // 급수/리필 물길
+  setFlow('supplyFlow', s.valve ? .95 : 0, 90, t);
+  setFlow('refillFlow', s.valve ? .9 : 0, 60, t);
+  // 림 · 제트
+  const rimOp = Math.max(s.rim, (s.valve && t>5.6) ? .55 : 0);
+  setFlow('rimFlow1', rimOp, 120, t);
+  setFlow('rimFlow2', rimOp, 120, t);
+  setFlow('jetFront', rimOp, 100, t);
+  setFlow('jetBack', rimOp, 100, t);
+  // 보울 물
+  E('bowlWater').setAttribute('d', wavePath(120,440,s.bowl,1.2,t*4,425));
+  E('bowlSurf').setAttribute('d', surfPath(120,440,s.bowl,1.2,t*4));
+  // 사이펀 물(배수관)
+  E('drainWater').style.opacity = s.siphon*.95;
+  E('trapWaterTop').style.opacity = s.siphon*.95;
+  setFlow('drainFlow', s.siphon, 160, t);
+  // 오물
+  const wasteEl = E('waste');
+  if (t < 3.4){ wasteEl.setAttribute('transform', `translate(${(250+Math.sin(t*2)*3).toFixed(1)} ${(396+Math.sin(t*3)*1).toFixed(1)})`); wasteEl.style.opacity=1; }
+  else if (t > 6.8){ wasteEl.style.opacity = 0; }
+  else {
+    const u = EASE.in(clamp((t-3.4)/(6.6-3.4),0,1));
+    const pt = wp.getPointAtLength(u*WL);
+    wasteEl.setAttribute('transform', `translate(${pt.x.toFixed(1)} ${pt.y.toFixed(1)})`);
+    wasteEl.style.opacity = u>=1 ? 0 : 1;
+  }
+  // 꾸르륵
+  E('bubbles').style.opacity = s.bubble;
+  $$('#bubbles circle').forEach((c,i)=> c.setAttribute('cy', (398 - ((t*34+i*11)%34)).toFixed(1)));
+  E('gurgle').style.opacity = s.bubble;
+}
+
+/* ============================================================
+   [ENGINE] 상태 · UI
+   ============================================================ */
+let t = 0, playing = false, speed = 1, lastTs = 0, selected = null, stepIdx = -1;
+const stepOf = tt => { let k=0; STEPS.forEach((st,i)=>{ if (tt >= st.t - 1e-6) k=i; }); return k; };
+
+// 번호 원/라벨 삽입
+const NS = 'http://www.w3.org/2000/svg';
+PARTS.forEach(p=>{
+  const g = E('p-'+p.id), host = p.mkIn ? E(p.mkIn) : g;
+  if (p.lead){
+    const ln = document.createElementNS(NS,'path');
+    ln.setAttribute('d', `M${p.lead[0].join(' ')} L${p.lead[1].join(' ')}`);
+    ln.setAttribute('stroke','#4b5a68'); ln.setAttribute('stroke-width','1.2'); ln.setAttribute('fill','none');
+    ln.style.pointerEvents='none'; host.appendChild(ln);
+  }
+  const mk = document.createElementNS(NS,'g'); mk.setAttribute('class','mk');
+  mk.innerHTML = `<circle cx="${p.m[0]}" cy="${p.m[1]}" r="9.5"/><text x="${p.m[0]}" y="${p.m[1]+.5}">${p.n}</text>`;
+  host.appendChild(mk);
+  if (p.l){
+    const tx = document.createElementNS(NS,'text');
+    tx.setAttribute('class','lbl'+(p.water?' onwater':'')); tx.setAttribute('x',p.l.x); tx.setAttribute('y',p.l.y);
+    tx.setAttribute('text-anchor',p.l.a); tx.textContent = D(p.id).lbl;
+    LBL[p.id] = tx; host.appendChild(tx);
+  }
+  g.addEventListener('click', e=>{ e.stopPropagation(); select(p.id); });
+  g.addEventListener('keydown', e=>{ if (e.key==='Enter'||e.key===' '){ e.preventDefault(); select(p.id); }});
+  g.addEventListener('mouseenter', ()=> hoverChip(p.id,true));
+  g.addEventListener('mouseleave', ()=> hoverChip(p.id,false));
+});
+E('diagram').addEventListener('click', ()=> select(null));
+E('chkLabels').addEventListener('change', e=> E('diagram').classList.toggle('hide-labels', !e.target.checked));
+
+// 칩 목록
+const chipHost = E('partChips');
+function renderChips(){
+  chipHost.innerHTML = PARTS.map(p=>`<button class="chip" data-id="${p.id}"><b>${p.n}</b>${D(p.id).short}</button>`).join('');
+  $$('.chip',chipHost).forEach(c=> c.classList.toggle('sel', c.dataset.id===selected));
+}
+renderChips();
+chipHost.addEventListener('click', e=>{ const b=e.target.closest('.chip'); if(b) select(b.dataset.id); });
+chipHost.addEventListener('mouseover', e=>{ const b=e.target.closest('.chip'); if(b) E('p-'+b.dataset.id).classList.add('hover'); });
+chipHost.addEventListener('mouseout',  e=>{ const b=e.target.closest('.chip'); if(b) E('p-'+b.dataset.id).classList.remove('hover'); });
+function hoverChip(id,on){ const c=$(`.chip[data-id="${id}"]`); if(c) c.classList.toggle('hover',on); }
+
+// 단계 칩
+function renderStepbar(){
+  E('stepbar').innerHTML = STEPS.map((st,i)=>`<button data-step="${i}" title="${S(i).title}">${i+1}</button>`).join('');
+}
+renderStepbar();
+E('stepbar').addEventListener('click', e=>{ const b=e.target.closest('button'); if(b) jump(STEPS[+b.dataset.step].t); });
+
+function jump(tt){ t = clamp(tt,0,T_END); frame(); }
+function select(id){
+  selected = id;
+  $$('.part').forEach(g=> g.classList.toggle('active', g.id==='p-'+id));
+  $$('.chip').forEach(c=> c.classList.toggle('sel', c.dataset.id===id));
+  renderPartCard();
+}
+function chipHTML(id){ const p=P[id]; return `<button class="chip" data-go="${id}"><b>${p.n}</b>${D(id).short}</button>`; }
+function renderStepCard(i){
+  const st = S(i);
+  E('stepCard').innerHTML = `<h3>${tr('stepHead')(i+1,STEPS.length)}</h3>
+    <div class="progress"><i id="prog"></i></div>
+    <h2>${st.title}</h2><p>${st.text}</p>
+    <div class="chips">${st.focus.map(chipHTML).join('')}</div>`;
+}
+function renderPartCard(){
+  const el = E('partCard');
+  if (!selected){
+    el.innerHTML = `<div class="empty">${tr('empty')}</div>`;
+    return;
+  }
+  const p = D(selected);
+  el.innerHTML = `<h3>${tr('partHead')(p.n, P[selected].en)}</h3><h2>${p.name}</h2>
+    <div><span class="tag">${p.zone}</span>${p.principle.map(x=>`<span class="tag pr">${x}</span>`).join('')}</div>
+    <div class="sec"><h4>${tr('secRole')}</h4><p>${p.role}</p></div>
+    <div class="sec"><h4>${tr('secHow')}</h4><p>${p.how}</p></div>
+    <div class="live" id="live"></div>
+    <div class="sec"><h4>${tr('secTrouble')}</h4><p>${p.trouble}</p></div>
+    <div class="sec"><h4>${tr('secRelated')}</h4><div class="chips">${p.related.map(chipHTML).join('')}</div></div>`;
+  updateLive();
+}
+document.addEventListener('click', e=>{ const b=e.target.closest('[data-go]'); if(b){ e.stopPropagation(); select(b.dataset.go); }});
+function updateLive(){
+  if (!selected) return;
+  const el = E('live'); if (!el) return;
+  el.innerHTML = tr('liveNow') + ' ' + D(selected).live(sim(t));
+}
+
+function frame(){
+  const s = sim(t);
+  render(s);
+  const i = stepOf(t);
+  if (i !== stepIdx){
+    stepIdx = i; renderStepCard(i);
+    $$('.part').forEach(g=> g.classList.remove('focus'));
+    STEPS[i].focus.forEach(id=> E('p-'+id).classList.add('focus'));
+    $$('#stepbar button').forEach((b,k)=>{ b.classList.toggle('on',k===i); b.classList.toggle('done',k<i); });
+  }
+  const pr = E('prog'); if (pr) pr.style.width = (t/T_END*100).toFixed(1)+'%';
+  E('scrub').value = t; E('tlabel').textContent = t.toFixed(1)+' / '+T_END+tr('unit');
+  updateLive();
+}
+function loop(ts){
+  if (playing){
+    const dt = Math.min(.05, (ts-lastTs)/1000) * speed;
+    t += dt;
+    if (t >= T_END){ t = T_END; playing = false; setPlayLabel(); }
+    frame();
+  } else if (!reduced) { frame(); } // 잔물결 애니메이션 유지
+  lastTs = ts; requestAnimationFrame(loop);
+}
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function setPlayLabel(){ E('btnPlay').textContent = playing ? tr('pause') : (t>=T_END-.01 ? tr('replay') : (t>.01 ? tr('resume') : tr('play'))); }
+function togglePlay(){
+  if (!playing && t >= T_END-.01) t = 0;
+  playing = !playing; setPlayLabel(); frame();
+}
+E('btnPlay').addEventListener('click', togglePlay);
+E('btnReset').addEventListener('click', ()=>{ playing=false; t=0; setPlayLabel(); frame(); });
+E('btnPrev').addEventListener('click', ()=>{ const i=stepOf(t); const k = (t-STEPS[i].t>.3)? i : Math.max(0,i-1); jump(STEPS[k].t); setPlayLabel(); });
+E('btnNext').addEventListener('click', ()=>{ const i=stepOf(t); jump(STEPS[Math.min(STEPS.length-1,i+1)].t); setPlayLabel(); });
+E('scrub').addEventListener('input', e=>{ playing=false; t=+e.target.value; setPlayLabel(); frame(); });
+E('speedBox').addEventListener('click', e=>{ const b=e.target.closest('button'); if(!b) return; speed=+b.dataset.s; $$('#speedBox button').forEach(x=>x.classList.toggle('on',x===b)); });
+document.addEventListener('keydown', e=>{
+  if (e.target.matches('input,textarea')) return;
+  if (e.key===' ' && !e.target.closest('.part,button')){ e.preventDefault(); togglePlay(); }
+  else if (e.key==='ArrowRight') E('btnNext').click();
+  else if (e.key==='ArrowLeft') E('btnPrev').click();
+  else if (e.key==='Escape') select(null);
+});
+
+function setLang(l){
+  LANG = l; applyStatic(); renderChips(); renderStepbar();
+  PARTS.forEach(p=>{ if (LBL[p.id]) LBL[p.id].textContent = D(p.id).lbl; });
+  stepIdx = -1; renderPartCard(); setPlayLabel(); frame();
+}
+if (window.SK) SK.onChange(setLang);
+applyStatic(); renderPartCard(); setPlayLabel(); frame();
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+/* ============================================================
+   세상의 모든 지식 / Everything, Explained — 사이트 공통 스크립트 (정적, 빌드 불필요)
+   ▸ 모든 문구는 {ko, en} 두 언어로 작성합니다.
+   ▸ 새 주제 추가: 아래 SITE.categories 에 항목만 추가 (README.md 참고)
+   ▸ 언어: 오른쪽 위 한/EN 버튼, localStorage('sk-lang') 에 저장, ?lang=en 지원
+   ============================================================ */
+const SITE = {
+  title:   { ko: '세상의 모든 지식', en: 'Everything, Explained' },
+  tagline: { ko: '매일 쓰는 것들이 어떻게 동작하는지, 그림을 눌러 가며 알아가는 곳',
+             en: 'Click through cutaway diagrams to learn how everyday things really work' },
+  categories: [
+    {
+      id: 'house', icon: '🏠',
+      title: { ko: '집', en: 'Home' },
+      desc:  { ko: '매일 쓰지만 속을 들여다볼 일은 없는 집 안의 장치들.',
+               en: 'Everyday devices around the house that we use daily but rarely look inside.' },
+      topics: [
+        { id: 'toilet', icon: '🚽', status: 'ready',
+          title: { ko: '변기', en: 'Toilet' },
+          desc:  { ko: '물을 내리면 왜 물이 빨려 내려가고, 어떻게 다시 차오를까? 단면도로 보는 사이펀의 원리.',
+                   en: 'Why does the water get sucked down when you flush, and how does it refill? The siphon, shown in cross-section.' },
+          tags:  { ko: ['배관', '사이펀', '부력', '피드백 제어'], en: ['Plumbing', 'Siphon', 'Buoyancy', 'Feedback control'] } },
+      ],
+    },
+  ],
+};
+
+(function () {
+  const me = document.currentScript;
+  const ROOT = me.dataset.root || './';
+  const PAGE = me.dataset.page || 'home';
+  const CAT = me.dataset.category;
+  const TOPIC = me.dataset.topic;
+
+  /* ---------- 언어 상태 ---------- */
+  const q = new URLSearchParams(location.search).get('lang');
+  let stored = null; try { stored = localStorage.getItem('sk-lang'); } catch (e) {}
+  let lang = [q, stored].find(v => v === 'ko' || v === 'en')
+          || ((navigator.language || 'ko').toLowerCase().startsWith('ko') ? 'ko' : 'en');
+  const listeners = [];
+  const SK = window.SK = {
+    get lang() { return lang; },
+    onChange(fn) { listeners.push(fn); },
+    set(l) {
+      if (l === lang) return;
+      lang = l; try { localStorage.setItem('sk-lang', l); } catch (e) {}
+      document.documentElement.lang = l; paintToggle(); listeners.forEach(f => f(l));
+    },
+  };
+  document.documentElement.lang = lang;
+
+  const L = o => (o && typeof o === 'object' && !Array.isArray(o)) ? o[lang] : o;
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const cat = id => SITE.categories.find(c => c.id === id);
+  const UI = {
+    ko: { search: '주제 검색 (예: 변기, 사이펀, 부력)', none: '검색 결과가 없어요. 다른 단어로 찾아보세요.', more: '✨ 새로운 주제는 계속 추가돼요.',
+          count: (c, t) => `지금까지 ${c}개 분야, ${t}개 주제`, soon: '준비 중', foot: '세상의 모든 지식 · 그림은 이해를 돕기 위한 모식도예요.', nav: '현재 위치', toggle: '언어 선택' },
+    en: { search: 'Search topics (e.g. toilet, siphon, buoyancy)', none: 'No results. Try another word.', more: '✨ New topics are added regularly.',
+          count: (c, t) => `${c} categor${c === 1 ? 'y' : 'ies'}, ${t} topic${t === 1 ? '' : 's'} so far`, soon: 'Coming soon', foot: 'Everything, Explained · Diagrams are simplified to aid understanding.', nav: 'Breadcrumb', toggle: 'Language' },
+  };
+  const U = () => UI[lang];
+
+  /* ---------- 한/EN 버튼 (오른쪽 위 고정) ---------- */
+  const st = document.createElement('style');
+  st.textContent = `
+    .sk-lang{position:fixed;top:6px;right:14px;z-index:100;display:flex;padding:3px;border-radius:999px;background:#fff;border:1px solid #e3e0d6;box-shadow:0 2px 8px rgba(31,42,55,.1);font:600 13px/1 "Pretendard","Noto Sans KR","Malgun Gothic",system-ui,sans-serif}
+    .sk-lang button{border:0;background:transparent;color:#667385;padding:7px 12px;border-radius:999px;cursor:pointer;font:inherit}
+    .sk-lang button[aria-pressed="true"]{background:#1d6fd6;color:#fff}
+    .sk-lang button:not([aria-pressed="true"]):hover{background:#f1f4f8}
+    .sk-bar{position:sticky;top:0;z-index:50;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 150px 8px 20px;min-height:42px;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid #e3e0d6;font:14px/1.4 "Pretendard","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;color:#667385}
+    .sk-bar a{color:#1d6fd6;text-decoration:none;font-weight:600}.sk-bar a:hover{text-decoration:underline}.sk-bar b{color:#1f2a37}`;
+  document.head.appendChild(st);
+  const tg = document.createElement('div');
+  tg.className = 'sk-lang'; tg.setAttribute('role', 'group');
+  tg.innerHTML = '<button type="button" data-l="ko" lang="ko">한국어</button><button type="button" data-l="en" lang="en">English</button>';
+  tg.addEventListener('click', e => { const b = e.target.closest('button'); if (b) SK.set(b.dataset.l); });
+  document.body.appendChild(tg);
+  function paintToggle() {
+    tg.setAttribute('aria-label', U().toggle);
+    tg.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === lang)));
+  }
+  paintToggle();
+
+  /* ---------- 주제 페이지: 경로 바만 주입 (본문은 주제 페이지가 직접 번역) ---------- */
+  if (PAGE === 'topic') {
+    const bar = document.createElement('nav'); bar.className = 'sk-bar';
+    const paint = () => {
+      const c = cat(CAT), t = c && c.topics.find(x => x.id === TOPIC);
+      bar.setAttribute('aria-label', U().nav);
+      bar.innerHTML = `<a href="${ROOT}index.html">🌍 ${esc(L(SITE.title))}</a><span>›</span><a href="${ROOT}${CAT}/index.html">${c ? c.icon + ' ' + esc(L(c.title)) : esc(CAT)}</a><span>›</span><b>${t ? esc(L(t.title)) : esc(TOPIC)}</b>`;
+    };
+    paint(); SK.onChange(paint);
+    document.body.prepend(bar);
+    return;
+  }
+
+  /* ---------- 홈 / 분야 ---------- */
+  const app = document.getElementById('app');
+  const foot = document.querySelector('footer');
+  const total = () => SITE.categories.reduce((n, c) => n + c.topics.filter(t => t.status !== 'soon').length, 0);
+  const topicCard = (c, t) => t.status === 'soon'
+    ? `<div class="card soon"><div class="ic">${t.icon}</div><h3>${esc(L(t.title))}</h3><p>${esc(L(t.desc))}</p><span class="badge">${U().soon}</span></div>`
+    : `<a class="card" href="${ROOT}${c.id}/${t.id}/index.html" data-q="${esc([L(t.title), L(t.desc), L(t.tags).join(' '), L(c.title), t.title.ko, t.title.en, t.tags.ko.join(' '), t.tags.en.join(' ')].join(' ').toLowerCase())}">
+         <div class="ic">${t.icon}</div><h3>${esc(L(t.title))}</h3><p>${esc(L(t.desc))}</p>
+         <div class="tags">${L(t.tags).map(x => `<span>${esc(x)}</span>`).join('')}</div></a>`;
+
+  function filter(v) {
+    let shown = 0;
+    document.querySelectorAll('.cat').forEach(sec => {
+      let n = 0;
+      sec.querySelectorAll('a.card').forEach(a => { const ok = !v || a.dataset.q.includes(v); a.hidden = !ok; if (ok) n++; });
+      sec.hidden = n === 0; shown += n;
+    });
+    const none = document.getElementById('none'); if (none) none.hidden = shown !== 0;
+  }
+
+  function render() {
+    document.title = PAGE === 'home'
+      ? `${L(SITE.title)} — ${L({ ko: '어떻게 동작하는지 그림으로 배우기', en: 'Learn how things work, visually' })}`
+      : `${L(cat(CAT).title)} — ${L(SITE.title)}`;
+    if (foot) foot.textContent = U().foot;
+    if (PAGE === 'home') {
+      const prev = document.getElementById('q') ? document.getElementById('q').value : '';
+      app.innerHTML = `
+        <section class="hero">
+          <h1>🌍 ${esc(L(SITE.title))}</h1>
+          <p>${esc(L(SITE.tagline))}</p>
+          <input id="q" type="search" placeholder="${esc(U().search)}" aria-label="${esc(U().search)}" autocomplete="off" value="${esc(prev)}">
+          <div class="count">${U().count(SITE.categories.length, total())}</div>
+        </section>
+        <div id="cats">${SITE.categories.map(c => `
+          <section class="cat" data-cat="${c.id}">
+            <div class="cat-head"><h2><a href="${ROOT}${c.id}/index.html">${c.icon} ${esc(L(c.title))}</a></h2><p>${esc(L(c.desc))}</p></div>
+            <div class="grid">${c.topics.map(t => topicCard(c, t)).join('')}</div>
+          </section>`).join('')}
+        </div>
+        <p class="empty" id="none" hidden>${U().none}</p>
+        <p class="more">${U().more}</p>`;
+      const qi = document.getElementById('q');
+      qi.addEventListener('input', () => filter(qi.value.trim().toLowerCase()));
+      filter(prev.trim().toLowerCase());
+    } else {
+      const c = cat(CAT);
+      app.innerHTML = `
+        <nav class="crumb" aria-label="${esc(U().nav)}"><a href="${ROOT}index.html">🌍 ${esc(L(SITE.title))}</a><span>›</span><b>${c.icon} ${esc(L(c.title))}</b></nav>
+        <section class="hero small"><h1>${c.icon} ${esc(L(c.title))}</h1><p>${esc(L(c.desc))}</p></section>
+        <div class="grid">${c.topics.map(t => topicCard(c, t)).join('')}</div>`;
+    }
+  }
+  render(); SK.onChange(render);
+})();
