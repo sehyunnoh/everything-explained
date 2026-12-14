@@ -30,6 +30,11 @@ const SITE = {
           desc:  { ko: '차가움을 만드는 게 아니라 열을 퍼내는 기계. 압축기·응축기·증발기가 만드는 냉동 사이클과 성에를 녹이는 제상까지 단면도로 봐요.',
                    en: 'A machine that pumps heat out rather than making cold. See the compressor-condenser-evaporator cycle and the defrost that melts frost, in cutaway.' },
           tags:  { ko: ['냉동 사이클', '압축기', '증발기', '냉매', '제상', '열펌프'], en: ['Refrigeration cycle', 'Compressor', 'Evaporator', 'Refrigerant', 'Defrost', 'Heat pump'] } },
+        { id: 'microwave', icon: '📡', status: 'ready',
+          title: { ko: '전자레인지', en: 'Microwave oven' },
+          desc:  { ko: '불도 뜨거운 판도 없이 음식이 데워지는 이유. 마그네트론이 만든 마이크로파가 물 분자를 흔들어 열을 내요. 턴테이블과 해동 모드까지 봐요.',
+                   en: 'How food heats without flame or hot plate. Microwaves from the magnetron shake water molecules to make heat. Includes the turntable and defrost mode.' },
+          tags:  { ko: ['전자레인지', '마이크로파', '마그네트론', '물 분자', '턴테이블', '해동', '고전압'], en: ['Microwave', 'Magnetron', 'Water molecules', 'Turntable', 'Defrost', 'High voltage'] } },
       ],
     },
     {
