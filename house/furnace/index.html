@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Furnace는 어떻게 동작할까? — 인터랙티브 단면도</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#1d6fd6">
+<link rel="stylesheet" href="../../assets/explainer.css">
+</head>
+<body>
+<header>
+  <h1 data-i="h1">🔥 Furnace는 어떻게 동작할까?</h1>
+  <p data-ih="sub">겨울엔 따뜻한 바람, 여름엔 시원한 바람 — 지하의 기계가 집 전체에 어떻게 바람을 보내는지, 부품을 눌러 가며 알아보세요.</p>
+</header>
+<div class="lead"><div class="card" data-ih="lead"></div></div>
+
+<main class="layout">
+  <section class="card stage">
+    <div class="stage-head">
+      <div class="tabs" id="sceneTabs" role="tablist"></div>
+      <label><input type="checkbox" id="chkLabels" checked> <span data-i="showNames">이름 표시</span></label>
+    </div>
+    <div class="toolbar"><div class="seg" id="modeSeg"></div></div>
+
+    <!-- ===================== 장면 1: furnace 단면도 ===================== -->
+    <div class="scene" data-scene="furnace">
+    <svg viewBox="0 0 900 640" role="img" aria-label="Gas furnace cutaway">
+      <defs>
+        <linearGradient id="gFlame" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb347"/><stop offset=".45" stop-color="#6ab0ff"/><stop offset="1" stop-color="#2f6fe0"/></linearGradient>
+        <linearGradient id="gSteel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e6ecf1"/><stop offset="1" stop-color="#cfd8e0"/></linearGradient>
+      </defs>
+      <!-- 환경 -->
+      <rect width="900" height="640" fill="#f4f2ec"/>
+      <rect x="582" y="0" width="318" height="560" fill="#e9f0e4"/>
+      <rect x="582" y="560" width="318" height="80" fill="#d9ceb9"/>
+      <rect x="0" y="560" width="560" height="20" fill="#cdc6b6"/>
+      <rect x="0" y="580" width="560" height="60" fill="#e4dfd2"/>
+      <rect x="560" y="0" width="22" height="640" fill="#d3cdbd" stroke="#a89f8c" stroke-width="1.5"/>
+      <text class="cap" x="14" y="24" data-i="capInside" font-weight="700">실내 (지하)</text>
+      <text class="cap" x="598" y="24" data-i="capOutside" font-weight="700">실외</text>
+
+      <!-- 급기 덕트 / 플레넘 / 캐비닛 -->
+      <rect x="328" y="20" width="64" height="114" fill="#dde4ea" stroke="#5f6b78" stroke-width="2"/>
+      <rect x="335" y="20" width="50" height="114" fill="#eef3f7"/>
+      <polygon points="262,252 458,252 392,130 328,130" fill="#dde4ea" stroke="#5f6b78" stroke-width="2" stroke-linejoin="round"/>
+      <polygon points="272,248 448,248 386,136 334,136" fill="#eef3f7"/>
+      <rect x="250" y="250" width="220" height="310" rx="6" fill="url(#gSteel)" stroke="#5f6b78" stroke-width="2"/>
+      <rect x="258" y="258" width="204" height="294" rx="3" fill="#f3f6f9"/>
+      <path d="M258 455 H322 M368 455 H462" stroke="#aab4bf" stroke-width="4"/>
+      <text class="cap" x="360" y="14" text-anchor="middle" data-i="capToHouse" font-weight="700">↑ 집 전체로</text>
+
+      <!-- 환기 덕트(리턴) -->
+      <rect x="36" y="462" width="216" height="90" fill="#dde4ea" stroke="#5f6b78" stroke-width="2"/>
+      <rect x="44" y="468" width="208" height="78" fill="#eef3f7"/>
+      <g stroke="#5f6b78" stroke-width="2.2"><line x1="24" y1="470" x2="38" y2="470"/><line x1="24" y1="482" x2="38" y2="482"/><line x1="24" y1="494" x2="38" y2="494"/><line x1="24" y1="506" x2="38" y2="506"/><line x1="24" y1="518" x2="38" y2="518"/><line x1="24" y1="530" x2="38" y2="530"/><line x1="24" y1="542" x2="38" y2="542"/></g>
+      <text class="cap" x="14" y="452" data-i="capFromHouse" font-weight="700">집 안 공기 →</text>
+
+      <!-- 필터 (주름) -->
+      <g id="filterVis"><rect x="198" y="470" width="14" height="74" fill="#f4efe2" stroke="#8a7f66" stroke-width="1.6"/>
+        <polyline points="198,474 212,480 198,486 212,492 198,498 212,504 198,510 212,516 198,522 212,528 198,534 212,540" fill="none" stroke="#b6aa8a" stroke-width="1.2"/></g>
+
+      <!-- 송풍기 -->
+      <circle cx="345" cy="508" r="45" fill="#e9eef2" stroke="#6b7785" stroke-width="2"/>
+      <g id="blowerWheel" transform="translate(345 508)">
+        <g stroke="#5f6b78" stroke-width="3" stroke-linecap="round"><line x1="0" y1="-8" x2="0" y2="-34"/><line x1="0" y1="8" x2="0" y2="34"/><line x1="-8" y1="0" x2="-34" y2="0"/><line x1="8" y1="0" x2="34" y2="0"/>
+          <line x1="5.6" y1="-5.6" x2="24" y2="-24"/><line x1="-5.6" y1="5.6" x2="-24" y2="24"/><line x1="5.6" y1="5.6" x2="24" y2="24"/><line x1="-5.6" y1="-5.6" x2="-24" y2="-24"/></g>
+        <circle r="36" fill="none" stroke="#8c97a3" stroke-width="2" stroke-dasharray="4 4"/><circle r="7" fill="#4b5a68"/></g>
+      <rect x="392" y="496" width="40" height="24" rx="6" fill="#4b5a68"/><rect x="388" y="505" width="6" height="6" fill="#8c97a3"/>
+
+      <!-- 제어 보드 -->
+      <rect x="434" y="462" width="28" height="30" rx="3" fill="#2f8f5b" stroke="#1d5c3a" stroke-width="1.4"/>
+      <rect x="439" y="468" width="10" height="8" fill="#16352a"/><rect x="451" y="468" width="7" height="5" fill="#16352a"/><rect x="451" y="476" width="7" height="5" fill="#16352a"/>
+      <circle id="boardLed" cx="440" cy="486" r="2.6" fill="#555"/>
+
+      <!-- 버너 / 매니폴드 / 가스 밸브 -->
+      <rect x="288" y="424" width="146" height="30" rx="4" fill="#e3e8ed" stroke="#9aa5b1" stroke-width="1.4"/>
+      <rect x="290" y="446" width="140" height="5" fill="#d5b24a"/>
+      <g fill="#59636e"><rect x="307" y="428" width="16" height="18" rx="3"/><rect x="352" y="428" width="16" height="18" rx="3"/><rect x="397" y="428" width="16" height="18" rx="3"/></g>
+      <rect x="262" y="426" width="28" height="28" rx="4" fill="#2f5f9e" stroke="#1d3f6e" stroke-width="1.4"/>
+      <rect x="268" y="417" width="16" height="10" rx="2" fill="#4b5a68"/><circle id="gvLamp" cx="276" cy="440" r="3.4" fill="#556"/>
+      <path d="M100 440 H262" stroke="#d5b24a" stroke-width="7"/>
+      <path id="gasFlow" class="flow" d="M100 440 H262 H290 H430" stroke="#fff3b0" stroke-width="2.6" stroke-dasharray="4 7" opacity="0"/>
+      <g><polygon points="196,430 208,440 196,450" fill="#b8860b"/><polygon points="220,430 208,440 220,450" fill="#b8860b"/><line x1="208" y1="428" x2="208" y2="420" stroke="#b8860b" stroke-width="3"/></g>
+      <text class="cap" x="14" y="428" data-i="capGas" font-weight="700">가스 (계량기에서)</text>
+
+      <!-- 1차 열교환기 셀 -->
+      <g id="cells">
+        <rect id="cell0" x="303" y="318" width="24" height="102" rx="10" fill="#59636e" stroke="#3a424b" stroke-width="2"/>
+        <rect id="cell1" x="348" y="318" width="24" height="102" rx="10" fill="#59636e" stroke="#3a424b" stroke-width="2"/>
+        <rect id="cell2" x="393" y="318" width="24" height="102" rx="10" fill="#59636e" stroke="#3a424b" stroke-width="2"/>
+      </g>
+      <rect x="296" y="306" width="126" height="16" rx="4" fill="#59636e" stroke="#3a424b" stroke-width="1.6"/>
+      <!-- 불꽃 -->
+      <g id="flames">
+        <g id="flame0" transform="translate(315 426)"><path d="M0 0 C-8 -8 -7 -22 0 -34 C7 -22 8 -8 0 0Z" fill="url(#gFlame)"/><path d="M0 -2 C-3 -7 -3 -13 0 -19 C3 -13 3 -7 0 -2Z" fill="#cfe4ff" opacity=".8"/></g>
+        <g id="flame1" transform="translate(360 426)"><path d="M0 0 C-8 -8 -7 -22 0 -34 C7 -22 8 -8 0 0Z" fill="url(#gFlame)"/><path d="M0 -2 C-3 -7 -3 -13 0 -19 C3 -13 3 -7 0 -2Z" fill="#cfe4ff" opacity=".8"/></g>
+        <g id="flame2" transform="translate(405 426)"><path d="M0 0 C-8 -8 -7 -22 0 -34 C7 -22 8 -8 0 0Z" fill="url(#gFlame)"/><path d="M0 -2 C-3 -7 -3 -13 0 -19 C3 -13 3 -7 0 -2Z" fill="#cfe4ff" opacity=".8"/></g>
+      </g>
+      <!-- 점화기, 불꽃 감지봉 -->
+      <circle id="igGlow" cx="336" cy="408" r="12" fill="#ff9a3a" opacity="0"/>
+      <rect id="igRod" x="333.5" y="396" width="5" height="28" rx="2" fill="#6a6a6a" stroke="#3a3a3a" stroke-width="1"/>
+      <rect x="420" y="397" width="3.4" height="27" rx="1.7" fill="#8c97a3" stroke="#5f6b78" stroke-width=".8"/>
+      <circle id="sensOk" cx="432" cy="410" r="3.4" fill="#c9ced3"/>
+
+      <!-- 2차 열교환기 + 유도팬 + 압력 스위치 + 리밋 -->
+      <rect id="hx2" x="300" y="262" width="102" height="34" rx="5" fill="#aeb9c4" stroke="#6b7785" stroke-width="1.6"/>
+      <g stroke="#6b7785" stroke-width="2.2" fill="none"><path d="M306 272 H396"/><path d="M306 279 H396"/><path d="M306 286 H396"/></g>
+      <circle cx="425" cy="290" r="20" fill="#c8d0d8" stroke="#5f6b78" stroke-width="2"/>
+      <g id="inducerWheel" transform="translate(425 290)"><g stroke="#5f6b78" stroke-width="3" stroke-linecap="round"><line x1="0" y1="-14" x2="0" y2="14"/><line x1="-12" y1="-7" x2="12" y2="7"/><line x1="-12" y1="7" x2="12" y2="-7"/></g><circle r="3.6" fill="#4b5a68"/></g>
+      <rect x="447" y="262" width="16" height="13" rx="3" fill="#8c6bb1" stroke="#5a3f7a" stroke-width="1.2"/><circle id="psDot" cx="455" cy="268.5" r="2.6" fill="#c9ced3"/>
+      <path d="M441 272 L450 268" stroke="#5f6b78" stroke-width="1.6" fill="none"/>
+      <rect x="434" y="239" width="14" height="9" rx="2" fill="#e0a84a" stroke="#9a6d1c" stroke-width="1.2"/>
+      <rect x="291" y="418" width="9" height="6" rx="1.5" fill="#e0a84a" stroke="#9a6d1c" stroke-width="1"/>
+      <path id="gasHot" class="flow" d="M315 412 V324 H405 V318" stroke="#ffb347" stroke-width="3" opacity="0"/>
+      <path id="gasCool" class="flow" d="M405 312 V300 H410 L418 292 H470 H620" stroke="#cfd6dd" stroke-width="3" opacity="0"/>
+
+      <!-- 배기관(PVC) / 흡기관 / 응축수 -->
+      <path d="M445 290 H620" stroke="#9aa5b1" stroke-width="12"/><path d="M445 290 H620" stroke="#f8f8f4" stroke-width="9"/>
+      <path d="M432 437 H612 V458" stroke="#9aa5b1" stroke-width="12" fill="none"/><path d="M432 437 H612 V458" stroke="#f8f8f4" stroke-width="9" fill="none"/>
+      <path id="intakeFlow" class="flow" d="M612 456 V437 H436" stroke="#7fb8e8" stroke-width="2.6" stroke-dasharray="4 7" opacity="0"/>
+      <path d="M418 318 H452 V400 H525" stroke="#9aa5b1" stroke-width="7" fill="none"/><path d="M418 318 H452 V400 H525" stroke="#f8f8f4" stroke-width="4.5" fill="none"/>
+      <rect x="444" y="352" width="16" height="22" rx="4" fill="#e9f2f8" stroke="#6b7785" stroke-width="1.4"/><rect id="trapWater" x="446" y="366" width="12" height="6" fill="#5cb0f0" opacity="0"/>
+      <path id="condFlow" class="flow" d="M418 318 H452 V400 H525 V572" stroke="#5cb0f0" stroke-width="3" stroke-dasharray="3 6" opacity="0"/>
+      <g id="plume" fill="#fff" stroke="#c9d1d9" stroke-width="1">
+        <circle cx="630" cy="288" r="6" opacity="0"/><circle cx="630" cy="288" r="6" opacity="0"/><circle cx="630" cy="288" r="6" opacity="0"/><circle cx="630" cy="288" r="6" opacity="0"/>
+      </g>
+
+      <!-- 에어컨 코일(A-coil) + 받침 팬 + 배수 -->
+      <polygon id="coilL" points="298,240 350,158 357,162 316,240" fill="#b8c4cf" stroke="#6b7785" stroke-width="1.6"/>
+      <polygon id="coilR" points="416,240 364,158 357,162 398,240" fill="#b8c4cf" stroke="#6b7785" stroke-width="1.6"/>
+      <path d="M307 240 L353 161 M407 240 L361 161" stroke="#6b7785" stroke-width="9" stroke-dasharray="1.6 2.4" fill="none" opacity=".55"/>
+      <rect x="288" y="241" width="140" height="9" rx="2" fill="#8c97a3"/>
+      <rect id="panWater" x="292" y="246" width="132" height="0" fill="#5cb0f0"/>
+      <g id="drips" fill="#7cc4f5"><circle cx="318" cy="236" r="2.2" opacity="0"/><circle cx="332" cy="214" r="2.2" opacity="0"/><circle cx="396" cy="236" r="2.2" opacity="0"/><circle cx="382" cy="214" r="2.2" opacity="0"/></g>
+      <path d="M428 245 H470 H525 V572" stroke="#9aa5b1" stroke-width="7" fill="none"/><path d="M428 245 H470 H525 V572" stroke="#f8f8f4" stroke-width="4.5" fill="none"/>
+      <path id="acDrainFlow" class="flow" d="M428 245 H525 V572" stroke="#5cb0f0" stroke-width="3" stroke-dasharray="3 6" opacity="0"/>
+      <rect x="506" y="566" width="38" height="8" rx="2" fill="#7e8995"/><text class="cap" x="525" y="594" text-anchor="middle" data-i="capFloorDrain">바닥 배수구</text>
+      <circle id="floorDrip" cx="525" cy="574" r="2.4" fill="#5cb0f0" opacity="0"/>
+
+      <!-- 냉매 배관 (실외기 ↔ 코일) -->
+      <path d="M674 402 V170 H414 L362 170" stroke="#c9803f" stroke-width="3.6" fill="none"/>
+      <path d="M690 402 V190 H414 L336 190" stroke="#3d444c" stroke-width="8" fill="none"/>
+      <path d="M690 402 V190 H414 L336 190" stroke="#c9803f" stroke-width="2.4" fill="none" opacity=".0"/>
+      <path id="refLiq" class="flow" d="M674 402 V170 H414 L362 170" stroke="#ffb36b" stroke-width="2.4" stroke-dasharray="4 6" opacity="0"/>
+      <path id="refSuc" class="flow" d="M336 190 H414 H690 V402" stroke="#9fd8ff" stroke-width="2.4" stroke-dasharray="4 6" opacity="0"/>
+
+      <!-- 실외기 -->
+      <g id="outdoor">
+        <rect x="640" y="400" width="160" height="160" rx="8" fill="#e6e9ec" stroke="#5f6b78" stroke-width="2"/>
+        <rect id="condL" x="648" y="440" width="18" height="112" rx="2" fill="#b8c4cf" stroke="#6b7785" stroke-width="1.2"/>
+        <rect id="condR" x="774" y="440" width="18" height="112" rx="2" fill="#b8c4cf" stroke="#6b7785" stroke-width="1.2"/>
+        <g stroke="#6b7785" stroke-width="1"><path d="M652 442V550M657 442V550M662 442V550M778 442V550M783 442V550M788 442V550"/></g>
+        <circle cx="730" cy="428" r="28" fill="#f3f6f9" stroke="#5f6b78" stroke-width="2"/>
+        <g id="fanBlades" transform="translate(730 428)"><g fill="#8c97a3" stroke="#5f6b78" stroke-width="1"><path d="M0 0 C-6 -10 -2 -22 4 -24 C6 -14 4 -6 0 0Z"/><path d="M0 0 C6 10 2 22 -4 24 C-6 14 -4 6 0 0Z"/><path d="M0 0 C-10 6 -22 2 -24 -4 C-14 -6 -6 -4 0 0Z"/><path d="M0 0 C10 -6 22 -2 24 4 C14 6 6 4 0 0Z"/></g><circle r="4" fill="#4b5a68"/></g>
+        <g id="compressor"><rect x="700" y="474" width="42" height="70" rx="18" fill="#3b4a58" stroke="#22303c" stroke-width="2"/><rect x="708" y="482" width="8" height="46" rx="4" fill="#5d7084" opacity=".7"/></g>
+        <path d="M674 402 V470 H700 M690 402 V490 H702" stroke="#c9803f" stroke-width="2.4" fill="none"/>
+      </g>
+      <g id="oPlume" fill="none" stroke="#ff8a5a" stroke-width="2.4" stroke-linecap="round" opacity="0">
+        <path d="M712 392 q-6 -10 0 -20 q6 -10 0 -20"/><path d="M730 392 q-6 -10 0 -20 q6 -10 0 -20"/><path d="M748 392 q-6 -10 0 -20 q6 -10 0 -20"/>
+      </g>
+      <text class="cap" x="720" y="582" text-anchor="middle" data-i="capOutdoorUnit" font-weight="700">실외기</text>
+
+      <!-- 온도조절기 -->
+      <rect x="40" y="56" width="58" height="72" rx="9" fill="#f6f6f2" stroke="#6b7785" stroke-width="2"/>
+      <rect x="47" y="64" width="44" height="30" rx="4" fill="#1f2a37"/>
+      <text id="thMode" x="69" y="75" text-anchor="middle" font-size="9" font-weight="800" fill="#7a8794" font-family="monospace">IDLE</text>
+      <text id="thTemp" x="69" y="89" text-anchor="middle" font-size="12" font-weight="800" fill="#fff" font-family="monospace">19°</text>
+      <circle cx="69" cy="109" r="9" fill="#e4e8ec" stroke="#9aa5b1" stroke-width="1.4"/><circle id="thLed" cx="69" cy="109" r="3" fill="#c9ced3"/>
+      <!-- 저전압 배선 (24V) -->
+      <path d="M98 95 H478 V476 H460" stroke="#a6b0ba" stroke-width="1.6" fill="none" stroke-dasharray="1 0"/>
+      <path id="wireT" class="flow" d="M98 95 H478 V476 H460" stroke="#ffc400" stroke-width="3" stroke-dasharray="2 12" opacity="0"/>
+      <path d="M440 462 V458 H276 V454 M336 458 V424 M440 458 V440 L424 428" stroke="#a6b0ba" stroke-width="1.3" fill="none"/>
+      <path d="M466 470 H468 V292 H444" stroke="#a6b0ba" stroke-width="1.3" fill="none"/>
+      <path d="M446 492 V508 H430" stroke="#a6b0ba" stroke-width="1.3" fill="none"/>
+      <path d="M462 482 H640" stroke="#a6b0ba" stroke-width="1.3" fill="none"/>
+      <path id="wGas" class="flow" d="M440 462 V458 H276 V454" stroke="#ffc400" stroke-width="2.6" stroke-dasharray="2 9" opacity="0"/>
+      <path id="wIgn" class="flow" d="M336 458 V424" stroke="#ffc400" stroke-width="2.6" stroke-dasharray="2 9" opacity="0"/>
+      <path id="wSens" class="flow" d="M424 428 L440 440 V458" stroke="#7be3a0" stroke-width="2.6" stroke-dasharray="2 9" opacity="0"/>
+      <path id="wInd" class="flow" d="M468 470 V292 H444" stroke="#ffc400" stroke-width="2.6" stroke-dasharray="2 9" opacity="0"/>
+      <path id="wBlow" class="flow" d="M446 492 V508 H430" stroke="#ffc400" stroke-width="2.6" stroke-dasharray="2 9" opacity="0"/>
+      <path id="wOut" class="flow" d="M462 482 H640" stroke="#ffc400" stroke-width="2.6" stroke-dasharray="2 9" opacity="0"/>
+
+      <!-- 공기 입자 -->
+      <path id="airPath" d="M46 506 H250 H337 V150 L357 140 V22" fill="none" stroke="none"/>
+      <g id="airDots"></g>
+
+      <!-- 클릭 영역 -->
+      <g class="part" id="p-thermostat" tabindex="0" role="button"><rect class="hit" x="36" y="52" width="66" height="80"/><rect class="hl" x="36" y="52" width="66" height="80" rx="9"/></g>
+      <g class="part" id="p-board" tabindex="0" role="button"><rect class="hit" x="430" y="458" width="36" height="38"/><rect class="hl" x="430" y="458" width="36" height="38" rx="4"/></g>
+      <g class="part" id="p-inducer" tabindex="0" role="button"><rect class="hit" x="402" y="266" width="46" height="48"/><rect class="hl" x="402" y="266" width="46" height="48" rx="8"/></g>
+      <g class="part" id="p-pswitch" tabindex="0" role="button"><rect class="hit" x="443" y="258" width="24" height="20"/><rect class="hl" x="443" y="258" width="24" height="20" rx="4"/></g>
+      <g class="part" id="p-igniter" tabindex="0" role="button"><rect class="hit" x="326" y="392" width="20" height="34"/><rect class="hl" x="326" y="392" width="20" height="34" rx="4"/></g>
+      <g class="part" id="p-gasvalve" tabindex="0" role="button"><rect class="hit" x="258" y="412" width="36" height="44"/><rect class="hl" x="258" y="412" width="36" height="44" rx="4"/></g>
+      <g class="part" id="p-burners" tabindex="0" role="button"><rect class="hit" x="300" y="424" width="120" height="32"/><rect class="hl" x="300" y="424" width="120" height="32" rx="4"/></g>
+      <g class="part" id="p-flamesensor" tabindex="0" role="button"><rect class="hit" x="416" y="392" width="22" height="34"/><rect class="hl" x="416" y="392" width="22" height="34" rx="4"/></g>
+      <g class="part" id="p-hx" tabindex="0" role="button"><rect class="hit" x="296" y="304" width="126" height="118"/><rect class="hl" x="296" y="304" width="126" height="118" rx="8"/></g>
+      <g class="part" id="p-hx2" tabindex="0" role="button"><rect class="hit" x="296" y="258" width="110" height="42"/><rect class="hl" x="296" y="258" width="110" height="42" rx="6"/></g>
+      <g class="part" id="p-limit" tabindex="0" role="button"><rect class="hit" x="428" y="233" width="26" height="20"/><rect class="hl" x="428" y="233" width="26" height="20" rx="4"/><rect class="hit" x="286" y="412" width="20" height="16"/><rect class="hl" x="286" y="414" width="18" height="14" rx="3"/></g>
+      <g class="part" id="p-flue" tabindex="0" role="button"><rect class="hit" x="470" y="276" width="160" height="28"/><rect class="hl" x="470" y="278" width="156" height="24" rx="5"/></g>
+      <g class="part" id="p-intake" tabindex="0" role="button"><rect class="hit" x="436" y="424" width="188" height="42"/><rect class="hl" x="470" y="426" width="150" height="38" rx="5"/></g>
+      <g class="part" id="p-condrain" tabindex="0" role="button"><path class="hit" d="M418 318 H452 V400 H528" fill="none" stroke-width="22"/><path class="hl" d="M418 318 H452 V400 H528" fill="none" stroke-width="18" style="stroke:rgba(255,138,0,.45);stroke-dasharray:none"/></g>
+      <g class="part" id="p-returnduct" tabindex="0" role="button"><rect class="hit" x="20" y="462" width="174" height="90"/><rect class="hl" x="20" y="462" width="174" height="90" rx="4"/></g>
+      <g class="part" id="p-filter" tabindex="0" role="button"><rect class="hit" x="190" y="464" width="30" height="86"/><rect class="hl" x="190" y="464" width="30" height="86" rx="4"/></g>
+      <g class="part" id="p-blower" tabindex="0" role="button"><rect class="hit" x="294" y="458" width="142" height="94"/><rect class="hl" x="294" y="460" width="142" height="92" rx="10"/></g>
+      <g class="part" id="p-plenum" tabindex="0" role="button"><polygon class="hit" points="262,252 458,252 392,130 328,130 328,20 392,20 392,130"/><polygon class="hl" points="262,250 458,250 392,130 392,20 328,20 328,130" style="stroke-linejoin:round"/></g>
+      <g class="part" id="p-coil" tabindex="0" role="button"><polygon class="hit" points="288,252 428,252 366,152 348,152"/><polygon class="hl" points="288,252 428,252 366,152 348,152" style="stroke-linejoin:round"/></g>
+      <g class="part" id="p-reflines" tabindex="0" role="button"><path class="hit" d="M690 402 V190 H336 M674 402 V170 H362" fill="none" stroke-width="22"/><path class="hl" d="M690 402 V190 H336 M674 402 V170 H362" fill="none" stroke-width="20" style="stroke:rgba(255,138,0,.4);stroke-dasharray:none"/></g>
+      <g class="part" id="p-compressor" tabindex="0" role="button"><rect class="hit" x="696" y="470" width="50" height="78"/><rect class="hl" x="696" y="470" width="50" height="78" rx="16"/></g>
+      <g class="part" id="p-condcoil" tabindex="0" role="button"><rect class="hit" x="644" y="400" width="26" height="152"/><rect class="hl" x="644" y="436" width="26" height="120" rx="4"/><rect class="hit" x="770" y="436" width="26" height="120"/><rect class="hl" x="770" y="436" width="26" height="120" rx="4"/><circle class="hit" cx="730" cy="428" r="30"/><circle class="hl" cx="730" cy="428" r="30"/></g>
+    </svg>
+    </div>
+
+    <!-- ===================== 장면 2: 집 전체 공기 흐름 ===================== -->
+    <div class="scene" data-scene="house" hidden>
+    <svg viewBox="0 56 900 568" role="img" aria-label="Whole-house air flow">
+      <defs>
+        <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#d8d2c4"/><line x1="0" y1="0" x2="0" y2="8" stroke="#b9b2a1" stroke-width="3"/></pattern>
+      </defs>
+      <!-- 배경 -->
+      <rect width="900" height="700" fill="#f4f2ec"/>
+      <rect x="0" y="458" width="92" height="242" fill="#d9ceb9"/>
+      <rect x="0" y="446" width="92" height="12" fill="#c9d9b9"/>
+      <!-- 옆집 -->
+      <polygon points="656,130 768,88 884,130" fill="#cfc9bd" stroke="#a89f8c" stroke-width="2"/>
+      <rect x="656" y="130" width="228" height="450" fill="#e6e2d8" stroke="#a89f8c" stroke-width="2"/>
+      <g stroke="#b9b2a1" stroke-width="2"><line x1="656" y1="240" x2="884" y2="240"/><line x1="656" y1="350" x2="884" y2="350"/><line x1="656" y1="460" x2="884" y2="460"/></g>
+      <text class="cap" x="770" y="300" text-anchor="middle" data-i="capNeighbor" font-weight="700">옆집</text>
+      <!-- 우리 집: 방 색(온도 틴트) -->
+      <rect x="100" y="138" width="540" height="102" fill="#fffdf8"/>
+      <rect x="100" y="248" width="540" height="102" fill="#fffdf8"/>
+      <rect x="100" y="358" width="540" height="102" fill="#fffdf8"/>
+      <rect x="100" y="468" width="540" height="102" fill="#f3efe5"/>
+      <rect id="tint3" x="100" y="138" width="540" height="102" fill="#ff7a3d" opacity="0"/>
+      <rect id="tint2" x="100" y="248" width="540" height="102" fill="#ff7a3d" opacity="0"/>
+      <rect id="tint1" x="100" y="358" width="540" height="102" fill="#ff7a3d" opacity="0"/>
+      <rect id="tint0" x="100" y="468" width="540" height="102" fill="#ff7a3d" opacity="0"/>
+      <!-- 지붕, 외벽, 슬라브 -->
+      <polygon points="84,132 372,78 662,132" fill="#b58b72" stroke="#7d5d4a" stroke-width="2" stroke-linejoin="round"/>
+      <rect x="90" y="130" width="10" height="450" fill="#cdc6b6" stroke="#8f887a" stroke-width="1.5"/>
+      <g fill="#d3cdbd" stroke="#8f887a" stroke-width="1.5"><rect x="90" y="130" width="560" height="8"/><rect x="90" y="240" width="560" height="8"/><rect x="90" y="350" width="560" height="8"/><rect x="90" y="460" width="560" height="8"/><rect x="90" y="570" width="566" height="10"/></g>
+      <rect x="640" y="130" width="16" height="450" fill="url(#hatch)" stroke="#8f887a" stroke-width="1.5"/>
+      <text class="cap" x="134" y="156" data-i="f3" font-weight="700">3층</text>
+      <text class="cap" x="134" y="266" data-i="f2" font-weight="700">2층</text>
+      <text class="cap" x="134" y="376" data-i="f1" font-weight="700">1층</text>
+      <text class="cap" x="272" y="500" data-i="fb" font-weight="700">지하</text>
+      <text id="tmp3" x="390" y="196" text-anchor="middle" font-size="15" font-weight="800" fill="#1f2a37" paint-order="stroke" stroke="#fffdf8" stroke-width="4">21°</text>
+      <text id="tmp2" x="390" y="306" text-anchor="middle" font-size="15" font-weight="800" fill="#1f2a37" paint-order="stroke" stroke="#fffdf8" stroke-width="4">21°</text>
+      <text id="tmp1" x="390" y="416" text-anchor="middle" font-size="15" font-weight="800" fill="#1f2a37" paint-order="stroke" stroke="#fffdf8" stroke-width="4">21°</text>
+      <text id="tmp0" x="390" y="526" text-anchor="middle" font-size="15" font-weight="800" fill="#1f2a37" paint-order="stroke" stroke="#f3efe5" stroke-width="4">21°</text>
+      <g id="rise" font-size="16" fill="#ff7a3d" opacity="0" text-anchor="middle"><text x="250" y="200">▲</text><text x="520" y="310">▲</text><text x="250" y="420">▲</text><text x="520" y="200">▲</text><text x="250" y="310">▲</text></g>
+
+      <!-- 리턴 덕트 (벽 속) -->
+      <path d="M114 205 V548 H152" stroke="#8f887a" stroke-width="17" fill="none"/><path d="M114 205 V548 H152" stroke="#e8edf1" stroke-width="13" fill="none"/>
+      <g stroke="#5f6b78" stroke-width="2.4"><g id="grilles"><rect x="100" y="208" width="8" height="16" fill="#e8edf1"/><rect x="100" y="318" width="8" height="16" fill="#e8edf1"/><rect x="100" y="428" width="8" height="16" fill="#e8edf1"/></g></g>
+      <g stroke="#5f6b78" stroke-width="1.4"><line x1="100" y1="212" x2="108" y2="212"/><line x1="100" y1="216" x2="108" y2="216"/><line x1="100" y1="220" x2="108" y2="220"/><line x1="100" y1="322" x2="108" y2="322"/><line x1="100" y1="326" x2="108" y2="326"/><line x1="100" y1="330" x2="108" y2="330"/><line x1="100" y1="432" x2="108" y2="432"/><line x1="100" y1="436" x2="108" y2="436"/><line x1="100" y1="440" x2="108" y2="440"/></g>
+
+      <!-- 급기 덕트: 트렁크 + 라이저 -->
+      <path d="M205 480 V474 H604 V140" stroke="#8f887a" stroke-width="17" fill="none" stroke-linejoin="round"/><path d="M205 480 V474 H604 V140" stroke="#e8edf1" stroke-width="13" fill="none" stroke-linejoin="round"/>
+      <g stroke="#8f887a" stroke-width="12"><path d="M572 232 H604 M572 342 H604 M572 452 H604"/></g><g stroke="#e8edf1" stroke-width="8"><path d="M572 232 H604 M572 342 H604 M572 452 H604"/></g>
+      <path d="M420 474 V490" stroke="#8f887a" stroke-width="12"/><path d="M420 474 V490" stroke="#e8edf1" stroke-width="8"/>
+      <g id="regs" fill="#c3ccd6" stroke="#5f6b78" stroke-width="1.6"><rect x="546" y="226" width="30" height="7" rx="2"/><rect x="546" y="336" width="30" height="7" rx="2"/><rect x="546" y="446" width="30" height="7" rx="2"/><rect x="406" y="490" width="30" height="7" rx="2"/></g>
+      <g stroke="#5f6b78" stroke-width="1.2"><path d="M552 227V232M558 227V232M564 227V232M570 227V232 M552 337V342M558 337V342M564 337V342M570 337V342 M552 447V452M558 447V452M564 447V452M570 447V452"/></g>
+
+      <!-- 지하 furnace -->
+      <rect x="152" y="510" width="106" height="56" rx="4" fill="url(#gSteel)" stroke="#5f6b78" stroke-width="2"/>
+      <polygon points="162,510 248,510 232,486 178,486" fill="#dde4ea" stroke="#5f6b78" stroke-width="2" stroke-linejoin="round"/>
+      <rect x="196" y="474" width="18" height="14" fill="#dde4ea" stroke="#5f6b78" stroke-width="1.6"/>
+      <g transform="translate(205 540)"><circle r="14" fill="#eef3f7" stroke="#6b7785" stroke-width="1.6"/><g id="hBlower" stroke="#5f6b78" stroke-width="2.2" stroke-linecap="round"><line y1="-10" y2="10"/><line x1="-10" x2="10"/><line x1="-7" y1="-7" x2="7" y2="7"/><line x1="-7" y1="7" x2="7" y2="-7"/></g></g>
+      <text id="hIcon" x="205" y="504" text-anchor="middle" font-size="12">🔥</text>
+      <rect id="hFilter" x="142" y="534" width="8" height="28" rx="1.5" fill="#f4efe2" stroke="#8a7f66" stroke-width="1.4"/>
+      <!-- 가스, 냉매, 배기 배관 (좌측 외벽 통과) -->
+      <g fill="none"><path d="M70 440 H80 V494 H170" stroke="#c9803f" stroke-width="2.6"/><path d="M70 448 H86 V500 H170" stroke="#3d444c" stroke-width="5"/>
+        <path d="M152 520 H62" stroke="#9aa5b1" stroke-width="9"/><path d="M152 520 H62" stroke="#f8f8f4" stroke-width="6.4"/><path d="M152 530 H62" stroke="#9aa5b1" stroke-width="9"/><path d="M152 530 H62" stroke="#f8f8f4" stroke-width="6.4"/></g>
+      <g id="hPlume" fill="#fff" stroke="#c9d1d9" stroke-width="1"><circle cx="56" cy="520" r="5" opacity="0"/><circle cx="56" cy="520" r="5" opacity="0"/><circle cx="56" cy="520" r="5" opacity="0"/></g>
+      <!-- 실외기 -->
+      <g id="hOutdoor"><rect x="10" y="408" width="62" height="50" rx="5" fill="#e6e9ec" stroke="#5f6b78" stroke-width="2"/><circle cx="41" cy="424" r="13" fill="#f3f6f9" stroke="#5f6b78" stroke-width="1.6"/>
+        <g id="hFan" transform="translate(41 424)" stroke="#5f6b78" stroke-width="2.4" stroke-linecap="round"><line x1="-10" x2="10"/><line y1="-10" y2="10"/></g>
+        <g stroke="#8c97a3" stroke-width="1.2"><path d="M18 442H66M18 447H66M18 452H66"/></g></g>
+      <path id="hOPl" d="M30 404 q-5 -9 0 -17 q5 -9 0 -17 M41 404 q-5 -9 0 -17 q5 -9 0 -17 M52 404 q-5 -9 0 -17 q5 -9 0 -17" fill="none" stroke="#ff8a5a" stroke-width="2.2" stroke-linecap="round" opacity="0"/>
+      <!-- 온도조절기 + 배선 -->
+      <path d="M311 424 V520 H258" stroke="#a6b0ba" stroke-width="1.5" fill="none"/>
+      <rect x="300" y="400" width="22" height="26" rx="4" fill="#f6f6f2" stroke="#6b7785" stroke-width="1.8"/><rect x="304" y="404" width="14" height="10" rx="2" fill="#1f2a37"/><circle id="hThLed" cx="311" cy="420" r="2.4" fill="#c9ced3"/>
+      <text class="cap" x="400" y="598" text-anchor="middle" data-i="capHouse" font-weight="700">우리 집 (단면)</text>
+      
+      <!-- 공기 입자 -->
+      <g id="hDots"></g>
+
+      <!-- 클릭 영역 -->
+      <g class="part" id="p-hrooms" tabindex="0" role="button"><rect class="hit" x="124" y="140" width="420" height="98"/><rect class="hit" x="124" y="250" width="420" height="98"/><rect class="hit" x="124" y="360" width="420" height="98"/><rect class="hit" x="260" y="470" width="360" height="98"/>
+        <rect class="hl" x="124" y="140" width="420" height="98" rx="6"/><rect class="hl" x="124" y="250" width="420" height="98" rx="6"/><rect class="hl" x="124" y="360" width="420" height="98" rx="6"/><rect class="hl" x="260" y="470" width="360" height="98" rx="6"/></g>
+      <g class="part" id="p-hparty" tabindex="0" role="button"><rect class="hit" x="638" y="130" width="20" height="450"/><rect class="hl" x="640" y="130" width="16" height="450"/></g>
+      <g class="part" id="p-hfurnace" tabindex="0" role="button"><rect class="hit" x="150" y="484" width="110" height="84"/><rect class="hl" x="150" y="484" width="110" height="84" rx="5"/></g>
+      <g class="part" id="p-htrunk" tabindex="0" role="button"><path class="hit" d="M205 480 V474 H604" fill="none" stroke-width="22"/><path class="hl" d="M205 480 V474 H604" fill="none" stroke-width="22" style="stroke:rgba(255,138,0,.45);stroke-dasharray:none"/></g>
+      <g class="part" id="p-hriser" tabindex="0" role="button"><path class="hit" d="M604 474 V140" fill="none" stroke-width="26"/><path class="hl" d="M604 474 V140" fill="none" stroke-width="24" style="stroke:rgba(255,138,0,.45);stroke-dasharray:none"/></g>
+      <g class="part" id="p-hregs" tabindex="0" role="button"><rect class="hit" x="540" y="218" width="40" height="22"/><rect class="hit" x="540" y="328" width="40" height="22"/><rect class="hit" x="540" y="438" width="40" height="22"/><rect class="hit" x="400" y="486" width="42" height="16"/>
+        <rect class="hl" x="542" y="222" width="36" height="14" rx="3"/><rect class="hl" x="542" y="332" width="36" height="14" rx="3"/><rect class="hl" x="542" y="442" width="36" height="14" rx="3"/><rect class="hl" x="402" y="487" width="38" height="14" rx="3"/></g>
+      <g class="part" id="p-hgrilles" tabindex="0" role="button"><rect class="hit" x="94" y="204" width="22" height="24"/><rect class="hit" x="94" y="314" width="22" height="24"/><rect class="hit" x="94" y="424" width="22" height="24"/>
+        <rect class="hl" x="96" y="206" width="16" height="20" rx="3"/><rect class="hl" x="96" y="316" width="16" height="20" rx="3"/><rect class="hl" x="96" y="426" width="16" height="20" rx="3"/></g>
+      <g class="part" id="p-hreturn" tabindex="0" role="button"><path class="hit" d="M114 205 V548 H152" fill="none" stroke-width="22"/><path class="hl" d="M114 228 V548 H152" fill="none" stroke-width="20" style="stroke:rgba(255,138,0,.45);stroke-dasharray:none"/></g>
+      <g class="part" id="p-hfilter" tabindex="0" role="button"><rect class="hit" x="134" y="528" width="26" height="42"/><rect class="hl" x="138" y="530" width="18" height="36" rx="3"/></g>
+      <g class="part" id="p-hthermo" tabindex="0" role="button"><rect class="hit" x="296" y="396" width="30" height="34"/><rect class="hl" x="296" y="396" width="30" height="34" rx="5"/></g>
+      <g class="part" id="p-houtdoor" tabindex="0" role="button"><rect class="hit" x="6" y="404" width="70" height="56"/><rect class="hl" x="6" y="404" width="70" height="56" rx="6"/></g>
+      <g class="part" id="p-hvent" tabindex="0" role="button"><rect class="hit" x="50" y="510" width="104" height="30"/><rect class="hl" x="52" y="512" width="100" height="26" rx="5"/></g>
+    </svg>
+    </div>
+
+    <div class="controls">
+      <button class="btn primary" id="btnPlay">▶</button>
+      <button class="btn" id="btnPrev" data-i="prev" data-t="prevTip">◀ 이전</button>
+      <button class="btn" id="btnNext" data-i="next" data-t="nextTip">다음 ▶</button>
+      <button class="btn" id="btnReset" data-i="reset" data-t="resetTip">↺ 처음으로</button>
+      <div class="speed" id="speedBox"><span data-i="speed">속도</span>
+        <button data-s="0.5">0.5×</button><button data-s="1" class="on">1×</button><button data-s="2">2×</button>
+      </div>
+    </div>
+    <div class="scrub"><input type="range" id="scrub" min="0" max="20" step="0.01" value="0" aria-label="timeline"><span id="tlabel">0.0</span></div>
+    <div class="stepbar" id="stepbar"></div>
+  </section>
+
+  <aside class="side">
+    <section class="card panel" id="stepCard"></section>
+    <section class="card panel" id="partCard"></section>
+  </aside>
+</main>
+
+<div class="parts-wrap">
+  <section class="card parts">
+    <h2 data-i="partsTitle">부품 목록</h2>
+    <div class="chips" id="partChips"></div>
+  </section>
+</div>
+<footer data-i="foot"></footer>
+
+<script src="../../assets/site.js" data-root="../../" data-page="topic" data-category="house" data-topic="furnace"></script>
+<script src="../../assets/explainer.js"></script>
+<script src="furnace-data.js"></script>
+<script src="furnace-scenes.js"></script>
+</body>
+</html>
