@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>에어프라이어는 어떻게 동작할까? — 인터랙티브 단면도</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#1d6fd6">
+<link rel="stylesheet" href="../../assets/explainer.css">
+</head>
+<body>
+<header>
+  <h1 data-i="h1">🍟 에어프라이어는 어떻게 동작할까?</h1>
+  <p data-ih="sub"></p>
+</header>
+<div class="lead"><div class="card" data-ih="lead"></div></div>
+
+<main class="layout">
+  <section class="card stage">
+    <div class="stage-head">
+      <div class="tabs" id="sceneTabs" role="tablist"></div>
+      <label><input type="checkbox" id="chkLabels" checked> <span data-i="showNames">이름 표시</span></label>
+    </div>
+    <div class="toolbar"><div class="seg" id="modeSeg"></div></div>
+
+    <!-- ===================== 장면 1: 내부 ===================== -->
+    <div class="scene" data-scene="inside">
+    <svg viewBox="0 10 900 470" role="img" aria-label="Air fryer cutaway">
+      <rect y="0" width="900" height="520" fill="#f4f2ec"/>
+      <rect x="270" y="44" width="420" height="424" rx="24" fill="#59636e"/>
+      <rect x="282" y="56" width="396" height="130" fill="#dfe4e9"/><rect x="282" y="186" width="396" height="266" fill="#f1f4f6"/>
+      <rect x="282" y="184" width="396" height="8" fill="#8c97a3"/><rect x="298" y="184" width="10" height="8" fill="#f1f4f6"/><rect x="328" y="184" width="10" height="8" fill="#f1f4f6"/><rect x="358" y="184" width="10" height="8" fill="#f1f4f6"/><rect x="388" y="184" width="10" height="8" fill="#f1f4f6"/><rect x="418" y="184" width="10" height="8" fill="#f1f4f6"/><rect x="448" y="184" width="10" height="8" fill="#f1f4f6"/><rect x="478" y="184" width="10" height="8" fill="#f1f4f6"/><rect x="508" y="184" width="10" height="8" fill="#f1f4f6"/><rect x="538" y="184" width="10" height="8" fill="#f1f4f6"/><rect x="568" y="184" width="10" height="8" fill="#f1f4f6"/><rect x="598" y="184" width="10" height="8" fill="#f1f4f6"/><rect x="628" y="184" width="10" height="8" fill="#f1f4f6"/><rect x="658" y="184" width="10" height="8" fill="#f1f4f6"/>
+      <g fill="#cfd6dc"><rect x="272" y="74" width="10" height="6"/><rect x="272" y="86" width="10" height="6"/><rect x="272" y="98" width="10" height="6"/><rect x="568" y="40" width="28" height="6"/></g>
+      <!-- 모터 · 팬 -->
+      <rect x="456" y="66" width="68" height="40" rx="6" fill="#3b4a58"/><g stroke="#59636e" stroke-width="2"><line x1="466" y1="70" x2="466" y2="102"/><line x1="476" y1="70" x2="476" y2="102"/><line x1="504" y1="70" x2="504" y2="102"/><line x1="514" y1="70" x2="514" y2="102"/></g>
+      <line x1="490" y1="106" x2="490" y2="130" stroke="#59636e" stroke-width="5"/>
+      <g id="fanG" transform="translate(490 134)"><ellipse id="fb0" rx="54" ry="7" fill="#8c97a3" stroke="#59636e" stroke-width="1.6"/><ellipse id="fb1" rx="54" ry="7" fill="#aab4be" stroke="#59636e" stroke-width="1.6" transform="scale(.001 1)"/><circle r="6" fill="#3b4a58"/></g>
+      <!-- 히터 · 센서 -->
+      <path id="coil" d="M330 160c6 -9 14 -9 20 0 c6 9 14 9 20 0 c6 -9 14 -9 20 0 c6 9 14 9 20 0 c6 -9 14 -9 20 0 c6 9 14 9 20 0 c6 -9 14 -9 20 0 c6 9 14 9 20 0 c6 -9 14 -9 20 0 c6 9 14 9 20 0 c6 -9 14 -9 20 0 c6 9 14 9 20 0 c6 -9 14 -9 20 0 c6 9 14 9 20 0 c6 -9 14 -9 20 0 c6 9 14 9 20 0 " fill="none" stroke="#8c97a3" stroke-width="4" stroke-linecap="round"/>
+      <line x1="352" y1="203" x2="352" y2="192" stroke="#59636e" stroke-width="2"/><circle id="bead" cx="352" cy="208" r="5.5" fill="#d9822b" stroke="#59636e"/>
+      <!-- 서랍 -->
+      <rect id="oilP" x="304" y="426" width="352" height="2" fill="#a8742f"/>
+      <path d="M296 206V434H664V206" fill="none" stroke="#59636e" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M312 226V400H648V226" fill="none" stroke="#8c97a3" stroke-width="4" stroke-linejoin="round"/>
+      <rect x="312" y="398" width="336" height="4" fill="#8c97a3"/><circle cx="324" cy="400" r="2.2" fill="#f1f4f6"/><circle cx="340" cy="400" r="2.2" fill="#f1f4f6"/><circle cx="356" cy="400" r="2.2" fill="#f1f4f6"/><circle cx="372" cy="400" r="2.2" fill="#f1f4f6"/><circle cx="388" cy="400" r="2.2" fill="#f1f4f6"/><circle cx="404" cy="400" r="2.2" fill="#f1f4f6"/><circle cx="420" cy="400" r="2.2" fill="#f1f4f6"/><circle cx="436" cy="400" r="2.2" fill="#f1f4f6"/><circle cx="452" cy="400" r="2.2" fill="#f1f4f6"/><circle cx="468" cy="400" r="2.2" fill="#f1f4f6"/><circle cx="484" cy="400" r="2.2" fill="#f1f4f6"/><circle cx="500" cy="400" r="2.2" fill="#f1f4f6"/><circle cx="516" cy="400" r="2.2" fill="#f1f4f6"/><circle cx="532" cy="400" r="2.2" fill="#f1f4f6"/><circle cx="548" cy="400" r="2.2" fill="#f1f4f6"/><circle cx="564" cy="400" r="2.2" fill="#f1f4f6"/><circle cx="580" cy="400" r="2.2" fill="#f1f4f6"/><circle cx="596" cy="400" r="2.2" fill="#f1f4f6"/><circle cx="612" cy="400" r="2.2" fill="#f1f4f6"/><circle cx="628" cy="400" r="2.2" fill="#f1f4f6"/>
+      <rect id="plate" x="664" y="200" width="16" height="240" fill="#3b4048"/><rect id="handle" x="680" y="290" width="56" height="22" rx="10" fill="#2f3b46"/>
+      <rect x="630" y="440" width="24" height="10" rx="2" fill="#59636e"/><rect id="sw" x="634" y="443" width="16" height="6" rx="2" fill="#46c36b"/>
+      <!-- 음식 -->
+      <g id="foodG"></g><g id="steamG"></g>
+      <!-- 패널 -->
+      <rect x="690" y="60" width="120" height="114" rx="10" fill="#2f3b46"/><rect x="702" y="72" width="96" height="30" rx="3" fill="#0f2a1d"/>
+      <text id="disp" x="750" y="93" text-anchor="middle" font-family="monospace" font-size="14" font-weight="700" fill="#7cfc9a"></text>
+      <circle cx="730" cy="146" r="14" fill="#8c97a3" stroke="#59636e"/><line x1="730" y1="146" x2="730" y2="136" stroke="#2f3b46" stroke-width="3" stroke-linecap="round"/><circle cx="778" cy="146" r="10" fill="#46c36b"/>
+      <!-- 공기 흐름 -->
+      <path id="cIn" class="flow" d="M262 90H456" stroke="#5aa9e6" stroke-width="2.6"/>
+      <path id="cOut" class="flow" d="M524 90Q582 90 582 40V20" stroke="#5aa9e6" stroke-width="2.6"/>
+      <path id="aA" class="flow" d="M390 140V414H306V196Q306 128 430 130" stroke="#ff7a3c" stroke-width="3"/>
+      <path id="aB" class="flow" d="M590 140V414H656V196Q656 128 550 130" stroke="#ff7a3c" stroke-width="3"/>
+      <path id="aC" class="flow" d="M490 142V340" stroke="#ff7a3c" stroke-width="3"/>
+
+      <!-- 클릭 영역 -->
+      <g class="part" id="p-drawer" tabindex="0" role="button"><rect class="hit" x="290" y="200" width="10" height="240" rx="4"/><rect class="hit" x="290" y="428" width="386" height="14" rx="4"/><rect class="hit" x="662" y="196" width="80" height="248" rx="4"/><rect class="hl" x="290" y="200" width="10" height="240" rx="4"/><rect class="hl" x="290" y="428" width="386" height="14" rx="4"/><rect class="hl" x="662" y="196" width="80" height="248" rx="4"/></g>
+      <g class="part" id="p-duct" tabindex="0" role="button"><rect class="hit" x="298" y="196" width="14" height="230" rx="4"/><rect class="hit" x="650" y="196" width="16" height="230" rx="4"/><rect class="hl" x="298" y="196" width="14" height="230" rx="4"/><rect class="hl" x="650" y="196" width="16" height="230" rx="4"/></g>
+      <g class="part" id="p-basket" tabindex="0" role="button"><rect class="hit" x="310" y="222" width="342" height="186" rx="4"/><rect class="hl" x="310" y="222" width="342" height="186" rx="4"/></g>
+      <g class="part" id="p-food" tabindex="0" role="button"><rect class="hit" x="326" y="292" width="308" height="108" rx="4"/><rect class="hl" x="326" y="292" width="308" height="108" rx="4"/></g>
+      <g class="part" id="p-vent" tabindex="0" role="button"><rect class="hit" x="266" y="68" width="20" height="44" rx="4"/><rect class="hit" x="564" y="34" width="36" height="18" rx="4"/><rect class="hl" x="266" y="68" width="20" height="44" rx="4"/><rect class="hl" x="564" y="34" width="36" height="18" rx="4"/></g>
+      <g class="part" id="p-motor" tabindex="0" role="button"><rect class="hit" x="452" y="62" width="76" height="48" rx="4"/><rect class="hl" x="452" y="62" width="76" height="48" rx="4"/></g>
+      <g class="part" id="p-fan" tabindex="0" role="button"><rect class="hit" x="432" y="118" width="116" height="32" rx="4"/><rect class="hl" x="432" y="118" width="116" height="32" rx="4"/></g>
+      <g class="part" id="p-heater" tabindex="0" role="button"><rect class="hit" x="326" y="144" width="332" height="34" rx="4"/><rect class="hl" x="326" y="144" width="332" height="34" rx="4"/></g>
+      <g class="part" id="p-sensor" tabindex="0" role="button"><circle class="hit" cx="352" cy="208" r="14"/><circle class="hl" cx="352" cy="208" r="14"/></g>
+      <g class="part" id="p-switch" tabindex="0" role="button"><rect class="hit" x="624" y="434" width="36" height="20" rx="4"/><rect class="hl" x="624" y="434" width="36" height="20" rx="4"/></g>
+      <g class="part" id="p-panel" tabindex="0" role="button"><rect class="hit" x="688" y="58" width="124" height="118" rx="4"/><rect class="hl" x="688" y="58" width="124" height="118" rx="4"/></g>
+    </svg>
+    </div>
+
+    <!-- ===================== 장면 2: 바삭함의 과학 ===================== -->
+    <div class="scene" data-scene="crisp" hidden>
+    <svg viewBox="0 30 900 480" role="img" aria-label="Science of crispness">
+      <defs><linearGradient id="mg" x1="0" x2="1"><stop offset="0" stop-color="#f3e2a2"/><stop offset=".4" stop-color="#d9a24a"/><stop offset="1" stop-color="#6b3e1b"/></linearGradient></defs>
+      <rect y="20" width="900" height="500" fill="#f4f2ec"/>
+      <g id="sDyn"></g>
+      <g class="part" id="p-hotair" tabindex="0" role="button"><rect class="hit" x="40" y="140" width="470" height="40" rx="6"/><rect class="hit" x="40" y="430" width="470" height="40" rx="6"/><rect class="hl" x="40" y="140" width="470" height="40" rx="6"/><rect class="hl" x="40" y="430" width="470" height="40" rx="6"/></g>
+      <g class="part" id="p-crust" tabindex="0" role="button"><rect class="hit" x="108" y="188" width="304" height="214" rx="26"/><rect class="hl" x="108" y="188" width="304" height="214" rx="26"/></g>
+      <g class="part" id="p-core" tabindex="0" role="button"><rect class="hit" x="136" y="216" width="248" height="158" rx="14"/><rect class="hl" x="136" y="216" width="248" height="158" rx="14"/></g>
+      <g class="part" id="p-oilrole" tabindex="0" role="button"><rect class="hit" x="140" y="180" width="240" height="16" rx="6"/><rect class="hl" x="140" y="180" width="240" height="16" rx="6"/></g>
+      <g class="part" id="p-maillard" tabindex="0" role="button"><rect class="hit" x="550" y="54" width="320" height="116" rx="6"/><rect class="hl" x="550" y="54" width="320" height="116" rx="6"/></g>
+      <g class="part" id="p-compare" tabindex="0" role="button"><rect class="hit" x="550" y="180" width="320" height="138" rx="6"/><rect class="hl" x="550" y="180" width="320" height="138" rx="6"/></g>
+      <g class="part" id="p-curve" tabindex="0" role="button"><rect class="hit" x="550" y="328" width="320" height="162" rx="6"/><rect class="hl" x="550" y="328" width="320" height="162" rx="6"/></g>
+    </svg>
+    </div>
+
+    <div class="controls">
+      <button class="btn primary" id="btnPlay">▶</button>
+      <button class="btn" id="btnPrev" data-i="prev" data-t="prevTip">◀ 이전</button>
+      <button class="btn" id="btnNext" data-i="next" data-t="nextTip">다음 ▶</button>
+      <button class="btn" id="btnReset" data-i="reset" data-t="resetTip">↺ 처음으로</button>
+      <div class="speed" id="speedBox"><span data-i="speed">속도</span>
+        <button data-s="0.5">0.5×</button><button data-s="1" class="on">1×</button><button data-s="2">2×</button>
+      </div>
+    </div>
+    <div class="scrub"><input type="range" id="scrub" min="0" max="20" step="0.01" value="0" aria-label="timeline"><span id="tlabel">0.0</span></div>
+    <div class="stepbar" id="stepbar"></div>
+  </section>
+
+  <aside class="side">
+    <section class="card panel" id="stepCard"></section>
+    <section class="card panel" id="partCard"></section>
+  </aside>
+</main>
+
+<div class="parts-wrap">
+  <section class="card parts">
+    <h2 data-i="partsTitle">부품 목록</h2>
+    <div class="chips" id="partChips"></div>
+  </section>
+</div>
+<footer data-i="foot"></footer>
+
+<script src="../../assets/site.js" data-root="../../" data-page="topic" data-category="house" data-topic="airfryer"></script>
+<script src="../../assets/explainer.js"></script>
+<script src="airfryer-data.js"></script>
+<script src="airfryer-scenes.js"></script>
+</body>
+</html>

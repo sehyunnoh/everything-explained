@@ -35,6 +35,11 @@ const SITE = {
           desc:  { ko: '불도 뜨거운 판도 없이 음식이 데워지는 이유. 마그네트론이 만든 마이크로파가 물 분자를 흔들어 열을 내요. 턴테이블과 해동 모드까지 봐요.',
                    en: 'How food heats without flame or hot plate. Microwaves from the magnetron shake water molecules to make heat. Includes the turntable and defrost mode.' },
           tags:  { ko: ['전자레인지', '마이크로파', '마그네트론', '물 분자', '턴테이블', '해동', '고전압'], en: ['Microwave', 'Magnetron', 'Water molecules', 'Turntable', 'Defrost', 'High voltage'] } },
+        { id: 'airfryer', icon: '🍟', status: 'ready',
+          title: { ko: '에어프라이어', en: 'Air fryer' },
+          desc:  { ko: '기름 없이 어떻게 바삭해질까? 히터와 팬이 만든 뜨거운 바람이 도는 길과, 음식 겉이 마르고 갈색이 되는 마이야르 반응을 봐요. 서랍을 열면 멈추는 안전 스위치도 있어요.',
+                   en: 'How does food crisp without oil? Follow the hot air made by the heater and fan, and see how the surface dries and browns by the Maillard reaction. Includes the drawer safety switch.' },
+          tags:  { ko: ['에어프라이어', '열풍', '대류', '마이야르 반응', '히터', '팬', '바삭함'], en: ['Air fryer', 'Hot air', 'Convection', 'Maillard reaction', 'Heater', 'Fan', 'Crispness'] } },
       ],
     },
     {
