@@ -55,6 +55,19 @@ const SITE = {
           tags:  { ko: ['브레이크', '디스크', '캘리퍼', '패드', '로터', '마스터 실린더', 'ABS', '유압'], en: ['Brakes', 'Disc', 'Caliper', 'Pads', 'Rotor', 'Master cylinder', 'ABS', 'Hydraulics'] } },
       ],
     },
+    {
+      id: 'city', icon: '🏙️',
+      title: { ko: '도시·인프라', en: 'Cities & infrastructure' },
+      desc:  { ko: '매일 쓰지만 땅 밑과 도시 뒤에 숨어 있는 시설들. 물이 우리 집에 오고 돌아가는 길부터 따라가 봐요.',
+               en: 'Systems we use every day but that hide underground and behind the city. Start by following water to our homes and back.' },
+      topics: [
+        { id: 'water', icon: '🚰', status: 'ready',
+          title: { ko: '상하수도 · 정수장', en: 'Water supply, sewers & treatment' },
+          desc:  { ko: '흙탕물이 수돗물이 되는 정수장 단면과, 수돗물이 집에 오고 하수가 처리되어 강으로 돌아가는 도시의 물길을 따라가요. 평상시와 피크 시간을 비교해요.',
+                   en: 'See inside a plant that turns muddy river water into tap water, then follow water to homes and sewage back to the river. Compare normal and peak hours.' },
+          tags:  { ko: ['정수장', '응집', '침전', '여과', '염소 소독', '배수지', '수압', '하수처리', '활성슬러지'], en: ['Treatment plant', 'Coagulation', 'Sedimentation', 'Filtration', 'Chlorine', 'Reservoir', 'Water pressure', 'Wastewater', 'Activated sludge'] } },
+      ],
+    },
   ],
 };
 
