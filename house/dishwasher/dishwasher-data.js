@@ -1,0 +1,245 @@
+/* 식기세척기 주제 데이터 — 모든 문구는 [한국어, English] 순서 배열입니다. */
+window.DISHWASHER = (function () {
+  const f0 = v => Math.round(v);
+  const ui = {
+    ko: {
+      title: '식기세척기는 어떻게 동작할까? — 인터랙티브 단면도',
+      h1: '🍽️ 식기세척기는 어떻게 동작할까?',
+      sub: '물을 채우고, 데우고, 뿌리고, 비우고, 헹구고, 말리는 일을 혼자서 차례대로 해요. 부품을 눌러 가며 알아보세요.',
+      lead: '🍽️ 이 페이지는 일반 가정용 <b>빌트인·프리스탠딩 식기세척기</b>를 기준으로 했어요. <b>내부 단면</b> 탭에서는 물이 들어와 데워지고 스프레이 암으로 뿌려졌다가 필터를 거쳐 다시 순환하고 배수되는 길을 따라가고, <b>세척의 과학</b> 탭에서는 세제·온도·분사·시간이 오염을 어떻게 떼어 내는지 봐요. <b>🍽️ 표준(55°C)</b>과 <b>🌱 에코(45°C)</b> 모드를 비교해 보세요. 부품을 클릭하면 자세한 설명이 나와요.',
+      foot: '도면은 이해를 돕기 위해 단순화한 모식도예요(수치는 설명용 근사값이고 실제 코스는 2~3시간까지 걸려요. 여기서는 짧게 줄여서 보여 줘요). 식기세척기 안은 세척·헹굼 직후 매우 뜨거워요. 문을 열 때 김과 뜨거운 물에 데지 않게 조심하세요. 수리나 청소 전에는 전원을 뽑고 수도를 잠그세요. ⌨ 키보드: 스페이스(재생/정지), ←/→(단계), Esc(선택 해제)',
+      capSec: '접시 표면을 확대한 단면', capPlate: '접시', capSoil: '오염',
+      capSin: '시너 원 · 지금 얼마나 작용 중인가', capTemp: '온도', capChem: '세제', capMech: '분사', capTime: '시간',
+      capSoft: '연수기: 경수를 연수로 바꿔요', capHard: '경수 (Ca²⁺)', capSoftW: '연수 (Na⁺)', capIon: '수지 알갱이가 Ca²⁺를 붙잡고 Na⁺를 내줘요',
+      capCyc: '코스의 물 온도와 수위', capWT: '물 온도', capWL: '수위', capTm: '시간',
+      capRinse: '린스 보조제', capBead: '물방울 → 얇은 막',
+    },
+    en: {
+      title: 'How Does a Dishwasher Work? — Interactive Cutaway',
+      h1: '🍽️ How does a dishwasher work?',
+      sub: 'It fills, heats, sprays, drains, rinses and dries all by itself, in order. Click the parts to explore.',
+      lead: '🍽️ This page is based on a typical household <b>built-in or freestanding dishwasher</b>. The <b>Inside the dishwasher</b> tab follows water as it enters, is heated, is sprayed from the arms, is filtered and circulated again, then drained; the <b>Science of cleaning</b> tab shows how detergent, temperature, spray and time lift soil off. Compare the <b>🍽️ Standard (55°C)</b> and <b>🌱 Eco (45°C)</b> modes. Click a part for details.',
+      foot: 'This is a simplified schematic (numbers are typical approximations, and real cycles run 2–3 hours; here they are compressed). The inside is very hot right after washing and rinsing, so open the door carefully to avoid steam and hot water. Unplug and shut off the water before repair or cleaning. ⌨ Keyboard: Space (play/pause), ←/→ (steps), Esc (deselect)',
+      capSec: 'Magnified cross-section of a plate surface', capPlate: 'Plate', capSoil: 'Soil',
+      capSin: 'Sinner circle · how much each factor is acting now', capTemp: 'Heat', capChem: 'Chem', capMech: 'Spray', capTime: 'Time',
+      capSoft: 'Softener: turns hard water soft', capHard: 'Hard water (Ca²⁺)', capSoftW: 'Soft (Na⁺)', capIon: 'Resin beads grab Ca²⁺ and give out Na⁺',
+      capCyc: 'Water temperature and level over the cycle', capWT: 'Temp', capWL: 'Level', capTm: 'Time',
+      capRinse: 'Rinse aid', capBead: 'beads → thin film',
+    },
+  };
+  const modes = [
+    { id: 'std', label: ['🍽️ 표준 (55°C)', '🍽️ Standard (55°C)'] },
+    { id: 'eco', label: ['🌱 에코 (45°C · 더 오래)', '🌱 Eco (45°C · longer)'] },
+  ];
+  const names = { inside: ['내부 단면', 'Inside the dishwasher'], clean: ['세척의 과학', 'Science of cleaning'] };
+
+  /* ---------- 장면 1: 내부 ---------- */
+  const inside = [
+    { id: 'panel', n: 1, m: [430, 57], l: { x: 652, y: 44, a: 'start' }, lbl: ['제어판', 'Control panel'], lead: [[441, 57], [648, 47]],
+      name: ['제어판 (제어 보드)', 'Control panel (control board)'], short: ['제어판', 'Control panel'], zone: ['문 위쪽', 'Top of the door'],
+      role: ['코스를 고르고, 밸브·펌프·히터를 차례대로 켜고 끄는 두뇌예요.', 'The brain that picks the program and switches the valve, pumps and heater on and off in order.'],
+      how: ['마이크로컨트롤러가 코스 프로그램(급수 → 세척 → 배수 → 헹굼 → 배수 → 건조)을 순서대로 실행해요. 온도 센서와 수위 센서의 값을 계속 읽고, 릴레이로 급수 밸브·순환 펌프·배수 펌프·히터에 전기를 보내요. 문 스위치가 열리면 모든 부하가 바로 꺼져요. 화면의 남은 시간은 센서와 이전 코스 기록으로 계산한 추정치예요.', 'A microcontroller runs the program in order (fill → wash → drain → rinse → drain → dry). It keeps reading the temperature and level sensors and uses relays to power the fill valve, circulation pump, drain pump and heater. Opening the door switch cuts every load at once. The remaining time shown is an estimate from sensors and past cycle data.'],
+      trouble: ['"E"로 시작하는 오류 코드는 제조사마다 달라요. 급수 불량, 배수 불량, 누수가 가장 흔해요. 전원을 뽑았다 꽂으면 풀리는 일시 오류도 많아요.', 'Error codes starting with "E" vary by maker. Fill faults, drain faults and leaks are the most common. Many temporary errors clear after unplugging and replugging.'],
+      principle: [['순차 제어', '릴레이 스위칭'], ['Sequence control', 'Relay switching']], related: ['valve', 'sensor', 'heater'],
+      live: s => [`${s.phaseKo} · 물 <b>${f0(s.temp)}°C</b> · 남은 시간 약 ${s.rem}분`, `${s.phaseEn} · water <b>${f0(s.temp)}°C</b> · about ${s.rem} min left`] },
+
+    { id: 'valve', n: 2, m: [175, 146], l: { x: 175, y: 108, a: 'middle' }, lbl: ['급수 밸브', 'Fill valve'], lead: [[175, 136], [175, 114]],
+      name: ['급수 밸브', 'Fill valve'], short: ['급수 밸브', 'Fill valve'], zone: ['수도 연결부', 'Where the tap hose connects'],
+      role: ['수도에서 들어오는 물을 필요한 양만큼만 열고 닫는 전기 밸브예요.', 'An electric valve that opens and closes tap water, letting in only the amount needed.'],
+      how: ['솔레노이드 코일에 전기가 흐르면 자기력으로 막대(플런저)가 올라가서 물길이 열려요. 전기가 끊기면 스프링이 다시 닫아요. 수도 압력만으로 물이 들어오고 펌프는 쓰지 않아요. 제어부는 수위 센서 값을 보다가 정해진 양(보통 3~4리터)에 닿으면 밸브를 닫아요. 오염된 물이 수도 쪽으로 거꾸로 흐르지 않게 공기 간격이나 역류 방지 장치가 있어요.', 'When current flows through the solenoid coil, magnetism lifts a plunger and opens the water path; a spring closes it when power stops. Mains pressure alone pushes the water in, with no pump. The controller watches the level sensor and closes the valve at the set amount (usually 3–4 liters). An air gap or backflow preventer stops dirty water from flowing back into the supply.'],
+      trouble: ['물이 안 들어오면 수도 잠김, 호스 꺾임, 밸브 입구 거름망 막힘을 먼저 보세요. 물이 계속 들어오면 밸브가 닫히지 않는 고장일 수 있어서 전원을 끄고 수도를 잠그세요.', 'If no water enters, first check a closed tap, a kinked hose, or a clogged inlet screen. If water keeps coming, the valve may be stuck open: turn off power and shut the tap.'],
+      safety: ['일부 모델은 누수를 감지하면 스스로 급수를 멈추는 안전 밸브(아쿠아 스톱)가 있어요.', 'Some models have a safety valve (aqua-stop) that stops filling when a leak is detected.'],
+      principle: [['솔레노이드', '수도 압력'], ['Solenoid', 'Mains pressure']], related: ['sensor', 'panel'],
+      goto: { scene: 'clean', part: 'softener', label: ['연수기 보기', 'See the softener'] },
+      live: s => s.valveOn ? ['<b>열림</b> · 수도 물이 들어오는 중', '<b>Open</b> · tap water coming in'] : ['<b>닫힘</b> · 수도 차단', '<b>Closed</b> · supply shut'] },
+
+    { id: 'dispenser', n: 3, m: [276, 262], l: { x: 212, y: 250, a: 'end' }, lbl: ['세제·린스 보조제함', 'Detergent & rinse-aid'], lead: [[268, 258], [216, 254]],
+      name: ['세제·린스 보조제함', 'Detergent & rinse-aid dispenser'], short: ['세제함', 'Dispenser'], zone: ['문 안쪽 (그림은 단순화)', 'Inside the door (simplified here)'],
+      role: ['세제는 세척이 시작될 때, 린스 보조제는 마지막 헹굼 때 알맞게 내보내는 칸이에요.', 'Compartments that release detergent when washing starts and rinse aid during the final rinse.'],
+      how: ['세제 칸 뚜껑은 왁스 모터나 작은 전자석으로 정해진 때에 열려서 세제가 물에 풀려요(그림에서 뚜껑이 열리고 세제 덩어리가 줄어요). 린스 보조제는 따로 있는 작은 통에서 마지막 헹굼 때 몇 방울씩 흘러나와요. 이 두 타이밍이 코스 프로그램의 일부예요.', 'A wax motor or small electromagnet opens the detergent lid at the right moment so detergent dissolves in the water (see the lid open and the tablet shrink). Rinse aid is held in a separate small tank and released a few drops at a time during the final rinse. Both timings are part of the program.'],
+      trouble: ['큰 그릇이 세제 뚜껑을 막으면 세제가 안 풀려요. 식기세척기 전용이 아닌 주방 세제는 거품이 너무 많이 나서 누수와 고장을 일으켜요.', 'A big dish blocking the lid keeps detergent from dissolving. Ordinary dish soap makes far too much foam and can cause leaks and damage.'],
+      principle: [['타이밍 제어', '화학 작용'], ['Timed release', 'Chemistry']], related: ['panel', 'armlo'],
+      goto: { scene: 'clean', part: 'detergent', label: ['세제가 하는 일 보기', 'See what detergent does'] },
+      live: s => s.flapOpen > .5 ? [`<b>세제 투입</b> · 남은 세제 ${Math.round((1 - s.dissolve) * 100)}%`, `<b>Detergent released</b> · ${Math.round((1 - s.dissolve) * 100)}% left`] : ['<b>닫힘</b> · 세척 시작을 기다려요', '<b>Closed</b> · waiting for the wash'] },
+
+    { id: 'rack', n: 4, m: [596, 266], l: { x: 660, y: 262, a: 'start' }, lbl: ['식기 랙', 'Dish racks'], lead: [[606, 264], [656, 263]],
+      name: ['식기 랙 (바구니)', 'Dish racks (baskets)'], short: ['식기 랙', 'Racks'], zone: ['세척조 가운데', 'Middle of the tub'],
+      role: ['그릇이 서 있고, 물줄기가 구석구석 닿도록 받쳐 주는 철사 바구니예요.', 'Wire baskets that hold dishes upright so the spray reaches every side.'],
+      how: ['철사 구조라서 물이 그대로 통과해요. 아래 칸에는 큰 접시와 냄비, 위 칸에는 컵과 작은 그릇을 두는 게 기본이에요. 그릇은 오목한 면을 아래로 향하게 하고 서로 겹치지 않게 세워서 두어야 분사가 닿아요. 위 칸은 높이를 조절할 수 있는 모델이 많아요.', 'The wire design lets water pass straight through. Large plates and pots go in the bottom, cups and small bowls on top. Dishes should face their hollow side downward and stand apart without overlapping so the spray can reach them. Many models have an adjustable upper rack.'],
+      trouble: ['그릇이 겹치거나 오목한 면이 위로 향하면 오염이 남고 물이 고여요. 긴 국자·조리 도구가 스프레이 암에 걸리면 암이 못 돌아서 얼룩이 생겨요.', 'Overlapping dishes, or hollow sides facing up, leave soil and trap water. Long ladles or utensils jamming a spray arm keep it from turning and leave spots.'],
+      principle: [['분사 도달', '배치'], ['Spray reach', 'Layout']], related: ['armup', 'armlo'],
+      live: s => [`그릇 위의 오염 <b>${Math.round(s.soil * 100)}%</b> 남음`, `Soil left on dishes: <b>${Math.round(s.soil * 100)}%</b>`] },
+
+    { id: 'armup', n: 5, m: [556, 176], l: { x: 660, y: 176, a: 'start' }, lbl: ['상단 스프레이 암', 'Upper spray arm'], lead: [[566, 176], [656, 176]],
+      name: ['상단 스프레이 암', 'Upper spray arm'], short: ['상단 암', 'Upper arm'], zone: ['위 칸 아래', 'Under the upper rack'],
+      role: ['위 칸의 그릇에 물줄기를 위쪽으로 뿌리며 도는 막대예요.', 'A rotating bar that sprays water upward at the dishes in the upper rack.'],
+      how: ['순환 펌프가 보낸 물이 가운데 축으로 들어와 막대 속을 지나 위쪽 구멍으로 나가요. 구멍이 한쪽으로 비스듬히 뚫려 있어서 물이 나가는 반작용으로 암이 스스로 돌아요(잔디 스프링클러와 같은 원리). 돌면서 구석구석을 훑어요. 그림에서는 옆에서 본 모습이라 암이 짧아졌다 길어졌다 해요.', 'Water from the circulation pump enters the central hub, runs through the bar and leaves through holes on top. The holes are slanted to one side, so the reaction to the jets turns the arm by itself (the same idea as a lawn sprinkler). It sweeps every corner as it turns. Seen from the side here, the arm appears to shrink and stretch.'],
+      trouble: ['구멍이 석회 가루나 음식물 찌꺼기로 막히면 물이 약해지고 암이 느리게 돌아요. 암을 뽑아서 구멍을 이쑤시개로 뚫고 흐르는 물에 헹궈요.', 'Holes clogged with limescale or food scraps weaken the jets and slow the arm. Pull the arm off, poke the holes clear with a toothpick and rinse it.'],
+      principle: [['제트 추진', '반작용'], ['Jet reaction', 'Rotation']], related: ['pump', 'rack'],
+      live: s => s.sprayOn ? [`<b>분사 중</b> · 회전 ${s.armRpm}회/분 정도`, `<b>Spraying</b> · about ${s.armRpm} rpm`] : ['<b>멈춤</b>', '<b>Stopped</b>'] },
+
+    { id: 'armlo', n: 6, m: [556, 350], l: { x: 660, y: 350, a: 'start' }, lbl: ['하단 스프레이 암', 'Lower spray arm'], lead: [[566, 350], [656, 350]],
+      name: ['하단 스프레이 암', 'Lower spray arm'], short: ['하단 암', 'Lower arm'], zone: ['아래 칸 아래', 'Under the lower rack'],
+      role: ['가장 센 물줄기로 아래 칸의 큰 그릇을 씻는 막대예요.', 'The bar that blasts the biggest dishes in the lower rack with the strongest jets.'],
+      how: ['상단 암과 똑같이 반작용으로 돌아요. 아래 칸에 놓인 냄비·프라이팬처럼 오염이 심한 그릇을 맡기 때문에 보통 물이 더 세게 나가요. 펌프가 보낸 물은 아래 암으로 먼저 가고, 일부는 관을 따라 위쪽으로 올라가 상단 암을 돌려요.', 'It turns by the same reaction as the upper arm. It handles the dirtiest items such as pots and pans, so the jets are usually stronger. The pump sends water to this arm first, and part of it rises through a pipe to turn the upper arm.'],
+      trouble: ['긴 접시나 그릇이 암에 닿으면 회전이 멈춰요. 문을 닫기 전에 손으로 암을 돌려 봐서 걸리지 않는지 확인하세요.', 'A tall plate touching the arm stops it. Before closing the door, spin the arm by hand to be sure nothing catches.'],
+      principle: [['제트 추진', '기계적 작용'], ['Jet reaction', 'Mechanical action']], related: ['pump', 'filter'],
+      goto: { scene: 'clean', part: 'sinner', label: ['시너 원 보기', 'See the Sinner circle'] },
+      live: s => s.sprayOn ? [`<b>분사 중</b> · 물 <b>${f0(s.temp)}°C</b>`, `<b>Spraying</b> · water <b>${f0(s.temp)}°C</b>`] : ['<b>멈춤</b>', '<b>Stopped</b>'] },
+
+    { id: 'filter', n: 7, m: [440, 416], l: { x: 440, y: 490, a: 'middle' }, lbl: ['필터', 'Filter'], lead: [[440, 426], [440, 476]],
+      name: ['필터 (걸름망)', 'Filter (strainer)'], short: ['필터', 'Filter'], zone: ['바닥 집수통 가운데', 'Center of the sump'],
+      role: ['씻겨 나온 찌꺼기를 걸러서, 깨끗해진 물만 다시 뿌리게 해 주는 거름망이에요.', 'A strainer that traps washed-off scraps so only cleaner water is sprayed again.'],
+      how: ['세척 중에는 같은 물(몇 리터)이 계속 순환해요. 필터가 음식 찌꺼기를 잡아 주지 않으면 한 번 씻겨 나온 오염이 그릇에 다시 묻어요. 보통 큰 찌꺼기를 거르는 컵, 중간 크기를 거르는 메시, 아주 고운 오염을 거르는 미세 필터로 이루어져 있어요. 그림에서 필터에 쌓인 갈색이 걸러진 찌꺼기예요.', 'During washing the same few liters circulate again and again. Without a filter, soil that was just rinsed off would redeposit on dishes. A typical stack has a cup for large scraps, a mesh for medium pieces, and a fine filter for the smallest particles. The brown on the filter in the picture is the trapped debris.'],
+      trouble: ['필터가 막히면 냄새가 나고, 물이 약해지고, 배수가 느려져요. 1~2주에 한 번 꺼내서 흐르는 물에 솔로 씻어 주세요. 필터 없이 돌리면 펌프가 고장 날 수 있어요.', 'A clogged filter causes odor, weak spray and slow draining. Pull it out every week or two and brush it under running water. Running without it can damage the pumps.'],
+      principle: [['여과', '순환 세척'], ['Filtration', 'Recirculation']], related: ['pump', 'drain'],
+      live: s => [`걸러진 찌꺼기 <b>${Math.round((1 - s.soil) * 100)}%</b> · 물 탁함 <b>${Math.round(s.turb * 100)}%</b>`, `Trapped debris <b>${Math.round((1 - s.soil) * 100)}%</b> · water cloudiness <b>${Math.round(s.turb * 100)}%</b>`] },
+
+    { id: 'pump', n: 8, m: [528, 408], l: { x: 660, y: 392, a: 'start' }, lbl: ['순환 펌프', 'Circulation pump'], lead: [[538, 404], [656, 390]],
+      name: ['순환 펌프', 'Circulation pump'], short: ['순환 펌프', 'Circulation pump'], zone: ['바닥 집수통 옆', 'Beside the sump'],
+      role: ['바닥의 물을 빨아올려 스프레이 암으로 세게 밀어 보내는 펌프예요.', 'The pump that draws water from the bottom and pushes it hard into the spray arms.'],
+      how: ['전기 모터가 임펠러(날개바퀴)를 빠르게 돌려요. 물이 바퀴 가운데로 빨려 들어가 원심력으로 가장자리로 던져지면서 압력이 생기고 관을 따라 암으로 가요. 한 번의 세척 동안 같은 물을 수십 번 돌려요. 펌프는 물이 있을 때만 돌아야 해서 수위 센서 값이 충분할 때에만 켜져요.', 'An electric motor spins an impeller fast. Water is sucked into its center and flung outward by centrifugal force, building pressure that drives it through the pipes to the arms. The same water is recycled dozens of times in one wash. The pump should run only with water, so it starts only when the level sensor says there is enough.'],
+      trouble: ['헛도는 소리가 나면 물이 부족하거나 필터가 막힌 거예요. 펌프를 오래 공회전시키면 열과 마모로 고장 나요.', 'A whirring sound means too little water or a clogged filter. Running the pump dry for long causes overheating and wear.'],
+      principle: [['원심 펌프', '압력'], ['Centrifugal pump', 'Pressure']], related: ['armup', 'armlo', 'filter'],
+      live: s => s.pumpOn ? ['<b>가동 중</b> · 같은 물을 계속 순환', '<b>Running</b> · recirculating the same water'] : ['<b>멈춤</b>', '<b>Stopped</b>'] },
+
+    { id: 'heater', n: 9, m: [346, 430], l: { x: 340, y: 490, a: 'end' }, lbl: ['히터', 'Heater'], lead: [[346, 440], [330, 476]],
+      name: ['히터 (발열체)', 'Heating element'], short: ['히터', 'Heater'], zone: ['바닥 물 속', 'Under water at the bottom'],
+      role: ['세척 물을 데우고, 마지막 헹굼 물을 가장 뜨겁게 만드는 발열체예요.', 'The element that warms the wash water and makes the final rinse hottest.'],
+      how: ['금속관 속에 전열선이 들어 있는 시스 히터(보통 1~2kW)예요. 전기 저항으로 열이 나서 물에 닿아 물을 데워요. 제어부가 온도 센서를 보고 정해진 온도(표준 55°C, 에코 45°C)에서 켜고 끄며 유지해요. 마지막 헹굼은 더 뜨겁게(65~70°C) 해서 살균과 건조를 도와요.', 'A sheathed element (typically 1–2 kW): a resistance wire inside a metal tube. Electrical resistance makes heat that passes to the water. The controller reads the temperature sensor and switches it on and off to hold the set temperature (55°C standard, 45°C eco). The final rinse goes hotter (65–70°C) to sanitize and help drying.'],
+      trouble: ['물이 없을 때 켜지면 타 버려요. 그래서 수위가 충분할 때만 켜지고, 과열 방지 써모스탯(온도 퓨즈)이 한 번 더 막아 줘요. 물이 안 데워지면 히터나 센서를 의심해요.', 'Without water it would burn out. So it is allowed on only when the level is enough, and a thermal cutout is a second safeguard. If water does not warm up, suspect the element or the sensor.'],
+      safety: ['세척 직후 문을 열면 뜨거운 김이 나와요. 히터 주변도 한동안 뜨거워요.', 'Right after washing, the door releases hot steam, and the area near the element stays hot.'],
+      principle: [['저항 가열', '온도 조절'], ['Resistive heating', 'Thermostat control']], related: ['sensor', 'panel'],
+      goto: { scene: 'clean', part: 'sinner', label: ['온도가 하는 일 보기', 'See what heat does'] },
+      live: s => [`히터 <b>${s.heaterOn ? '켜짐' : '꺼짐'}</b> · 물 <b>${f0(s.temp)}°C</b> (목표 ${s.target}°C)`, `Heater <b>${s.heaterOn ? 'on' : 'off'}</b> · water <b>${f0(s.temp)}°C</b> (target ${s.target}°C)`] },
+
+    { id: 'sensor', n: 10, m: [380, 406], l: { x: 212, y: 404, a: 'end' }, lbl: ['온도·수위 센서', 'Temp & level sensor'], lead: [[371, 406], [216, 404]],
+      name: ['온도·수위 센서', 'Temperature & level sensor'], short: ['센서', 'Sensor'], zone: ['바닥 물 속', 'In the sump water'],
+      role: ['물이 얼마나 찼는지와 얼마나 뜨거운지를 제어부에 알려 주는 눈이에요.', 'The eyes that tell the controller how full and how hot the water is.'],
+      how: ['온도 센서는 NTC 서미스터라서 온도가 올라가면 저항이 내려가요. 제어부가 그 변화를 온도로 바꿔 읽어요. 수위는 보통 압력 스위치로 재요. 물이 차오르면 작은 관 속 공기가 눌려서 스위치가 눌려요. 일부 모델은 빛이 물을 통과하는 정도로 물의 탁함까지 재서 헹굼 횟수를 정해요.', 'The temperature sensor is an NTC thermistor, whose resistance falls as it warms, and the controller converts that to degrees. Level is usually measured by a pressure switch: rising water compresses the air in a small tube and trips the switch. Some models also measure cloudiness from how much light passes through the water, to decide how many rinses are needed.'],
+      trouble: ['센서가 틀리면 물이 안 데워지거나 넘칠 수 있어요. 수위 센서 호스에 찌꺼기가 끼면 오류가 나요.', 'A faulty sensor can leave water cold or overfilled. Debris in the level-sensor tube also triggers errors.'],
+      principle: [['서미스터', '압력 센서'], ['Thermistor', 'Pressure sensing']], related: ['heater', 'valve'],
+      live: s => [`수위 <b>${Math.round(s.level * 100)}%</b> · 온도 <b>${f0(s.temp)}°C</b>`, `Level <b>${Math.round(s.level * 100)}%</b> · temperature <b>${f0(s.temp)}°C</b>`] },
+
+    { id: 'drain', n: 11, m: [586, 424], l: { x: 660, y: 470, a: 'start' }, lbl: ['배수 펌프', 'Drain pump'], lead: [[594, 432], [656, 466]],
+      name: ['배수 펌프', 'Drain pump'], short: ['배수 펌프', 'Drain pump'], zone: ['바닥 집수통 오른쪽', 'Right of the sump'],
+      role: ['더러워진 물을 세척조 밖의 배수관으로 밀어내는 펌프예요.', 'The pump that pushes dirty water out of the tub into the drain.'],
+      how: ['순환 펌프와 따로 있는 모터와 임펠러예요. 세척이 끝나면 바닥 물을 빨아서 배수 호스로 밀어내요. 배수 호스는 싱크대 위쪽으로 한 번 올렸다가(고리 모양) 내려서 배수관의 물이 거꾸로 들어오지 못하게 해요. 배수가 끝나면 센서가 수위를 확인하고 다음 단계로 넘어가요.', 'This is a separate motor and impeller from the circulation pump. When washing ends it draws the bottom water and pushes it into the drain hose. The hose is looped high under the sink counter so water from the drain cannot siphon back in. After draining, the level sensor confirms and the program moves on.'],
+      trouble: ['배수가 느리거나 물이 고이면 필터나 배수 호스 막힘, 깨진 유리·뼈 조각이 펌프에 끼었는지 확인하세요. 싱크대 배수관이 막혀도 같은 증상이 나와요.', 'If draining is slow or water stays, check the filter, a clogged hose, or glass or bone fragments in the pump. A blocked sink drain causes the same symptom.'],
+      principle: [['원심 펌프', '사이펀 방지'], ['Centrifugal pump', 'Anti-siphon loop']], related: ['filter', 'sensor'],
+      live: s => s.drainOn ? ['<b>배수 중</b> · 더러운 물을 내보내요', '<b>Draining</b> · pushing dirty water out'] : ['<b>멈춤</b>', '<b>Stopped</b>'] },
+
+    { id: 'tub', n: 12, m: [624, 100], l: { x: 660, y: 104, a: 'start' }, lbl: ['세척조·응축 건조', 'Tub & condensation drying'], lead: [[634, 100], [656, 104]],
+      name: ['세척조 (응축 건조)', 'Tub (condensation drying)'], short: ['세척조', 'Tub'], zone: ['내부 전체', 'The whole interior'],
+      role: ['물과 열을 가두고, 마지막에는 그릇을 말리는 일도 맡는 안쪽 통이에요.', 'The inner chamber that holds the water and heat, and also dries the dishes at the end.'],
+      how: ['스테인리스나 플라스틱 통이에요. 마지막 뜨거운 헹굼 뒤에 물을 빼면 그릇은 뜨겁고 통 벽은 상대적으로 차가워요. 그릇에 남은 얇은 물막은 뜨거운 표면에서 증발해서 수증기가 되고, 차가운 벽에 닿아 물방울로 맺혀 흘러내려요(응축 건조). 그림에서 마지막 건조 단계에 벽에 물방울이 맺혀요. 별도의 열풍 없이 남은 열만 쓰기 때문에 전기를 아껴요.', 'A stainless-steel or plastic chamber. After the last hot rinse the water is drained, leaving hot dishes and relatively cool walls. The thin water film on the dishes evaporates from the hot surface, then condenses on the cooler wall and runs down (condensation drying). In the picture, droplets form on the wall in the final drying stage. It uses leftover heat instead of blown hot air, saving electricity.'],
+      trouble: ['플라스틱 그릇은 열을 오래 담지 못해서 덜 말라요. 문을 건조 직후 조금 열어 주면 습기가 빠지고 더 잘 말라요.', 'Plastic dishes hold heat poorly and dry less. Cracking the door open shortly after drying lets moisture escape and helps.'],
+      safety: ['세척·헹굼 직후에 문을 확 열면 뜨거운 김이 얼굴로 나와요. 문을 조금만 열고 김이 빠진 뒤에 열어요.', 'Opening the door wide right after washing sends hot steam to your face. Open it slightly first and let the steam out.'],
+      principle: [['응축', '잠열 건조'], ['Condensation', 'Heat retention']], related: ['rack', 'heater'],
+      goto: { scene: 'clean', part: 'rinseaid', label: ['린스 보조제 보기', 'See rinse aid'] },
+      live: s => s.dryOn ? [`<b>건조 중</b> · 벽에 맺힌 물방울 ${Math.round(s.cond * 100)}%`, `<b>Drying</b> · wall droplets ${Math.round(s.cond * 100)}%`] : [`${s.phaseKo}`, `${s.phaseEn}`] },
+  ];
+
+  /* ---------- 장면 2: 세척의 과학 ---------- */
+  const clean = [
+    { id: 'soil', n: 1, m: [110, 392], l: { x: 110, y: 470, a: 'middle' }, lbl: ['눌어붙은 오염', 'Stuck-on soil'], lead: [[110, 402], [110, 458]],
+      name: ['눌어붙은 오염', 'Stuck-on soil'], short: ['오염', 'Soil'], zone: ['접시 표면', 'Plate surface'],
+      role: ['접시에 달라붙은 음식 찌꺼기예요. 종류마다 떼는 방법이 달라요.', 'Food residue stuck on the plate; each kind needs a different way to remove.'],
+      how: ['전분(밥풀·파스타)은 물에 불려 효소로 끊어요. 단백질(달걀·우유)은 알칼리와 효소로 풀어요. 지방(기름)은 높은 온도에서 녹고 계면활성제가 감싸서 물에 떠요. 색소(커피·차)는 산소 표백제로 분해해요. 그림의 갈색 층은 모든 종류를 합친 오염이고 시간이 지나며 얇아지다가 떨어져 나가요.', 'Starch (rice, pasta) is soaked and cut by enzymes. Protein (egg, milk) is loosened by alkali and enzymes. Fat (oil) melts at high temperature and is wrapped by surfactants so it floats away. Pigments (coffee, tea) are broken down by oxygen bleach. The brown layer in the picture is all kinds combined; it thins and flakes away over time.'],
+      trouble: ['달걀·우유가 묻은 그릇을 뜨거운 물로 먼저 헹구면 단백질이 굳어서 더 단단히 붙어요. 그래서 식기세척기는 처음에 낮은 온도로 시작하는 코스가 많아요. 미리 닦는 것보다 큰 찌꺼기만 털어서 넣는 게 좋아요.', 'Rinsing egg or milk with hot water first cooks the protein and makes it stick harder, which is why many programs start cooler. Scrape off big scraps rather than prewashing fully.'],
+      principle: [['오염의 종류', '단백질 변성'], ['Types of soil', 'Protein denaturation']], related: ['detergent', 'sinner'],
+      live: s => [`남은 오염 <b>${Math.round(s.soil * 100)}%</b> · 물 온도 ${f0(s.temp)}°C`, `Soil left <b>${Math.round(s.soil * 100)}%</b> · water ${f0(s.temp)}°C`] },
+
+    { id: 'detergent', n: 2, m: [250, 364], l: { x: 250, y: 470, a: 'middle' }, lbl: ['세제', 'Detergent'], lead: [[250, 374], [250, 458]],
+      name: ['세제 (계면활성제·효소·알칼리)', 'Detergent (surfactants, enzymes, alkali)'], short: ['세제', 'Detergent'], zone: ['물 속과 오염 경계', 'In the water and at the soil edge'],
+      role: ['물이 오염에 스며들고 찌꺼기를 잘게 끊어서 물에 풀어 주는 화학 성분이에요.', 'The chemistry that lets water seep into soil, cuts it up, and carries it away.'],
+      how: ['계면활성제는 한쪽은 물을 좋아하고(머리) 다른 쪽은 기름을 좋아해요(꼬리). 꼬리가 기름에 달라붙고 머리가 물 쪽을 향해서 기름을 작은 알갱이로 감싸 물에 떠다니게 해요(그림의 올챙이 모양). 알칼리 성분은 지방과 단백질을 풀어 주고, 아밀레이스는 전분을, 프로테아제는 단백질을 잘라요. 산소계 표백제는 차·커피 얼룩을, 킬레이트제는 물속 칼슘을 붙잡아 얼룩을 막아요.', 'A surfactant molecule loves water at one end (head) and oil at the other (tail). The tail sticks to oil and the head faces the water, wrapping grease into tiny droplets that float off (the tadpole shapes in the picture). Alkali loosens fat and protein, amylase cuts starch, protease cuts protein. Oxygen bleach breaks down tea and coffee stains, and chelators grab calcium in the water to prevent spots.'],
+      trouble: ['세제를 너무 적게 넣으면 안 씻기고, 너무 많이 넣으면 헹굼이 덜 돼서 하얀 잔여물이 남아요. 효소는 너무 뜨거운 물에서 망가지기 때문에 에코 모드용 세제는 낮은 온도에서도 잘 작용하는 효소를 써요.', 'Too little detergent leaves dishes dirty; too much rinses poorly and leaves a white film. Enzymes break down in very hot water, so eco detergents use enzymes that work at lower temperatures.'],
+      principle: [['계면활성제', '효소 반응'], ['Surfactants', 'Enzyme reactions']], related: ['soil', 'sinner'],
+      goto: { scene: 'inside', part: 'dispenser', label: ['세제함 보기', 'See the dispenser'] },
+      live: s => [`세제 농도 <b>${Math.round(s.conc * 100)}%</b> · ${s.conc > .5 ? '작용 중' : s.conc > .05 ? '풀리는 중' : '거의 없음'}`, `Detergent <b>${Math.round(s.conc * 100)}%</b> · ${s.conc > .5 ? 'working' : s.conc > .05 ? 'dissolving' : 'almost none'}`] },
+
+    { id: 'rinseaid', n: 3, m: [400, 404], l: { x: 400, y: 470, a: 'middle' }, lbl: ['린스 보조제', 'Rinse aid'], lead: [[400, 414], [400, 458]],
+      name: ['린스 보조제', 'Rinse aid'], short: ['린스 보조제', 'Rinse aid'], zone: ['마지막 헹굼의 물막', 'The water film in the final rinse'],
+      role: ['물방울이 뭉치지 않고 얇은 막으로 흘러내리게 해서 얼룩 없이 마르게 해요.', 'Makes water run off in a thin sheet instead of beads, so dishes dry without spots.'],
+      how: ['물은 표면장력 때문에 둥근 방울로 뭉치려 해요. 방울이 마르면 안에 녹아 있던 미네랄이 남아서 얼룩이 생겨요. 린스 보조제는 표면장력을 낮추는 계면활성제여서 방울이 납작하게 퍼지다가 얇은 막이 되어 아래로 흘러내려요. 그림에서 린스 보조제가 나가는 순간(헹굼 중간) 구슬 모양 물방울이 납작해지고 흘러내려요. 건조도 더 빨라져요.', 'Water tends to pull into round beads because of surface tension. When a bead dries, the minerals dissolved in it are left behind as spots. Rinse aid is a surfactant that lowers surface tension, so beads flatten into a thin film and run off. In the picture, at the moment rinse aid is released mid-rinse, the round beads flatten and drain. Drying also gets faster.'],
+      trouble: ['린스 보조제가 떨어지면 물 얼룩이 늘고 그릇이 덜 말라요. 너무 많이 넣으면 미끄러운 막과 거품이 남아요. 일부 세제는 린스 성분이 들어 있어요.', 'When rinse aid runs out, water spots increase and dishes stay wet. Too much leaves a slippery film and foam. Some detergents already include rinse components.'],
+      principle: [['표면장력', '젖음성'], ['Surface tension', 'Wetting']], related: ['detergent', 'cycle'],
+      goto: { scene: 'inside', part: 'tub', label: ['응축 건조 보기', 'See condensation drying'] },
+      live: s => s.ra > .5 ? ['<b>투입됨</b> · 물방울이 얇은 막으로 변하는 중', '<b>Released</b> · beads turning into a thin film'] : ['<b>아직 없음</b> · 물방울이 뭉쳐 있어요', '<b>Not yet</b> · water forms beads'] },
+
+    { id: 'sinner', n: 4, m: [852, 76], l: { x: 566, y: 76, a: 'start' }, lbl: ['시너 원 (네 가지 요소)', 'Sinner circle (4 factors)'],
+      name: ['시너 원 — 세척의 네 요소', 'Sinner circle — four cleaning factors'], short: ['시너 원', 'Sinner circle'], zone: ['오른쪽 위 카드', 'Top-right card'],
+      role: ['온도·세제·분사·시간, 이 네 가지가 합쳐져 세척력이 정해진다는 생각이에요.', 'The idea that cleaning power comes from four factors added together: heat, chemistry, spray and time.'],
+      how: ['1959년 독일의 헤르베르트 시너가 정리한 개념이에요. 네 요소의 합이 일정하면 하나가 줄 때 다른 것이 늘어서 보충돼요. 예를 들어 에코 모드는 온도를 낮추는 대신 시간을 길게 하고 낮은 온도에서도 작용하는 효소를 써요. 그림의 막대는 지금 이 순간 각 요소가 얼마나 작용하는지를 보여 줘요(시간은 분사한 시간의 누적).', 'Introduced by Herbert Sinner in Germany in 1959. If the total stays the same, lowering one factor means raising another. Eco mode, for instance, cuts temperature and makes up for it with longer time and enzymes that work when cooler. The bars show how strongly each factor is acting right now (time is the accumulated spraying time).'],
+      trouble: ['"에코"가 오래 걸리는 건 이 때문이에요. 짧은 코스는 온도를 높이거나 분사를 세게 해서 시간을 줄여요. 어느 요소 하나가 완전히 없으면(예: 세제 없음) 다른 요소로 다 못 채워요.', 'This is why "eco" takes longer. Short programs raise temperature or spray force to save time. If one factor is missing entirely (say, no detergent) the others cannot fully make up for it.'],
+      principle: [['보상 관계', '에너지 대 시간'], ['Trade-off', 'Energy vs time']], related: ['detergent', 'cycle'],
+      goto: { scene: 'inside', part: 'heater', label: ['히터 보기', 'See the heater'] },
+      live: s => [`온도 <b>${f0(s.temp)}°C</b> · 세제 <b>${Math.round(s.conc * 100)}%</b> · 분사 <b>${s.sprayOn ? 'ON' : 'OFF'}</b>`, `Heat <b>${f0(s.temp)}°C</b> · detergent <b>${Math.round(s.conc * 100)}%</b> · spray <b>${s.sprayOn ? 'ON' : 'OFF'}</b>`] },
+
+    { id: 'softener', n: 5, m: [852, 222], l: { x: 566, y: 222, a: 'start' }, lbl: ['연수기', 'Water softener'],
+      name: ['연수기 (이온 교환 수지)', 'Water softener (ion-exchange resin)'], short: ['연수기', 'Softener'], zone: ['급수 경로', 'On the fill path'],
+      role: ['물속의 칼슘·마그네슘을 나트륨과 바꿔서 물을 부드럽게 만들어요.', 'Swaps calcium and magnesium in the water for sodium to make it soft.'],
+      how: ['센 물(경수)에는 칼슘·마그네슘 이온이 많아서 세제가 잘 안 풀리고 물이 마르면 하얀 석회 자국이 남아요. 연수기 안에는 나트륨 이온을 붙인 작은 수지 알갱이가 가득해요. 경수가 지나가면 알갱이가 Ca²⁺를 붙잡고 대신 Na⁺를 내놓아요. 알갱이가 가득 차면 식기세척기용 소금을 녹인 진한 소금물로 씻어서 Ca²⁺를 떼어 내요(재생). 그림에서 급수 때 빨간 점(Ca²⁺)이 들어가고 회색 점(Na⁺)이 나와요.', 'Hard water holds a lot of calcium and magnesium ions, so detergent dissolves poorly and drying leaves white limescale. The softener is packed with small resin beads loaded with sodium ions. As hard water passes, the beads grab Ca²⁺ and release Na⁺. When the beads are full they are regenerated with strong brine made from dishwasher salt, which strips off the Ca²⁺. In the picture, red dots (Ca²⁺) go in while gray dots (Na⁺) come out during filling.'],
+      trouble: ['소금 부족 표시등이 켜지면 식기세척기용 소금을 채우세요. 일반 식탁 소금은 쓰지 마세요. 연수기가 필요 없는 부드러운 물 지역에서는 거의 쓰지 않아요.', 'When the salt light comes on, refill with dishwasher salt, not table salt. In areas with soft water it is barely needed.'],
+      principle: [['이온 교환', '재생'], ['Ion exchange', 'Regeneration']], related: ['detergent', 'rinseaid'],
+      goto: { scene: 'inside', part: 'valve', label: ['급수 밸브 보기', 'See the fill valve'] },
+      live: s => s.valveOn ? ['<b>급수 중</b> · 경수가 수지 알갱이를 지나 연수로 바뀌어요', '<b>Filling</b> · hard water passing through the resin turns soft'] : ['<b>대기</b> · 급수할 때 작동해요', '<b>Idle</b> · works only while filling'] },
+
+    { id: 'cycle', n: 6, m: [852, 362], l: { x: 566, y: 362, a: 'start' }, lbl: ['코스 그래프', 'Cycle graph'],
+      name: ['코스 그래프 (온도·수위)', 'Cycle graph (temperature & level)'], short: ['코스 그래프', 'Cycle graph'], zone: ['오른쪽 아래 카드', 'Bottom-right card'],
+      role: ['한 번의 코스에서 물 온도와 수위가 어떻게 변하는지 한눈에 보여 줘요.', 'Shows at a glance how water temperature and level change in one program.'],
+      how: ['주황색 선은 물 온도, 파란 영역은 수위예요. 급수할 때 파란 영역이 올라가고 온도가 올라가며 세척 온도를 유지해요. 배수에서 영역이 내려가요. 헹굼에서 한 번 더 데워 더 뜨거운 물로 마무리해요. 아래 색 띠는 각 단계(급수·세척·배수·헹굼·건조)예요. 표준과 에코를 바꿔 보면 온도의 높이와 세척 시간의 길이가 달라지는 게 보여요.', 'The orange line is water temperature and the blue area is water level. The blue area rises on filling while temperature climbs to the wash temperature and holds; draining lowers it. The rinse heats again for a hotter finish. The colored strip below marks each stage (fill, wash, drain, rinse, dry). Switch between Standard and Eco to see the temperature height and wash length change.'],
+      trouble: ['에코 코스는 전기를 덜 쓰지만 시간이 훨씬 길어요. 급하면 짧은 코스나 쾌속 코스를 쓰되 전기와 물 사용량이 늘어요.', 'Eco uses less electricity but takes much longer. For speed use a short or quick cycle, at the cost of more energy and water.'],
+      principle: [['그래프 읽기', '코스 단계'], ['Reading graphs', 'Program stages']], related: ['sinner', 'rinseaid'],
+      live: s => [`${s.phaseKo} · 수위 <b>${Math.round(s.level * 100)}%</b> · 물 <b>${f0(s.temp)}°C</b>`, `${s.phaseEn} · level <b>${Math.round(s.level * 100)}%</b> · water <b>${f0(s.temp)}°C</b>`] },
+  ];
+
+  /* ---------- 단계 ---------- */
+  const step = (t, title, text, focus) => ({ t, title, text, focus });
+  const steps = {
+    inside: {
+      std: [
+        step(0, ['① 그릇을 넣고 코스를 고른다', '① Load dishes and pick a program'], ['오목한 면을 아래로 향하게 그릇을 세우고 문을 닫아요. 제어판에서 표준 코스를 고르고 시작해요. 문이 닫혀야 전원이 이어져요.', 'Stand dishes with hollow sides down and close the door. Pick the standard program on the panel and start. The door must be shut to power the machine.'], ['panel', 'rack']),
+        step(1.2, ['② 급수 밸브가 열려 물이 들어온다', '② The fill valve opens and water enters'], ['수도 압력으로 물이 들어와서 바닥 집수통에 고여요. 센서가 수위를 재다가 알맞은 양(몇 리터)이 되면 밸브가 닫혀요. 물은 연수기를 지나면서 부드러워져요.', 'Mains pressure pushes water into the sump. The sensor watches the level and the valve closes at the right amount (a few liters). The water passes through the softener first.'], ['valve', 'sensor']),
+        step(3.5, ['③ 세제함이 열린다', '③ The detergent lid opens'], ['세척이 시작되는 순간 세제 뚜껑이 열려 세제가 물에 풀려요. 세제 덩어리가 점점 줄고 물에 거품이 생겨요.', 'As the wash starts the detergent lid opens and detergent dissolves in the water. The tablet shrinks and bubbles form.'], ['dispenser']),
+        step(4.2, ['④ 히터가 물을 데운다', '④ The heater warms the water'], ['히터가 켜져서 물이 55°C까지 올라가요. 센서가 온도를 알려 주고 제어부가 히터를 껐다 켰다 하며 55°C를 유지해요. 히터는 물에 잠겼을 때만 켜져요.', 'The heater switches on and the water climbs to 55°C. The sensor reports and the controller cycles the heater to hold 55°C. The heater is allowed on only when it is under water.'], ['heater', 'sensor', 'panel']),
+        step(5.5, ['⑤ 펌프가 스프레이 암으로 물을 밀어 올린다', '⑤ The pump drives water to the spray arms'], ['순환 펌프가 바닥 물을 빨아서 두 개의 스프레이 암으로 보내요. 구멍에서 물이 비스듬히 나가는 반작용으로 암이 돌고 그릇 구석구석에 물이 닿아요.', 'The circulation pump draws the bottom water and sends it to both spray arms. The slanted jets turn the arms by reaction and water reaches every corner of the dishes.'], ['pump', 'armlo', 'armup', 'rack']),
+        step(8.5, ['⑥ 물이 필터를 지나 다시 돈다', '⑥ The water filters and circulates again'], ['씻겨 나온 찌꺼기는 바닥 필터에 걸리고, 걸러진 물이 다시 펌프로 들어가 같은 일을 되풀이해요. 시간이 지나면 물이 탁해지고 그릇은 깨끗해져요.', 'Washed-off scraps are caught by the filter and the filtered water flows back into the pump to repeat. Over time the water turns cloudy while the dishes get clean.'], ['filter', 'pump', 'rack']),
+        step(13, ['⑦ 더러운 물을 배수한다', '⑦ The dirty water is drained'], ['배수 펌프가 탁한 물을 배수 호스로 내보내요. 수위가 내려가는 걸 보세요. 바닥에는 필터에 걸린 찌꺼기만 남아요.', 'The drain pump pushes the cloudy water out through the drain hose. Watch the level fall. Only the debris on the filter stays.'], ['drain', 'filter']),
+        step(16.4, ['⑧ 새 물로 헹구고 린스 보조제를 넣는다', '⑧ Rinse with fresh water and add rinse aid'], ['새 물이 들어와서 다시 한 번 뿌려요. 이번에는 물을 더 뜨겁게(65°C) 데워요. 중간에 린스 보조제가 몇 방울 나와서 물이 얇은 막으로 흘러내리게 해요.', 'Fresh water comes in and is sprayed again, this time heated hotter (65°C). Midway a few drops of rinse aid are released to make water run off in a thin film.'], ['armup', 'heater', 'dispenser']),
+        step(19.4, ['⑨ 배수하고 남은 열로 말린다', '⑨ Drain and dry with leftover heat'], ['헹굼 물을 비우고 나면 그릇은 뜨겁고 벽은 차가워요. 그릇의 물기가 증발해서 벽에 물방울로 맺혀 흘러내려요. 열풍 없이 남은 열만으로 말려요.', 'After the rinse is drained, dishes are hot and walls are cool. The film on the dishes evaporates and condenses on the wall and runs down. Dried by leftover heat with no blown air.'], ['tub', 'rack']),
+      ],
+      eco: [
+        step(0, ['① 그릇을 넣고 에코 코스를 고른다', '① Load dishes and pick the eco program'], ['에코 코스는 온도를 45°C로 낮추고 시간을 길게 해요. 전기를 덜 쓰는 대신 오래 걸려요.', 'Eco lowers the temperature to 45°C and takes longer. It uses less electricity at the cost of time.'], ['panel', 'rack']),
+        step(1.2, ['② 급수한다', '② Fill'], ['물이 들어오고 연수기를 지나요. 양은 표준과 거의 같아요.', 'Water comes in through the softener. The amount is about the same as standard.'], ['valve', 'sensor']),
+        step(3.5, ['③ 세제가 풀리고 천천히 데워진다', '③ Detergent dissolves and the water warms slowly'], ['세제가 풀리고 히터가 물을 45°C까지만 데워요. 데우는 시간이 더 걸리고 최고 온도가 낮아요.', 'Detergent dissolves and the heater warms the water only to 45°C. It takes longer and peaks lower.'], ['dispenser', 'heater', 'sensor']),
+        step(6, ['④ 더 오래 돌며 씻는다', '④ A longer wash'], ['낮은 온도의 부족함을 시간으로 채워요. 낮은 온도에서도 작용하는 효소가 있는 세제를 써서 오염이 서서히 떨어져요.', 'The lower temperature is made up for with time. A detergent with enzymes that work at low temperature loosens soil gradually.'], ['pump', 'armlo', 'armup', 'filter']),
+        step(15, ['⑤ 배수하고 새 물로 헹군다', '⑤ Drain and rinse with fresh water'], ['더러운 물을 비우고 새 물로 헹궈요. 마지막 헹굼은 55°C로 표준보다 덜 뜨거워요. 린스 보조제가 중간에 나와요.', 'The dirty water is drained and fresh water rinses. The final rinse is 55°C, cooler than standard. Rinse aid is released midway.'], ['drain', 'heater', 'dispenser']),
+        step(21.5, ['⑥ 짧게 말린다', '⑥ A shorter dry'], ['남은 열이 적어서 벽에 맺히는 물방울이 적고 그릇이 덜 말라요. 문을 조금 열어 두면 더 잘 말라요.', 'There is less leftover heat, so fewer droplets form on the wall and dishes stay a bit wetter. Cracking the door helps.'], ['tub', 'rack']),
+      ],
+    },
+    clean: {
+      std: [
+        step(0, ['① 눌어붙은 오염', '① Stuck-on soil'], ['접시에 말라붙은 갈색 오염이 있어요. 물만 뿌려서는 잘 떨어지지 않아요.', 'Dried brown soil is stuck to the plate. Plain water spray will not remove it.'], ['soil']),
+        step(1.2, ['② 연수기가 물을 부드럽게 한다', '② The softener makes the water soft'], ['급수할 때 물이 연수기를 지나며 Ca²⁺가 Na⁺로 바뀌어요. 부드러운 물은 세제가 훨씬 잘 풀려요.', 'During filling the water passes the softener and Ca²⁺ is swapped for Na⁺. Soft water lets detergent dissolve much better.'], ['softener']),
+        step(3.8, ['③ 세제가 오염을 감싸 떼어 낸다', '③ Detergent wraps and lifts the soil'], ['세제가 풀리면 계면활성제가 오염 가장자리로 모여서 기름을 감싸고, 효소와 알칼리가 전분과 단백질을 끊어요.', 'Once dissolved, surfactants gather at the soil edge to wrap grease, while enzymes and alkali cut starch and protein.'], ['detergent', 'soil']),
+        step(6.5, ['④ 온도·분사·시간이 함께 일한다', '④ Heat, spray and time work together'], ['히터가 물을 55°C로 데우고, 분사가 오염을 때리고, 시간이 흐르면서 오염이 점점 얇아져요. 막대의 길이를 보세요.', 'The heater warms the water to 55°C, spray hits the soil and time keeps thinning it. Watch the bars.'], ['sinner', 'cycle']),
+        step(13.2, ['⑤ 오염이 섞인 물을 버린다', '⑤ The soiled water is thrown away'], ['떨어져 나간 오염은 물에 섞여 배수돼요. 이제 접시에는 거의 남지 않았어요.', 'The detached soil goes down the drain with the water, leaving little on the plate.'], ['soil', 'cycle']),
+        step(16.8, ['⑥ 린스 보조제가 물방울을 납작하게 만든다', '⑥ Rinse aid flattens the beads'], ['헹굼 물에 린스 보조제가 나오면 둥근 물방울이 납작한 막으로 퍼져서 흘러내려요.', 'When rinse aid enters the rinse water, round beads spread into a thin film and run off.'], ['rinseaid']),
+        step(20.6, ['⑦ 물막이 마르며 끝난다', '⑦ The film dries and it is over'], ['배수 후 남은 열로 얇은 막이 금방 마르고 얼룩이 거의 남지 않아요. 그래프에서 건조 단계를 보세요.', 'After draining, leftover heat dries the thin film quickly with hardly any spots. See the dry stage on the graph.'], ['rinseaid', 'cycle']),
+      ],
+      eco: [
+        step(0, ['① 눌어붙은 오염', '① Stuck-on soil'], ['같은 오염이에요. 에코는 낮은 온도로 시간이 더 걸려요.', 'The same soil. Eco uses lower heat and more time.'], ['soil']),
+        step(1.2, ['② 연수기를 지나 급수한다', '② Fill through the softener'], ['연수기는 표준과 똑같이 작동해요.', 'The softener works just as in standard.'], ['softener']),
+        step(3.8, ['③ 낮은 온도에서도 작용하는 세제', '③ Detergent that works when cooler'], ['에코용 세제는 낮은 온도에서도 활발한 효소를 많이 써요. 온도가 낮으니 세제의 역할이 더 커요.', 'Eco detergents lean on enzymes that stay active at lower temperatures. With less heat, chemistry matters more.'], ['detergent', 'soil']),
+        step(7, ['④ 시너 원: 온도 ↓, 시간 ↑', '④ Sinner circle: heat down, time up'], ['온도 막대는 짧지만 시간 막대가 더 길어져요. 모자란 온도를 시간으로 채우는 거예요.', 'The heat bar is shorter but the time bar grows longer: time makes up for missing heat.'], ['sinner', 'cycle']),
+        step(15.2, ['⑤ 오염물을 비우고 새 물로 헹군다', '⑤ Drain and rinse with fresh water'], ['오염이 섞인 물을 비우면 접시에는 약간의 오염이 남아 있어요. 새 물로 한 번 더 헹궈요.', 'After the soiled water is drained a little soil remains; fresh water rinses once more.'], ['soil', 'cycle']),
+        step(18.4, ['⑥ 린스 보조제가 물방울을 납작하게 만든다', '⑥ Rinse aid flattens the beads'], ['표준과 같이 물방울이 납작해져 흘러내려요.', 'As in standard, beads flatten and run off.'], ['rinseaid']),
+        step(21.8, ['⑦ 남은 열이 적어 덜 마른다', '⑦ Less heat left, so drier takes longer'], ['마지막 헹굼 온도가 낮아서 남은 열이 적고 물막이 더 오래 남아요.', 'The final rinse is cooler so less heat remains and the film lingers longer.'], ['rinseaid', 'cycle']),
+      ],
+    },
+  };
+
+  return { ui, modes, names, inside, clean, steps };
+})();

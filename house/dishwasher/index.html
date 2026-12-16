@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>식기세척기는 어떻게 동작할까? — 인터랙티브 단면도</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#1d6fd6">
+<link rel="stylesheet" href="../../assets/explainer.css">
+</head>
+<body>
+<header>
+  <h1 data-i="h1">🍽️ 식기세척기는 어떻게 동작할까?</h1>
+  <p data-ih="sub"></p>
+</header>
+<div class="lead"><div class="card" data-ih="lead"></div></div>
+
+<main class="layout">
+  <section class="card stage">
+    <div class="stage-head">
+      <div class="tabs" id="sceneTabs" role="tablist"></div>
+      <label><input type="checkbox" id="chkLabels" checked> <span data-i="showNames">이름 표시</span></label>
+    </div>
+    <div class="toolbar"><div class="seg" id="modeSeg"></div></div>
+
+    <!-- ===================== 장면 1: 내부 ===================== -->
+    <div class="scene" data-scene="inside">
+    <svg viewBox="0 0 900 500" role="img" aria-label="Dishwasher cutaway">
+      <rect width="900" height="500" fill="#f4f2ec"/>
+      <!-- 호스 -->
+      <path d="M70 146H226V436H268" fill="none" stroke="#6c7a89" stroke-width="8" stroke-linejoin="round"/>
+      <path d="M612 424H690V446H790" fill="none" stroke="#6c7a89" stroke-width="8" stroke-linejoin="round"/>
+      <!-- 본체 -->
+      <rect x="240" y="34" width="400" height="430" rx="14" fill="#8f9aa5"/>
+      <rect x="252" y="78" width="376" height="372" rx="6" fill="#eef2f5" stroke="#c5cdd4"/>
+      <rect x="252" y="438" width="376" height="12" fill="#d3dae0"/>
+      <!-- 제어판 -->
+      <rect x="252" y="44" width="376" height="26" rx="5" fill="#3b4652"/>
+      <rect x="262" y="49" width="92" height="16" rx="2" fill="#0f2a1d"/>
+      <text id="disp" x="308" y="61" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#7cfc9a"></text>
+      <circle cx="470" cy="57" r="6" fill="#aab4be"/><circle cx="496" cy="57" r="6" fill="#aab4be"/><circle cx="522" cy="57" r="6" fill="#aab4be"/><circle id="led" cx="600" cy="57" r="5" fill="#46c36b"/>
+      <!-- 급수 밸브 -->
+      <rect x="150" y="124" width="50" height="44" rx="6" fill="#3b4652"/><rect x="158" y="132" width="34" height="14" rx="3" fill="#5a6a7a"/><circle id="valveLed" cx="175" cy="158" r="4" fill="#5a6a7a"/>
+      <!-- 세제·린스 보조제함 -->
+      <rect x="254" y="214" width="44" height="40" rx="4" fill="#cfd6dc" stroke="#8c97a3"/>
+      <rect id="tab" x="262" y="238" width="28" height="12" rx="3" fill="#8fd6a8"/>
+      <g id="flapG" transform="translate(254 214)"><rect id="flap" x="0" y="-4" width="44" height="5" rx="2" fill="#5aa9e6"/></g>
+      <rect x="254" y="262" width="30" height="30" rx="4" fill="#cfd6dc" stroke="#8c97a3"/><rect id="raLiq" x="257" y="278" width="24" height="12" fill="#8ab4f0"/>
+      <circle id="raDrop" cx="284" cy="296" r="3" fill="#8ab4f0" opacity="0"/>
+      <!-- 식기 랙 -->
+      <g id="rackG"></g>
+      <!-- 스프레이 암 -->
+      <g id="armUg" transform="translate(440 176)"><rect id="armU" x="-100" y="-5" width="200" height="9" rx="4" fill="#6c7a89"/></g><circle cx="440" cy="176" r="8" fill="#3b4652"/>
+      <g id="armLg" transform="translate(440 350)"><rect id="armL" x="-100" y="-5" width="200" height="9" rx="4" fill="#6c7a89"/></g><circle cx="440" cy="350" r="8" fill="#3b4652"/>
+      <!-- 급수·압송 관 -->
+      <path d="M528 398V384H440V358" fill="none" stroke="#6c7a89" stroke-width="7" stroke-linejoin="round"/>
+      <path d="M528 384H618V176H440" fill="none" stroke="#6c7a89" stroke-width="7" stroke-linejoin="round"/>
+      <path d="M460 430H500" fill="none" stroke="#6c7a89" stroke-width="7"/>
+      <!-- 바닥 집수통 -->
+      <path id="coil" d="M276 430q7-10 14 0t14 0t14 0t14 0t14 0t14 0t14 0t14 0t14 0t14 0" fill="none" stroke="#8c97a3" stroke-width="5" stroke-linecap="round"/>
+      <rect x="422" y="392" width="36" height="48" rx="8" fill="#dfe6ec" stroke="#8c97a3" stroke-width="1.6"/>
+      <g stroke="#8c97a3" stroke-width="1.2"><line x1="430" y1="398" x2="430" y2="434"/><line x1="438" y1="398" x2="438" y2="434"/><line x1="446" y1="398" x2="446" y2="434"/><line x1="454" y1="398" x2="454" y2="434"/></g>
+      <rect id="deb" x="424" y="438" width="32" height="2" fill="#7a5a2e" opacity=".85"/>
+      <circle id="sens" cx="380" cy="406" r="6" fill="#d9822b" stroke="#59636e"/><line x1="380" y1="400" x2="380" y2="392" stroke="#59636e" stroke-width="2"/>
+      <g><rect x="498" y="396" width="58" height="46" rx="10" fill="#3b4a58"/><circle cx="527" cy="419" r="12" fill="#59636e"/><g id="impP" transform="translate(527 419)"><rect x="-10" y="-2" width="20" height="4" rx="2" fill="#aab4be"/><rect id="imp2" x="-2" y="-10" width="4" height="20" rx="2" fill="#aab4be"/></g></g>
+      <g><rect x="560" y="404" width="54" height="40" rx="9" fill="#46535f"/><circle cx="586" cy="424" r="10" fill="#59636e"/><g id="impD" transform="translate(586 424)"><rect x="-8" y="-2" width="16" height="4" rx="2" fill="#aab4be"/><rect id="impD2" x="-2" y="-8" width="4" height="16" rx="2" fill="#aab4be"/></g></g>
+      <!-- 물 -->
+      <rect id="wat" x="252" y="450" width="376" height="0" fill="#7fc8f2" opacity=".55"/>
+      <g id="bubG"></g><g id="soilG"></g>
+      <!-- 분사 · 증기 · 응축 -->
+      <g id="jetU"></g><g id="jetL"></g><g id="vapG"></g><g id="dropG"></g>
+      <!-- 물길 -->
+      <path id="wFill" class="flow" d="M70 146H226V436H268" stroke="#5aa9e6" stroke-width="3"/>
+      <path id="wLo" class="flow" d="M528 398V384H440V358" stroke="#5aa9e6" stroke-width="3"/>
+      <path id="wUp" class="flow" d="M528 384H618V176H440" stroke="#5aa9e6" stroke-width="3"/>
+      <path id="wSuc" class="flow" d="M500 430H460" stroke="#5aa9e6" stroke-width="3"/>
+      <path id="wDr" class="flow" d="M612 424H690V446H790" stroke="#8a6d46" stroke-width="3"/>
+
+      <!-- 클릭 영역 -->
+      <g class="part" id="p-tub" tabindex="0" role="button"><rect class="hit" x="620" y="84" width="10" height="300" rx="3"/><rect class="hl" x="620" y="84" width="10" height="300" rx="3"/></g>
+      <g class="part" id="p-rack" tabindex="0" role="button"><rect class="hit" x="266" y="98" width="348" height="62" rx="4"/><rect class="hit" x="266" y="236" width="348" height="84" rx="4"/><rect class="hl" x="266" y="98" width="348" height="62" rx="4"/><rect class="hl" x="266" y="236" width="348" height="84" rx="4"/></g>
+      <g class="part" id="p-armup" tabindex="0" role="button"><rect class="hit" x="336" y="166" width="208" height="20" rx="4"/><rect class="hl" x="336" y="166" width="208" height="20" rx="4"/></g>
+      <g class="part" id="p-armlo" tabindex="0" role="button"><rect class="hit" x="336" y="340" width="208" height="20" rx="4"/><rect class="hl" x="336" y="340" width="208" height="20" rx="4"/></g>
+      <g class="part" id="p-dispenser" tabindex="0" role="button"><rect class="hit" x="250" y="208" width="52" height="88" rx="4"/><rect class="hl" x="250" y="208" width="52" height="88" rx="4"/></g>
+      <g class="part" id="p-valve" tabindex="0" role="button"><rect class="hit" x="146" y="120" width="58" height="52" rx="4"/><rect class="hl" x="146" y="120" width="58" height="52" rx="4"/></g>
+      <g class="part" id="p-panel" tabindex="0" role="button"><rect class="hit" x="250" y="42" width="380" height="30" rx="4"/><rect class="hl" x="250" y="42" width="380" height="30" rx="4"/></g>
+      <g class="part" id="p-heater" tabindex="0" role="button"><rect class="hit" x="270" y="418" width="150" height="26" rx="4"/><rect class="hl" x="270" y="418" width="150" height="26" rx="4"/></g>
+      <g class="part" id="p-sensor" tabindex="0" role="button"><circle class="hit" cx="380" cy="404" r="13"/><circle class="hl" cx="380" cy="404" r="13"/></g>
+      <g class="part" id="p-filter" tabindex="0" role="button"><rect class="hit" x="418" y="388" width="44" height="56" rx="6"/><rect class="hl" x="418" y="388" width="44" height="56" rx="6"/></g>
+      <g class="part" id="p-pump" tabindex="0" role="button"><rect class="hit" x="494" y="392" width="66" height="54" rx="6"/><rect class="hl" x="494" y="392" width="66" height="54" rx="6"/></g>
+      <g class="part" id="p-drain" tabindex="0" role="button"><rect class="hit" x="562" y="402" width="54" height="44" rx="6"/><rect class="hl" x="562" y="402" width="54" height="44" rx="6"/></g>
+    </svg>
+    </div>
+
+    <!-- ===================== 장면 2: 세척의 과학 ===================== -->
+    <div class="scene" data-scene="clean" hidden>
+    <svg viewBox="0 20 900 480" role="img" aria-label="Science of cleaning">
+      <rect y="10" width="900" height="500" fill="#f4f2ec"/>
+      <g id="cDyn"></g>
+      <g class="part" id="p-soil" tabindex="0" role="button"><rect class="hit" x="60" y="352" width="430" height="46" rx="4"/><rect class="hl" x="60" y="352" width="430" height="46" rx="4"/></g>
+      <g class="part" id="p-detergent" tabindex="0" role="button"><rect class="hit" x="60" y="290" width="430" height="60" rx="4"/><rect class="hl" x="60" y="290" width="430" height="60" rx="4"/></g>
+      <g class="part" id="p-rinseaid" tabindex="0" role="button"><rect class="hit" x="60" y="384" width="430" height="34" rx="4"/><rect class="hl" x="60" y="384" width="430" height="34" rx="4"/></g>
+      <g class="part" id="p-sinner" tabindex="0" role="button"><rect class="hit" x="550" y="54" width="320" height="140" rx="6"/><rect class="hl" x="550" y="54" width="320" height="140" rx="6"/></g>
+      <g class="part" id="p-softener" tabindex="0" role="button"><rect class="hit" x="550" y="204" width="320" height="126" rx="6"/><rect class="hl" x="550" y="204" width="320" height="126" rx="6"/></g>
+      <g class="part" id="p-cycle" tabindex="0" role="button"><rect class="hit" x="550" y="340" width="320" height="150" rx="6"/><rect class="hl" x="550" y="340" width="320" height="150" rx="6"/></g>
+    </svg>
+    </div>
+
+    <div class="controls">
+      <button class="btn primary" id="btnPlay">▶</button>
+      <button class="btn" id="btnPrev" data-i="prev" data-t="prevTip">◀ 이전</button>
+      <button class="btn" id="btnNext" data-i="next" data-t="nextTip">다음 ▶</button>
+      <button class="btn" id="btnReset" data-i="reset" data-t="resetTip">↺ 처음으로</button>
+      <div class="speed" id="speedBox"><span data-i="speed">속도</span>
+        <button data-s="0.5">0.5×</button><button data-s="1" class="on">1×</button><button data-s="2">2×</button>
+      </div>
+    </div>
+    <div class="scrub"><input type="range" id="scrub" min="0" max="24" step="0.01" value="0" aria-label="timeline"><span id="tlabel">0.0</span></div>
+    <div class="stepbar" id="stepbar"></div>
+  </section>
+
+  <aside class="side">
+    <section class="card panel" id="stepCard"></section>
+    <section class="card panel" id="partCard"></section>
+  </aside>
+</main>
+
+<div class="parts-wrap">
+  <section class="card parts">
+    <h2 data-i="partsTitle">부품 목록</h2>
+    <div class="chips" id="partChips"></div>
+  </section>
+</div>
+<footer data-i="foot"></footer>
+
+<script src="../../assets/site.js" data-root="../../" data-page="topic" data-category="house" data-topic="dishwasher"></script>
+<script src="../../assets/explainer.js"></script>
+<script src="dishwasher-data.js"></script>
+<script src="dishwasher-scenes.js"></script>
+</body>
+</html>

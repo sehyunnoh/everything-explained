@@ -40,6 +40,11 @@ const SITE = {
           desc:  { ko: '기름 없이 어떻게 바삭해질까? 히터와 팬이 만든 뜨거운 바람이 도는 길과, 음식 겉이 마르고 갈색이 되는 마이야르 반응을 봐요. 서랍을 열면 멈추는 안전 스위치도 있어요.',
                    en: 'How does food crisp without oil? Follow the hot air made by the heater and fan, and see how the surface dries and browns by the Maillard reaction. Includes the drawer safety switch.' },
           tags:  { ko: ['에어프라이어', '열풍', '대류', '마이야르 반응', '히터', '팬', '바삭함'], en: ['Air fryer', 'Hot air', 'Convection', 'Maillard reaction', 'Heater', 'Fan', 'Crispness'] } },
+        { id: 'dishwasher', icon: '🍽️', status: 'ready',
+          title: { ko: '식기세척기', en: 'Dishwasher' },
+          desc:  { ko: '물을 채우고 데우고 뿌리고 비우고 말리는 일을 혼자 차례대로 해요. 스프레이 암이 도는 원리와 세제·온도·분사·시간이 오염을 떼어 내는 과학을 봐요.',
+                   en: 'It fills, heats, sprays, drains and dries on its own, in order. See why spray arms rotate and how detergent, heat, spray and time lift soil off.' },
+          tags:  { ko: ['식기세척기', '스프레이 암', '세제', '연수기', '린스 보조제', '시너 원', '응축 건조'], en: ['Dishwasher', 'Spray arm', 'Detergent', 'Water softener', 'Rinse aid', 'Sinner circle', 'Condensation drying'] } },
       ],
     },
     {
