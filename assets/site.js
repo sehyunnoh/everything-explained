@@ -63,6 +63,11 @@ const SITE = {
           desc:  { ko: '페달을 밟은 힘이 오일을 타고 바퀴로 가서 패드가 로터를 조여요. 유압 계통과 캘리퍼 단면, 그리고 ABS가 어떻게 바퀴 잠김을 막는지 봐요.',
                    en: 'Foot force travels through fluid to the wheels, where pads squeeze the rotors. See the hydraulic system, the caliper cutaway and how ABS stops wheels from locking.' },
           tags:  { ko: ['브레이크', '디스크', '캘리퍼', '패드', '로터', '마스터 실린더', 'ABS', '유압'], en: ['Brakes', 'Disc', 'Caliper', 'Pads', 'Rotor', 'Master cylinder', 'ABS', 'Hydraulics'] } },
+        { id: 'ev', icon: '⚡', status: 'ready',
+          title: { ko: '전기차 구동계', en: 'EV drivetrain' },
+          desc:  { ko: '배터리의 직류가 인버터와 모터를 거쳐 바퀴를 돌리고, 감속할 때는 거꾸로 전기를 되돌려 줘요. 3상 교류와 회전 자기장, 회생제동을 단면과 함께 봐요.',
+                   en: 'DC from the battery passes through the inverter and motor to turn the wheels, and flows back when slowing down. See three-phase AC, the rotating field and regenerative braking in cutaway.' },
+          tags:  { ko: ['전기차', '배터리', '인버터', '모터', '회전 자기장', '회생제동', '감속기'], en: ['EV', 'Battery', 'Inverter', 'Motor', 'Rotating field', 'Regenerative braking', 'Reducer'] } },
       ],
     },
     {
